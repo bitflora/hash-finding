@@ -512,6 +512,7 @@ with `mixlab eval --exact`.
 - 2026-11-23: shared properties of good 32-bit mixers (FINDINGS F27): m0 ≡ ±3 mod 8 and high NAF weight hold up on random populations; m1 ≡ ±1 is lineage. Sparse small multiples (3·m0 mod 2^j) predict a two-bit-flip defect (ρ −0.87).
 - 2026-11-23: candidate 64-bit metrics validated at 32 bits (FINDINGS F28, now `mixlab metrics`): the old record's lineage has a large adjacent two-bit defect (adj2 164 vs 1.1 for F21/F26); the two-bit metric matches PractRand order on 3 mixers, BIC does not. 64-bit pilot: fmix64/Mix13 fail BIC, Moremur fails the bit-reversed counter (18.6).
 - 2026-11-24: 64-bit work now lives on the `64bit` branch (worktree `../hash-finding-64bit`). `mixlab metrics` (src/metrics.rs, with tests) replaces the example and reproduces the F28 rows exactly.
+- 2026-11-25: shift-forced exact pairs at 64 bits (FINDINGS F40): 12 of 14 Stafford mixers (incl. Mix13 = SplitMix64) and XXH64_avalanche are forced, confirmed by BIC; fmix64, Lea64, Mix02, Mix05 sit 1 bit inside the boundary with |corr| 0.25-0.96. Next: BIC worst |corr| vs slack on random multipliers.
 
 ## 2026-11-24: new core search (F27)
 - Screened 516 previously unscored sign-folded low-16-bit core pairs plus
