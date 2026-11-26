@@ -21,15 +21,20 @@ USAGE:
   mixlab bic    --bits B --spec SPEC [--samples p16] [--seeds 1,2,3]   # sampled BIC, one line per seed
   mixlab metrics --bits B (--spec SPEC | --list FILE) [--kctr 24] [--nrand p22] [--ntwo p18] [--nbic p20]
                 [--seed S] [--out F.csv]   # 64-bit candidate scorecard (FINDINGS F28), CSV in noise units
+  mixlab forced --bits B [--shifts S0/S1/S2[/S3..]]  # shift-forced exact output pairs (F37, F39), any rounds;
+                                               # no --shifts: every 2-round template with s2 <= B/2, CSV template,pairs
   mixlab sweep  --bits B [--rounds R] (--exhaustive | --random N) [--seed S] --out FILE.csv
   mixlab search --bits B [--rounds R] [--start SPEC] [--iters N] [--neighbors K]
                 [--levels 16,18,20] [--final-samples LOG2] [--seed S] --out FILE.csv
   mixlab surrogate --bits B --spec SPEC [--compare]           # analytic (sampling-free) bias prediction
   mixlab surrogate --bits 32 --list FILE.csv [--baseline p20] # rank-correlate vs published exact biases
+  mixlab surrogate --bits B --score-list FILE [--out F.csv]  # batch surrogate bias, CSV spec,surrogate_bias (- = stdin)
   mixlab surrogate --bits 16 --random N [--top 0.1] [--baseline p12] [--seed S] [--out F.csv]
   mixlab scale  (--list FILE.csv | --bits 24 --random N) [--widths 12,16,20,24] [--maps offset:low,prop:high] [--truth]
                 [--baseline] [--seed S] --out F.csv   # exact small-width projections vs 32-bit exact
   mixlab race   --bits B --start SPEC [--iters N] [--neighbors K] [--n0 p14] [--cap p28] [--z 3] [--patience P] [--max-s2 S] [--fix-low-bits K] [--max-bic-corr C]
+                [--fix-shifts]  # only multiplier moves; the start's shifts never change
+                [--clean-shifts]  # never move to shifts that force an exact output pair (F37, F39)
                 [--verify-samples p31] [--candidates FILE] [--patience P] [--seed S] --out F.csv  # sequential racing search
   mixlab trace  --bits B (--start SPEC --path L | --list FILE.csv --bases N) [--neighbours K] [--reps R]
                 [--n0 p14] [--cap p28] [--zmax 6] [--max-s2 S] [--seed S] [--resume B:R] --out F.csv  # racing trajectories vs exact truth
@@ -37,7 +42,10 @@ USAGE:
                 [--reps 32] [--truth] [--seed S] [--out F.csv]  # variance of A-B with/without common inputs
 
 Sample counts may be given as 2^k via 'p<k>', e.g. --samples p24.
-Search with bits<=32 uses exact final evaluation unless --final-samples is set.";
+Search with bits<=32 uses exact final evaluation unless --final-samples is set.
+Exact scores and race sampling run on the GPU when one is available (8-32 bits),
+otherwise on the CPU with a note; any command takes --gpu (require the GPU) or
+--cpu (never use it). Both give identical counts.";
 
 struct Args {
     cmd: String,
@@ -150,7 +158,7 @@ fn eval_ref(r: &refs::Reference, a: &Args, force_exact: bool) -> String {
 fn eval_xmx(x: &Xmx, a: &Args, force_exact: bool) -> String {
     if (force_exact || a.has("exact")) && (3..=32).contains(&x.bits) {
         let t = Instant::now();
-        let c = mixlab::fast32::exact_xmx(x, true);
+        let c = mixlab::exact::exact_xmx(x, true);
         let e = Estimate { exact: true, n: c.n, score: c.score(), debiased: c.score(), ms: c.ms(), se_ms: 0.0, max_abs: c.max_abs() };
         let mut s = format!("{}  [{:.1}s]", fmt_est(&e), t.elapsed().as_secs_f64());
         if a.has("extra") {
@@ -166,8 +174,23 @@ fn eval_xmx(x: &Xmx, a: &Args, force_exact: bool) -> String {
     }
 }
 
+use mixlab::exact::Backend;
+
 fn main() {
     let a = Args::parse();
+    // GPU by default (falling back to the CPU with a note); --cpu / --gpu force one.
+    let backend = if a.has("cpu") {
+        Backend::Cpu
+    } else if a.has("gpu") {
+        Backend::Gpu
+    } else {
+        Backend::Auto
+    };
+    match mixlab::exact::set_backend(backend) {
+        Ok(Some(name)) => eprintln!("scoring on GPU: {name}"),
+        Ok(None) => {}
+        Err(e) => die(&format!("--gpu: {e}")),
+    }
     match a.cmd.as_str() {
         "refs" => {
             for r in refs::all() {
@@ -279,6 +302,7 @@ fn main() {
         "exact" => exact_list_cmd(&a),
         "metrics" => metrics_cmd(&a),
         "surrogate" => surrogate_cmd(&a),
+        "forced" => forced_cmd(&a),
         "scale" => scale_cmd(&a),
         "paired" => paired_cmd(&a),
         "design" => design_cmd(&a),
@@ -375,10 +399,14 @@ fn exact_list_cmd(a: &Args) {
         cfgs.push(Xmx::parse(bits, t).unwrap_or_else(|e| die(&format!("{path}:{}: {e}", i + 1))));
     }
     let t = Instant::now();
-    let scores: Vec<(f64, f64)> = cfgs
-        .par_iter()
-        .map(|x| if inverse { mixlab::search::exact_inverse_score_serial(x) } else { mixlab::search::exact_score_serial(x) })
-        .collect();
+    let scores: Vec<(f64, f64)> = if !inverse && mixlab::exact::gpu_active() {
+        // one config at a time: each GPU call already uses the whole device
+        cfgs.iter().map(mixlab::search::exact_score_serial).collect()
+    } else {
+        cfgs.par_iter()
+            .map(|x| if inverse { mixlab::search::exact_inverse_score_serial(x) } else { mixlab::search::exact_score_serial(x) })
+            .collect()
+    };
     let out: Box<dyn Write> = match a.get("out") {
         Some(p) => Box::new(File::create(p).unwrap_or_else(|e| die(&format!("create {p}: {e}")))),
         None => Box::new(std::io::stdout().lock()),
@@ -435,7 +463,7 @@ fn surrogate_cmd(a: &Args) {
             m
         };
         if a.has("compare") && (3..=32).contains(&bits) {
-            let c = mixlab::fast32::exact_xmx(&x, true);
+            let c = mixlab::exact::exact_xmx(&x, true);
             let ex: Vec<f64> = c.diffs().collect();
             let pe: Vec<f64> = pm.iter().map(|v| v.abs()).collect();
             let ee: Vec<f64> = ex.iter().map(|v| v.abs()).collect();
@@ -450,6 +478,27 @@ fn surrogate_cmd(a: &Args) {
             };
             println!("  top exact entries (in,out):     {}", top(&ex));
             println!("  top surrogate entries (in,out): {}", top(&pm));
+        }
+        return;
+    }
+    if let Some(path) = a.get("score-list") {
+        // Batch scoring, no truth column: first CSV column is the spec; a
+        // header line starting with "spec" is skipped. Output: spec,surrogate_bias.
+        let text = if path == "-" { std::io::read_to_string(std::io::stdin()).expect("read stdin") } else { std::fs::read_to_string(path).expect("read list") };
+        let configs: Vec<Xmx> = text
+            .lines()
+            .map(|l| l.split(',').next().unwrap().trim().trim_matches('"'))
+            .filter(|s| !s.is_empty() && !s.starts_with('#') && !s.starts_with("spec"))
+            .map(|s| Xmx::parse(bits, s).unwrap_or_else(|e| die(&e)))
+            .collect();
+        let pred: Vec<f64> = configs.par_iter().map(surrogate::score).collect();
+        let mut out: Box<dyn Write> = match a.get("out") {
+            Some(f) => Box::new(BufWriter::new(File::create(f).expect("create output"))),
+            None => Box::new(std::io::stdout().lock()),
+        };
+        writeln!(out, "spec,surrogate_bias").unwrap();
+        for (x, p) in configs.iter().zip(&pred) {
+            writeln!(out, "{x},{p:.10}").unwrap();
         }
         return;
     }
@@ -694,8 +743,8 @@ fn paired_cmd(a: &Args) {
     eprintln!("sampling done [{:.0}s]", t.elapsed().as_secs_f64());
     let truth: Option<(f64, Vec<f64>)> = (a.has("truth") && bits <= 32).then(|| {
         let t = Instant::now();
-        let tb = mixlab::fast32::exact_xmx(&base, true).ms();
-        let to: Vec<f64> = others.par_iter().map(|x| mixlab::fast32::exact_xmx(x, false).ms()).collect();
+        let tb = mixlab::exact::exact_xmx(&base, true).ms();
+        let to: Vec<f64> = others.par_iter().map(|x| mixlab::exact::exact_xmx(x, false).ms()).collect();
         eprintln!("exact truth done [{:.0}s]", t.elapsed().as_secs_f64());
         (tb, to)
     });
@@ -753,7 +802,7 @@ fn design_cmd(a: &Args) {
     let reps = a.num("reps", 32) as usize;
     let seed = a.num("seed", 1);
     let k = a.num("k", 8) as u32;
-    let truth = (a.has("truth") && bits <= 32).then(|| mixlab::fast32::exact_xmx(&x, true).ms());
+    let truth = (a.has("truth") && bits <= 32).then(|| mixlab::exact::exact_xmx(&x, true).ms());
     println!("{x}  n=2^{:.0} reps={reps}  (ms x1e9; plain-sampling noise floor 1/n = {:.4})", (n as f64).log2(), 1e9 / n as f64);
     if let Some(t) = truth {
         println!("  exact ms = {:.4}", t * 1e9);
@@ -785,6 +834,8 @@ fn race_cmd(a: &Args) {
         max_last_shift: a.get("max-s2").map(|v| v.parse().unwrap_or_else(|_| die("bad --max-s2"))),
         fix_low_bits: a.get("fix-low-bits").map(|v| v.parse().unwrap_or_else(|_| die("bad --fix-low-bits"))),
         max_bic_corr: a.get("max-bic-corr").map(|v| v.parse().unwrap_or_else(|_| die("bad --max-bic-corr"))),
+        fix_shifts: a.has("fix-shifts"),
+        clean_shifts: a.has("clean-shifts"),
     };
     let t = Instant::now();
     if let Some(path) = a.get("candidates") {
@@ -796,7 +847,7 @@ fn race_cmd(a: &Args) {
             .filter(|l| !l.trim().is_empty() && !l.starts_with('#'))
             .map(|l| Xmx::parse(bits, l.split(',').next().unwrap().trim_matches('"')).unwrap_or_else(|e| die(&e)))
             .collect();
-        let inc = if cfg.verify_samples.is_none() { mixlab::fast32::exact_xmx(&start, true).ms() } else { die("--candidates needs bits<=32") };
+        let inc = if cfg.verify_samples.is_none() { mixlab::exact::exact_xmx(&start, true).ms() } else { die("--candidates needs bits<=32") };
         let r = race(&cfg, inc, 0.0, cands, 1);
         println!("{cfg:?}
 incumbent {start} ms={:.6e}", inc);
@@ -833,7 +884,7 @@ incumbent {start} ms={:.6e}", inc);
 }
 
 fn exact_ms(x: &Xmx) -> f64 {
-    mixlab::fast32::exact_xmx(x, true).ms()
+    mixlab::exact::exact_xmx(x, true).ms()
 }
 
 /// Racing trajectories against exact truth, for offline threshold validation.
@@ -1018,5 +1069,36 @@ mod tests {
         let negative: Vec<f64> = estimates.into_iter().filter(|v| *v < 0.0).collect();
         assert!(negative.len() >= 2);
         assert!(negative.windows(2).any(|p| p[0] != p[1]));
+    }
+}
+
+/// `mixlab forced`: exact output pairs that the shifts alone force (F37).
+fn forced_cmd(a: &Args) {
+    use mixlab::forced::{forced_pairs, forced_pairs_rounds};
+    let bits = a.num("bits", 32) as u32;
+    if let Some(t) = a.get("shifts") {
+        let s: Vec<u32> = t
+            .split('/')
+            .map(|v| v.parse().unwrap_or_else(|_| die(&format!("bad shift {v}"))))
+            .collect();
+        if s.len() < 2 || s.len() > 5 || s.iter().any(|&v| v == 0 || v >= bits) {
+            die("--shifts needs S0/S1[/S2...] (1-4 rounds), each in 1..bits");
+        }
+        let pairs = forced_pairs_rounds(bits, &s);
+        if pairs.is_empty() {
+            println!("{t}: no forced pair");
+        }
+        for p in pairs {
+            println!("{t}: input {} -> out {},{} corr {:+}", p.input, p.out_lo, p.out_hi, p.sign);
+        }
+    } else {
+        println!("template,pairs");
+        for s0 in 1..bits {
+            for s1 in 1..bits {
+                for s2 in 1..=bits / 2 {
+                    println!("{s0}/{s1}/{s2},{}", forced_pairs(bits, s0, s1, s2).len());
+                }
+            }
+        }
     }
 }

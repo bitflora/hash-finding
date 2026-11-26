@@ -261,7 +261,8 @@ final shift set to 14, 15, 16 and 17. BIC at 2^16 samples, seeds 1–3.
   input bit s1 and the outputs are {0, s2}, exactly the two-bit parity set F3
   predicts. Avalanche bias cannot detect this.
 - **s2 = 15:** max |z| is 86–211, except fmix32's multipliers, which give a second
-  exact pair: input 15 → outputs (2, 17). F3 does not explain that pair.
+  exact pair: input 15 → outputs (2, 17). F3 does not explain that pair;
+  F37 does (a shift-forced pair at 16/13/15).
 - **s2 = 14:** max |z| is 33–89 for all 7. For the record, s2 = 13 gives 25.6 and
   s2 = 12 gives 7.8 (ideal ≈ 4.6).
 - **The bias metric pulls the wrong way.** lowbias32 scores 0.1735 at s2 = 16 but
@@ -1033,7 +1034,600 @@ early acceptance, so each accepting chunk stopped early (rest untested).
   - So the worse BIC worst pair (0.60 vs 0.40) does not show up as worse
     PractRand results here. Same limits as F21: one input pattern, R is not a
     calibrated scale; modes 0, 3 and 4 are untested.
-- Not yet: hash-prospector `-e`; a local search centred on F26 itself.
+- Not yet: hash-prospector `-e`. (The local search centred on F26 is F29.)
+
+### F27. Arithmetic core search finds 476 previously unseen pairs; best reaches 0.11718 (exact bias; one campaign)
+
+2026-11-24. `analysis/new_core_search.py`; all artifacts in
+`results/new_cores_2026_11_24/`. The current overall record remains F26's
+**0.09966791588921688**. This search found useful new starting points, not a
+record or a better demonstrated bias/BIC trade-off.
+
+**Design and novelty.** At shifts 16/15/15, generate first-multiplier cores
+`a = q^-1 * r mod 2^16`, with q in {3,5,7,9,17} and 32 small signed odd
+residuals per q (16 closest to zero, 16 sampled within +/-1023). Pair them
+with second cores 2d97, 3597 and 34d7. Separately vary bits 11-15 of a
+second core ending in 0x597, including negation, with first cores 3335,
+32d3 and cd35. Include random first-core controls with the same second-core
+pool. Deduplicate core pairs after independently identifying each 16-bit
+core with its modular negative; this is a search restriction motivated by
+F12, not an exact symmetry of score.
+
+- Freeze the prior exact dataset: 2,535 specs, 293 sign-folded core pairs.
+- Exclude those pairs from the new groups. This leaves **516 previously
+  unscored pairs**: 333 arithmetic, 87 shared-low-11-bit, 96 random.
+- Add 6 known control pairs. Attach the same three high-half pairs to each:
+  9c01/335a, e003/549a, and the seeded random pair ef87/a5c4.
+- Total: **1,566 configurations**, screened at 2^22 inputs, seed 2401.
+- Independently rescreen the best extension of the best 8 distinct pairs
+  per group at 2^26, seed 2402 (62 configurations; the known group has 6).
+- Score 17 finalists exactly: the best 2 per group plus the best 8 overall
+  by the independent screen. The F21 control reproduces all 17 digits.
+- A separate scan of prior saved specs finds that **476** of the pairs
+  were absent even from generated candidate lists. Another 40 had appeared
+  in generated lists but had no saved exact score. See `prior_seen.csv`.
+
+**Refinement and exact results.** Select the best four new pairs with
+distinct sign-folded first cores. Fix both low 16-bit halves and the shifts.
+For each pair, run two seeds with two rounds each: 96 high-bit variants,
+2^22 screening, fresh 2^26 rescreening of the top three, exact scoring of
+one proposal, and acceptance only on exact improvement. Variants include
+all single high-bit flips, short arithmetic steps in the high halves, mixed
+2-6-bit flips, and random high-half replacements.
+
+| Low-16-bit pair (raw) | Best full spec | Initial exact bias | Best exact bias | Previously generated pair? | BIC worst abs(corr), 3 seeds |
+|---|---|---|---|---|---|
+| 3335 / 4597 | `[16 e0073335 15 509a4597 15]` | 0.12141145984169195 | **0.11599999499509583** | yes; previously unscored | 0.398-0.401 |
+| d2d3 / 34d7 | `[16 9c04d2d3 15 335a34d7 15]` | 0.13308051097832266 | **0.11717554315024437** | no | 0.648-0.649 |
+| 3353 / 34d7 | `[16 e0033353 15 549a34d7 15]` | 0.12560516705290276 | 0.12560516705290276 | no | 0.598-0.600 |
+| 552d / 2d97 | `[16 dc01552d 15 335a2d97 15]` | 0.13060397347235267 | 0.13059123885031584 | no | 0.334-0.338 |
+
+An initial adaptive-racing pilot on 3335/4597 accepted two moves before
+being interrupted to bound refinement cost across all four pairs. Its last
+incumbent was re-evaluated exactly and reused by seed zero of the bounded
+search. Thus the first row received extra search effort; do not compare
+refinement efficiency between rows. The partial pilot and its status are
+retained. All final bias values are full-domain mixlab evaluations; BIC uses
+2^18 inputs per seed, seeds 1/2/3, and still shows strong pair correlations.
+No new PractRand measurements were made.
+
+**What the arithmetic pattern predicts in this campaign.** The q=5 group
+has the largest coarse-screen fraction below ms=4e-8 (bias scale 0.2):
+36/192 = **18.75%**, versus 10/288 = **3.47%** for matched random first
+cores. The shared-low-11-bit group has the lowest new-group median ms
+(1.13e-7 versus 7.29e-7 for random). These are descriptive sampled results,
+not exact proportions or independent statistical replications: extensions
+and input samples are shared.
+
+The best unseen pair comes from `17 * 0xd2d3 = 14 * 65536 + 3`.
+The q=5 finalist satisfies `5 * 0x3353 = 65536 + 159`. However, the q=9
+winner also satisfies `3 * 0x552d = 65536 - 121`, so its denominator label
+does not establish a distinct mathematical family. The selected pairs are
+only 2-3 bit changes from prior exact sign-folded pairs, and d2d3 shares
+its bottom 13 bits with 32d3. Novel saved pairs do not imply independent
+carry structures.
+
+**Reading.** Small-denominator residuals and the shared low-11-bit pattern
+are useful biased candidate generators in this run. They have not exposed
+a superior independent basin. The coarse screens can miss promising
+extensions (the F26 control's best extension was not the one retained), and
+the small refinement budget establishes no local-optimum or family-floor
+claim. q=5 enriches promising starts; q=17 supplies the best previously
+unseen pair after refinement. Neither improves the current record.
+
+**Reproduction.** Build `harness/examples/screen_list.rs` in release mode,
+then run the script's `generate screen exact bounded verify history summary`
+stages from the repository root. Existing completed rows/rounds are reused.
+To regenerate the extra first-row pilot from scratch, run `refine` until
+seed 2500 logs its second accepted move, interrupt it, then run `bounded`;
+the retained partial pilot otherwise supplies that starting point.
+The Rust wrapper delegates all score computation to the existing SIMD
+sampler and retains signed debiased ms. The generic/SIMD sampled-count
+regression passed, as did checks of oddness, residual congruences, novelty,
+resume behavior and changed-seed rejection. JSON/CSV files retain selection
+rules, seeds, budgets, exact proposals, rejected moves and final scores.
+
+### F29. Local search around F26 finds `[16 cb0332d3 15 549a3597 15]` = 0.09908399853581717 (exact, two independent counters)
+
+(Numbered F29 because F27–F28 are on the `64bit` branch.) 2026-11-24.
+The F25/F26 recipe, centred on F26 `[16 e00332d3 15 549a3597 15]`:
+`bash analysis/queue_local_search.sh "[16 e00332d3 15 549a3597 15]"
+results/ironborn_ideas/local_e003 3000 SEEN`, with SEEN listing every
+candidate CSV from `local_549a/` and `beam_b203/`. Outputs are in
+`results/ironborn_ideas/local_e003/`. Every candidate was raced against F26
+with early acceptance. Total run time was 3.1 h.
+
+| step | candidates | accepted (exact bias) |
+|---|---|---|
+| radius 2 | 2,193 (155 already tried were skipped) | none |
+| beam 1 | 2,186 | none |
+| beam 2 | 4,059 | **`[16 cb0332d3 15 549a3597 15]` 0.09908399853581717** (chunk 4; the rest of that chunk is untested) |
+
+- **F26 is a radius-2 optimum, and nothing in beam 1 beat it.** The
+  improvement came at radius 4: 4 bit flips in m0's top byte (`e0` -> `cb`).
+  The core pair `32d3/3597` and m1 are unchanged.
+- Exact bias **0.09908399853581717** on `mixlab eval --exact` (26 s) and on
+  `examples/exact_generic.rs` (168 s). That is 0.59% below F26, 2.9% below
+  F21 and 7.4% below TheIronBorn's 0.10704.
+- Issue #12 metric 0.035235, the best yet (F25 0.035309, F26 0.035701).
+- BIC (2^16 inputs, seed 1) is the same as F26: worst correlation 0.60
+  (input 0 -> outputs 2,17), max|z| 154, the `32d3` signature.
+- **Also below 0.1:** the F25 radius-2 race (`local_549a/r2_k0`) had
+  accepted `[16 f00332d3 15 549a3597 15]`, but F26 did not report it. It
+  scores **0.09994230415343848** on both counters, with issue #12 metric
+  0.035508.
+- m0's top byte keeps moving within this core: `b2`, `b7`, `e0`, `f0` and
+  `cb` all score at or below 0.1008 with m1 `549a3597`. An exhaustive exact
+  sweep of that byte (256 specs) is the obvious next check.
+- Not yet: PractRand; hash-prospector `-e`; a local search centred on F29;
+  the untested rest of beam-2 chunk 4.
+
+### F30. Exact sweep of m0's top byte finds `[16 4b0332d3 15 549a3597 15]` = 0.09873011186879989 (exact, two independent counters)
+
+2026-11-24. All 256 values of bits 24-31 of m0, with the rest of F29
+fixed, scored exactly: `python analysis/topbyte_sweep.py run "[16 cb0332d3
+15 549a3597 15]" m0 results/ironborn_ideas/topbyte_cb03_m0` (`mixlab exact
+--list`, 12 threads, 65 min), then `summary`. Outputs are in
+`results/ironborn_ideas/topbyte_cb03_m0/`.
+
+| top byte | exact bias | flips from F29 |
+|---|---|---|
+| **4b** | **0.09873011186879989** | 1 (bit 31) |
+| cb (F29) | 0.09908399853581717 | 0 |
+| e0 (F26) | 0.09966791588921688 | 4 |
+| f0 | 0.09994230415343848 | 5 |
+| 0b | 0.10039535220465691 | 2 |
+| b7 | 0.10073628061716855 | 5 |
+| b2 (F25) | 0.10075753534782024 | 5 |
+
+- **New best, 0.09873011186879989**, 0.36% below F29. Same value on
+  `examples/exact_generic.rs` (84 s). It is F29's radius-1 neighbour, which
+  no search had tried: F29 was found by a search centred on F26.
+- With the rest fixed, this byte is now exhausted: 4b is its exact optimum.
+- Issue #12 metric 0.035315: worse than F29 (0.035235) and F25 (0.035309),
+  so the two metrics again prefer different mixers.
+- BIC (2^16, seed 1) unchanged: worst corr 0.60 (in 0 -> out 2,17),
+  max|z| 154.
+- **The byte matters but is not bit-separable.** Bias over the 256 values
+  ranges 0.0987-0.1213 (median 0.1081; 4 values below 0.1, 51 below 0.105).
+  The largest single-bit effect, the difference in mean bias with the bit
+  set versus clear, is only 0.0023 (bit 26), and medians by top nibble range
+  0.1068-0.1108. The good values are scattered (4b, cb, e0, f0, 0b), so the
+  byte acts jointly, not bit by bit. Every top-byte value that earlier local
+  searches accepted (b2, b7, e0, f0, cb) is in the top 7.
+- Not yet: the same sweep of m1's top byte with m0 = `4b0332d3` (done:
+  F31); PractRand; hash-prospector `-e`.
+
+### F31. Exact sweep of m1's top byte: F30 is already optimal there (exact; no new best)
+
+2026-11-24. All 256 values of bits 24-31 of m1, with F30's m0 `4b0332d3`
+and the rest fixed: `python analysis/topbyte_sweep.py run "[16 4b0332d3 15
+549a3597 15]" m1 results/ironborn_ideas/topbyte_4b03_m1` (64 min).
+
+| top byte | exact bias | flips from F30 |
+|---|---|---|
+| **54 (F30)** | **0.09873011186879989** | 0 |
+| d4 | 0.09905794251693231 | 1 (bit 31) |
+| 94 | 0.10012620964659884 | 2 |
+| 74 | 0.10049928261110645 | 1 |
+| 14 | 0.10051539973246745 | 1 |
+| f4 | 0.10070938244159955 | 2 |
+
+- **F30's `54` is the exact optimum of m1's top byte.** F30 is therefore
+  optimal in each top byte separately (m0 by F30, m1 here), so alternating
+  byte sweeps have converged after one round. Changing both bytes at once
+  is not ruled out.
+- **Unlike m0's byte, m1's byte has structure.** Its spread is much wider
+  (0.0987-0.2303, median 0.1170), and the low bits of the byte dominate:
+  mean bias with bit 24 set vs clear is 0.1333 vs 0.1128 (bit 25: 0.1287 vs
+  0.1174; bit 26: 0.1175 vs 0.1286), while bits 29-31 move it by under
+  0.002. The 6 best values all have low nibble 4 (`x4`), as do 11 of the
+  top 20. The m1 high half F20-F26 settled on (`549a`, also `d49a`) fits
+  this pattern.
+- Not yet: a joint search over both top bytes (done: F32), or bits 16-23;
+  PractRand; hash-prospector `-e`.
+
+### F32. Joint sweep of both top bytes: no pair beats F30; the two bytes act almost additively (exact finalists; sampled screen)
+
+2026-11-24/25. All 65,536 (m0 top byte, m1 top byte) pairs around F30,
+everything else fixed. `analysis/joint_topbyte_sweep.py`, outputs in
+`results/ironborn_ideas/joint_topbyte_4b03/`.
+
+**Calibration first.** The 511 specs F30/F31 scored exactly were screened
+with two seeds per budget. The worst sampled rank (of 511) of a true top-10
+spec was 271 at 2^24, 160 at 2^26 and 29 at 2^28. The 2^24 screen was
+therefore dropped.
+
+**Pipeline.** Screen all pairs at 2^26 (seed 3101, 4.7 h); rescreen the
+best 4,096 with fresh samples at 2^28 (seed 3102, 1.7 h); score the best 64
+exactly (22 min). Then, because the screen had missed F29, exactly score
+the 24 not-yet-scored two-byte pairs with the best additive prediction
+(below; 8 min). 88 new exact scores in all.
+
+| m0 byte / m1 byte | exact bias | source |
+|---|---|---|
+| **4b / 54 (F30)** | **0.09873011186879989** | finalist |
+| 4b / d4 | 0.09905794251693231 | finalist (= F31 runner-up) |
+| cb / 54 (F29) | 0.09908399853581717 | missed by the screen |
+| cb / d4 | 0.09936563208435061 | additive check |
+| e0 / 54 (F26) | 0.09966791588921688 | finalist |
+| f0 / 54 | 0.09994230415343848 | missed by the screen |
+| e0 / d4 | 0.10004414175138568 | finalist |
+| f0 / d4 | 0.10004911977533627 | additive check |
+
+- **No new best.** Every exactly scored pair is worse than F30. Of the 6
+  known pairs below 0.1, all use m0 byte 4b, cb, e0 or f0 and m1 byte 54 or
+  d4, the best single-byte values of F30 and F31.
+- **The two bytes act almost additively.** Predict a pair's bias as F30's
+  bias plus each byte's change from F30 in its single-byte sweep. For the 69
+  two-byte pairs scored exactly, the error is at most 7.7e-4 (median about
+  1.5e-4), small next to the byte effects (up to 0.022 for m0, 0.13 for
+  m1). Under this model F30 is the joint optimum, which is consistent with
+  the alternating sweeps stopping at F30 after one round.
+- **Limits.** The sampled screen is noisy: F30 ranked 178 in the screen and
+  33 in the rescreen, and F29 and `f0/54` did not reach the 64 finalists. A
+  pair that is much better than additive and ranked poorly in both screens
+  is not excluded. The residual range matters here. The cheapest two-byte
+  move from F30 (cb with d4) is predicted to cost only 6.8e-4, and the
+  most negative residual seen was -7.7e-4. So the residuals alone do not
+  rule out a better pair. The 24 best-predicted unscored pairs were scored
+  exactly for that reason. None beats F30, and the closest ones have small
+  residuals (cb/d4: -4.6e-5).
+- Not yet: the same treatment of bits 16-23; PractRand; hash-prospector
+  `-e`.
+
+### F33. Bit-position importance around F30: m0 steps down at bit 15, m1 at bit 22; the "16-bit core" is half real (exact; one base mixer, one template)
+
+2026-11-25. Is the low-16-bit core (F10, F14, F16) a property of
+multiplication, or of the 16/15/15 shifts? Earlier tests only ever split
+at 16. `analysis/bit_sensitivity.py`; data and summary in
+`results/bit_sensitivity/` (103 exact scores, 35 min).
+
+**Method.** (a) All 62 single-bit flips of F30's multipliers (bits 1-31;
+bit 0 would make them even). (b) Keep the low k bits of both multipliers,
+k = 8, 12, 16, 20, 24, and draw the rest at random: 8 draws, the same
+draws for every k (paired).
+
+**(a) Single flips, bias / F30's bias.**
+
+| bits | m0 median (range) | m1 median (range) |
+|---|---|---|
+| 1-14 | 1.75 (1.35-2.41) | 1.81 (1.31-4.95), bits 1-21 |
+| 15-21 | 1.24 (1.18-1.41) | (included above) |
+| 22-31 | 1.09 (1.00-1.28) | 1.11 (1.00-1.17) |
+
+- **m0 has a step between bits 14 and 15.** Every flip of bits 8-14
+  (min 1.53) costs more than every flip of bits 15-21 (max 1.41). The step
+  sits at s1 = 15 and next to s0 = 16, so it may be tied to the shifts.
+- **m1 has no step at 16.** Bits 16-21 cost almost as much as low bits
+  (median 1.60, range 1.36-2.51); the step is between 21 and 22 (min 1.31
+  vs max 1.17).
+- Above bit 22, both multipliers fall off smoothly toward 1.0 at bit 31,
+  which fits F30-F32's small, additive top-byte effects.
+
+**(b) Core width, exact bias of the 8 draws.**
+
+| k | min | median | max | better than k−4, paired |
+|---|---|---|---|---|
+| 8 | 0.243 | 1.433 | 2.989 | — |
+| 12 | 0.243 | 0.739 | 1.556 | 5/8 |
+| 16 | 0.152 | 0.204 | 2.030 | 7/8 |
+| 20 | 0.139 | 0.200 | 0.451 | 4/8 |
+| 24 | 0.116 | 0.131 | 0.159 | 8/8 |
+
+- Bits 12-15 bring the big gain (median 0.74 → 0.20); bits 16-19 bring
+  none (4 of 8 draws better); bits 20-23 bring a reliable one (8/8).
+- So m1's bits 16-21 matter singly in F30's context (a), but kept on a
+  random background they do not help (b). Their good values depend on the
+  bits above them, while bits 0-15 are good whatever lies above. F30's core
+  with random high halves (median 0.204) is better than the record's (F16,
+  0.269 over 16 draws).
+
+**Reading.** Multiplication alone predicts a smooth decline with bit
+position (bit j of m reaches only product bits ≥ j and input bits ≤ 31−j).
+That holds above bit 22. Below it there are steps that a smooth slope does
+not explain: m0's at 14/15, and the core-width plateau at 16-20. That
+plateau is why a 16-bit cut looked natural. Whether the steps move with the
+shifts is not settled by one template; repeating (a) and (b) at a
+non-16/15/15 template in Plan A step A4 would settle it
+(`bit_sensitivity.py --base SPEC`).
+
+**No new sub-0.10704 mixers.** 9 of the 103 are below 0.10704 (top-bit
+flips), all already scored in F30-F32. Rerunning
+`collect_explored32.py` also picked up the campaigns since 2026-11-22:
+`explored32.csv` now has 3,365 specs, 551 of them below 0.10704 (was
+1,498 and 54).
+
+### F34. Plan A, equal-budget races at 9 shift templates: 16/15/15 still wins by ≥0.011 (exact winners; 6 races per template)
+
+2026-11-25. Plan A steps A1-A2 (plan.md), `analysis/shift_templates.py`;
+everything is in `results/shift_templates/` (54 races, ~1.5 h on the GPU
+backend).
+
+**A1 screen.** 144 templates (s0 13-18, s1 12-17, s2 12-15) × 84 starts
+(64 random odd pairs, plus the 20 best known low-16-bit core pairs with
+random high halves), sampled bias at 2^22. Ranked by the 10th percentile
+over all starts, 16/15/15 came first, then 17/15/15, 15/15/15, 15/13/15,
+18/15/15, 16/13/15, 14/15/15, 14/13/15 and 16/14/15
+(`templates_ranked.csv`). The ranking is tilted toward the control because
+the core starts reuse cores tuned at 16/15/15. On random starts alone the
+best p10s were 16/13/15, 17/13/15 and 16/12/15.
+
+**A2 races.** For the top 8 templates plus 16/15/15, the 3 best starts
+(best core start, best random start, best start from another core)
+× seeds 1, 2. Settings: `--fix-shifts`, 25 iterations, patience 6,
+96 neighbours. Every winner was scored exactly.
+
+| template | best | median | worst | best spec | BIC worst \|corr\| (2^20, 5 seeds) |
+|---|---|---|---|---|---|
+| 16/15/15 | **0.10471** | 0.12493 | 0.13271 | `[16 f13f3335 15 cca5d269 15]` | 0.656 |
+| 15/15/15 | 0.11566 | 0.13765 | 0.18517 | `[15 c6f05553 15 7b5a2d97 15]` | 0.335 |
+| 14/15/15 | 0.12879 | 0.14021 | 0.15730 | `[14 c60d1553 15 4c572da3 15]` | 1.000 |
+| 17/15/15 | 0.12908 | 0.13643 | 0.17282 | `[17 a20cb335 15 4d6e2d97 15]` | 0.402 |
+| 18/15/15 | 0.12959 | 0.14992 | 0.20555 | `[18 f9bc2aad 15 2da9d269 15]` | 1.000 |
+| 16/14/15 | 0.14175 | 0.16420 | 0.17760 | `[16 0a3c7335 14 4668ed67 15]` | 0.313 |
+| 16/13/15 | 0.15132 | 0.15983 | 0.17588 | `[16 404132cb 13 f1a9b69b 15]` | 1.000 |
+| 15/13/15 | 0.16513 | 0.18025 | 0.19353 | `[15 3f587293 13 cea34975 15]` | 1.000 |
+| 14/13/15 | 0.18015 | 0.19673 | 0.21400 | `[14 6b183335 13 cb9ad26d 15]` | 1.000 |
+
+- **Under equal budget, 16/15/15 is the best template.** Its best race
+  beats the next template (15/15/15) by 0.011, and its median is lower than
+  every other template's median. Changing only s0 (14, 15, 17, 18) costs
+  less than changing s1 (13, 14). Every s1 ≠ 15 template stays above 0.14.
+- **Plan A's A3 gate is not met.** A3 needs another template's best within
+  ~5% of the control's (≤ 0.110), and 15/15/15's 0.11566 is 10% above.
+- **Exact output-bit pairs.** Five of the nine best winners have a worst
+  BIC pair with |corr| = 1.000 (|z| = 1024 = √n). These are 14/15/15,
+  18/15/15, 16/13/15, 15/13/15 and 14/13/15. In every template the worst
+  output pair is (2, 17), which is s2 = 15 apart. 16/15/15, 15/15/15 and
+  17/15/15 avoid an exact pair. Whether this is structural for those
+  shift combinations (in the spirit of F3/F11) or specific to these
+  multipliers is not yet derived.
+- **Limits.** Each race has one seed per start, there are 6 races per
+  template, and the budget is short. 16/15/15's record (F30, 0.09873) took
+  far more effort than this, so the claim is only about equal budget. All
+  templates keep s2 = 15, because no s2 ≤ 14 template reached A1's top 9.
+
+**Sub-0.10704 mixers: 2 new**, both 16/15/15 from race T16_15_15_k0_s1:
+`[16 f13f3335 15 cca5d269 15]` = 0.1047107021 and
+`[16 b13f3335 15 cca5d269 15]` = 0.1066765664 (`below_10704.csv`). Their
+core pairing (…3335 / …d269) is already known: the F21/F22 crossover
+family has 7 others below 0.10704, best 0.10344. The race reached it from
+a random high half (f13f… instead of …013335). Rerunning
+`collect_explored32.py` gives `explored32.csv` 4,013 specs (was 3,365),
+553 of them below 0.10704 (was 551).
+
+### F35. Other templates: 31 of 144 have a shift-forced exact BIC pair, and new cores do not lift 15/15/15 (exact winners; one campaign)
+
+2026-11-25. Follow-up to F34: were the other templates held back because
+every start reused cores tuned at 16/15/15? Three parts, all scored by
+mixlab.
+
+**(a) Exact output pairs are often forced by the shifts.**
+`analysis/exact_pair_scan.py`, `results/exact_pair_scan/`. For all 144
+Plan A templates, 16 random odd multiplier pairs each, `mixlab bic` at 2^16,
+seed 1. In **31 templates every draw** has a pair with |corr| = 1.000, and
+in 5 more some draws do. The 31 include every F34 template that showed an
+exact pair (14/15/15, 18/15/15, 16/13/15, 15/13/15, 14/13/15), so those
+are capped by structure, not by their multipliers. The worst output pair is
+always (k, k+s2); the flipped input bit is s0+s1+2 or s1+2 (for
+example 14/15/15: input 31; 16/13/15: input 15). Clean s2 = 15 templates
+include 16/15/15, 15/15/15, 17/15/15, 16/14/15, 15/16/15 and 16/16/15.
+Sampled at 2^16 with one seed, so "exact" here means |corr| printed as
+1.0000. F37 derives the mechanism and confirms all 144 templates.
+
+**(b) Bit importance at two more templates** (`bit_sensitivity.py --base`,
+`results/bit_sensitivity_15_15_15/`, `results/bit_sensitivity_16_14_15/`;
+one base mixer each, the F34 winners).
+- 15/15/15: m0's step is at bits 14/15 (flip cost 1.50× vs 1.14×), the
+  same place as at 16/15/15 (F33). Changing s0 did not move it.
+- 16/14/15: the step is at bits 11/12 (1.95× vs 1.22×). With s1 changed,
+  it moved.
+- Core width at 15/15/15: median 0.99 / 0.45 / 0.23 / 0.20 / 0.15 for
+  k = 8 / 12 / 16 / 20 / 24, the same plateau shape as F33.
+
+**(c) Template-native core search at 15/15/15.**
+`analysis/native_cores.py`, `results/native_cores/15_15_15/`.
+- Stage 1: 20,000 random sign-folded core pairs and 1,571 F27-style
+  arithmetic pairs (q ∈ {3,5,7,9,17}), none in `explored32.csv`, plus the
+  30 best 16/15/15 core pairs ("transplant"), each with the same 2 random
+  high halves; sampled at 2^22 (43,256 specs, 11 min).
+- Stage 2: top 300 pairs by stage-1 mean plus all transplants, 8 fresh
+  high halves each, new seed. In the top 40 by median: **24 transplants**
+  (of 30), 9 arithmetic (of 1,571), 7 random (of 20,000).
+- Exact: best extension of the top 40 non-transplant pairs and the top 5
+  transplants. Best native 0.17823, best transplant 0.17766.
+- Races (`--fix-shifts`, campaign defaults: 25 iterations, patience 6,
+  96 neighbours), top 10 native finalists and top 3 transplants, seeds 1, 2:
+
+  | starts | races | best | median | worst |
+  |---|---|---|---|---|
+  | native cores | 20 | 0.12521 `[15 d7f34cd3 15 e9173523 15]` | 0.14377 | 0.16844 |
+  | transplanted 16/15/15 cores | 6 | 0.12783 `[15 a5c2aaad 15 ca3a3597 15]` | 0.13031 | 0.15123 |
+  | F34's 15/15/15 races (for reference) | 6 | 0.11566 | 0.13765 | 0.18517 |
+
+**Reading.**
+- At 15/15/15 the transplanted cores were not a handicap: they dominate
+  the core screen, and their races match the native ones. That fits (b):
+  15/15/15 keeps s1 = 15, and the core seems to follow s1.
+- Searching 21,600 new cores found nothing that races better than F34's
+  start choice did. 15/15/15 still sits ≥ 0.011 above 16/15/15's F34 best
+  under a comparable budget, so the A3 gate stays unmet.
+- Templates with s1 ≠ 15 are where native cores should matter most, but
+  most of them have a forced exact pair (a); 16/14/15, 15/16/15 and
+  16/16/15 are the clean exceptions.
+- Limits: one template, one stage-1 seed, short races, n = 1 base mixer
+  per bit-importance profile.
+
+**No new sub-0.10704 mixers** (best 0.12521). Rerunning
+`collect_explored32.py` gives `explored32.csv` 4,513 specs (was 4,013),
+still 553 below 0.10704.
+
+### F36. Native cores at 16/14/15: better screens, slightly better races, still ≥ 0.039 behind 16/15/15 (exact winners; one campaign)
+
+2026-11-25. F35(c) repeated at 16/14/15, the clean template where s1 ≠ 15
+and F35(b) showed m0's step moving (bits 11/12). Same script, settings and
+budget: `python analysis/native_cores.py <stage> --template 16/14/15`,
+`results/native_cores/16_14_15/` (21,628 pairs, 43,256 stage-1 specs,
+stage 2 on 322 pairs, 45 exact finalists, 26 races; about 1.3 h).
+
+| | 15/15/15 (F35) | 16/14/15 |
+|---|---|---|
+| transplants in stage-2 top 40 (of 30) | 24 | 13 |
+| best exact finalist, native / transplant | 0.17823 / 0.17766 | **0.20476** / 0.22561 |
+| native races (20): best / median | 0.12521 / 0.14377 | 0.14373 / 0.16628 |
+| transplant races (6): best / median | 0.12783 / 0.13031 | 0.15730 / 0.16525 |
+| F34 races at this template: best | 0.11566 | 0.14175 |
+
+- **Where s1 changes, transplanted cores lose their edge in screening.**
+  They fill 13 of the top 40 (24 at 15/15/15), and the best native finalist
+  beats the best transplant by 0.021. The best native races beat the best
+  transplant race by 0.014, but the medians are equal (0.166 vs 0.165), so
+  the race advantage rests on two races.
+- **The template is still far behind.** The best of 26 races (0.14373,
+  `[16 9cbb674b 14 e1972539 15]`) does not beat F34's 0.14175 there, and is
+  0.039 above 16/15/15's F34 best (0.10471) under a comparable budget.
+- Together with F35: core origin matters a little when s1 moves, but not
+  enough to close the gap between templates. The template ranking from F34
+  stands.
+
+**No new sub-0.10704 mixers** (best 0.14373). `explored32.csv` now has
+4,793 specs (was 4,513), still 553 below 0.10704.
+
+### F37. The shift-forced exact pairs follow a closed-form rule (solid: derived, exhaustive at 8-12 bits, matches all 144 F35 templates)
+
+2026-11-25. Derives F35(a)'s observation, and with it F11's s2 = 16 pair and
+the second fmix32 pair F11 left unexplained. Code: `harness/src/forced.rs`
+(`forced_pairs`, `exact_pairs_exhaustive`), `mixlab forced`, tests in
+`harness/tests/forced_pairs.rs`.
+
+**Mechanism.** Odd multiplication keeps the lowest bit of an XOR
+difference: if a and b first differ at bit t, then m·a and m·b agree below
+t and differ at t. Flip input bit i of `[s0 m0 s1 m1 s2]` at width n:
+1. v = x ^ (x >> s0) first differs at a = i − s0 (if i ≥ s0) or a = i.
+2. w = m0·v first differs at a too.
+3. z = w ^ (w >> s1) mixes w_k with w_{k+s1}. If a ≥ s1 + j, z is unchanged
+   below bit j. Bit j is also unchanged if a > s1 + j, and always flips if
+   a = s1 + j.
+4. y = m1·z inherits this, so y_j never flips or always flips.
+5. The final xorshift gives out_k = y_k for k ≥ n − s2, and
+   out_j = y_j ^ y_{j+s2}. So for j ≥ n − 2·s2,
+   Δout_j ^ Δout_{j+s2} = Δy_j is constant.
+
+So input bit i forces the output pair (j, j+s2) for every odd multiplier
+pair when max(0, n − 2·s2) ≤ j < n − s2 and s1 + j ≤ a(i) < s1 + j + s2.
+The correlation is −1 when a = s1 + j and +1 when a > s1 + j. The upper
+bound only excludes cases where both output flips are constant; it never
+binds at 32 bits with s2 ≥ 8.
+
+**At 32 bits** (s2 from 8 to 16) this reduces to: a template is clean iff
+
+    s0 + s1 ≥ 2·s2   and   s0 − s1 ≤ 32 − 2·s2
+
+checked against `mixlab forced` on all 8,649 such templates. Otherwise the
+worst pair is (32 − 2·s2, 32 − s2), triggered by input s1 + 32 − 2·s2 (when
+that is < s0) or s0 + s1 + 32 − 2·s2 (when < 32).
+- s2 = 15: clean iff s0 + s1 ≥ 30 and s0 ≤ s1 + 2. At s1 = 15 only
+  s0 ∈ {15, 16, 17} are clean, which is exactly F34's split: 14/15/15 and
+  18/15/15 carry the pair, 15/15/15 and 17/15/15 do not. 16/14/15 sits on
+  both boundaries (30 and 2).
+- s2 = 16: the pair is (0, 16) with trigger s1 or s0 + s1, which is F3/F11.
+  It is clean only when s0 + s1 ≥ 32 and s0 ≤ s1 (for example 16/16/16).
+- F11's unexplained second pair, fmix32's multipliers at 16/13/15 with
+  input 15 → (2, 17), is this rule: a = 15 = s1 + 2.
+- Of the 14,415 32-bit templates with s2 ≤ 15, 3,815 are forced.
+
+**Checks.**
+- The rule matches F35(a) on all 144 templates: the 31 templates where
+  every draw had an exact pair are exactly the forced ones. The 5
+  templates where only some draws had one are multiplier-specific, not
+  shift-forced.
+- Exhaustively at 8, 10 and 12 bits, for every template with s2 ≤ n/2 and
+  12 random multiplier pairs each (1,327 templates): every predicted
+  relation holds for every input. Every predicted pair is a real
+  correlation in some draw. Every pair exact in all 12 draws is predicted,
+  so at these widths no other multiplier-independent exact pair exists.
+- At 32 bits, the predicted relations hold on 20,000 random inputs for 4
+  multiplier pairs at each of 6 forced templates.
+
+**Limits.**
+- With fewer draws (4), the s2 = n/2 templates at small widths show extra
+  pairs that hold for many but not all multipliers. Output bits 0 and 1 of
+  a product are linear in the input bits, so a pair through out_0 or out_1
+  can be exact whenever, say, bit 1 of m1 is 0. These are
+  multiplier-dependent and only reachable at s2 = n/2, which F11 already
+  excludes.
+- The rule covers 2-round xmx only.
+
+**Consequence for search.** The exact-pair check no longer needs sampling.
+Any template search should drop forced templates up front with
+`mixlab forced` (s0 + s1 ≥ 2·s2 and s0 − s1 ≤ 32 − 2·s2 at 32 bits). The
+clean region is a band around s0 ≈ s1, and it widens as s2 drops: at
+s2 = 14 it allows s0 − s1 up to 4 with s0 + s1 ≥ 28. Plan A searched only
+s2 ≥ 12 and ranked those templates by bias, so this finding does not
+change its conclusion. It does show which templates carry the defect
+regardless of multipliers.
+
+No mixers were scored, so there are no new sub-0.10704 mixers.
+
+### F39. The forced-pair rule extends to any number of rounds, and races can now avoid forced templates (solid: exhaustive at 8-14 bits for 1-4 rounds)
+
+2026-11-25. Generalises F37. Code: `forced::forced_pairs_rounds`,
+`forced::shifts_clean`, `mixlab forced --shifts S0/S1/S2/S3...`,
+`mixlab race --clean-shifts`; tests in `harness/tests/forced_pairs.rs` and
+`harness/tests/shift_templates.rs`.
+
+**Rule.** For a k-round xmx with shifts s0, s1, …, sk, follow c, the
+lowest bit at which a run with input bit i flipped differs from the
+original:
+- The first xorshift gives c = i − s0 (if i ≥ s0) or c = i.
+- Every odd multiply keeps c (F37).
+- A middle xorshift s gives c → c − s if c ≥ s. Bit c − s then mixes the
+  changed bit c into an unchanged bit, and every lower bit mixes two
+  unchanged bits. If c < s, the bits below c pick up the multiply's
+  unpredictable changes above c, and nothing stays forced.
+- After the last multiply, the final xorshift s_k forces (j, j + s_k) for
+  max(0, n − 2·s_k) ≤ j < n − s_k with j ≤ c < j + s_k. The correlation is
+  −1 when j = c and +1 when j < c.
+
+So a template is forced only if
+max(s0 − 1, n − 1 − s0) ≥ s1 + … + s_{k−1} + max(0, n − 2·s_k): the first
+xorshift must leave a change high enough to survive every middle shift.
+With 2 rounds this is F37; with 1 round there are no middle shifts.
+
+**Checks** (the F37 protocol, 12 random multiplier lists per template; 8
+for 4 rounds). Every predicted relation holds for every input. Every
+predicted pair is a real correlation in some draw. Every pair exact in all
+draws is predicted.
+- 1 round at 8, 10, 12 and 14 bits, every template with s1 ≤ n/2: 178 of
+  230 forced.
+- 2 rounds at 8, 10 and 12 bits (F37).
+- 3 rounds at 8 and 10 bits: 332 of 5,017 forced.
+- 4 rounds at 8 bits: 79 of 9,604 forced.
+
+At these widths, no other multiplier-independent exact pair exists for
+1-4 rounds.
+
+**Published mixers.**
+- triple32 `[17 ed5ad4bb 11 ac4c1b51 15 31848bab 14]` is clean with a wide
+  margin: it would need c ≥ 11 + 15 + 4 = 30 after the first xorshift, and
+  can reach at most 16.
+- mx3's 64-bit shifts 32/29/32/29 are clean.
+- In general, three or more rounds with shifts near n/2 are clean, because
+  the middle shifts add up past anything the first xorshift can leave. The
+  defect is a 1- and 2-round problem.
+
+**Race guard.** `mixlab race --clean-shifts` (`RaceCfg::clean_shifts`)
+skips every neighbour whose shifts are forced, and logs a `start_forced`
+line if the start itself is. This replaces `--max-s2` as the defect guard:
+`--max-s2 16` only covers F11's s2 ≥ n/2 case, while the 31 forced F35
+templates have s2 ≤ 15. In the 8-bit test, free races from `[4 ad 3 97 3]`
+reach forced templates, and the same races with the flag never do. The
+flag is opt-in, so earlier campaigns reproduce unchanged. Races with
+`--fix-shifts` at a clean template (all Plan A work on 16/15/15) cannot
+reach a forced template anyway.
+
+No mixers were scored, so there are no new sub-0.10704 mixers.
 
 ### F27. Properties shared by good 32-bit mixers (indicative; lineage-confounded)
 **Method.** `analysis/shared_props32.py` computes multiplier features (popcount,
@@ -1173,7 +1767,8 @@ run. (`mixlab metrics` adds an exact `sparse` column: the min NAF density of
   always-valid / alpha-spending boundary?
 - Is the novelty claim in F9 correct? Are there published 2-round 32-bit
   constants between 0.1070 and 0.1153 outside the 21f0aaad lineage?
-- Does the F3 derivation hold for all shift triples, including s1 ≥ s0?
+- ~~Does the F3 derivation hold for all shift triples, including s1 ≥ s0?~~
+  Answered by F37/F39: the general rule covers every shift list.
 - Is F5's conclusion (no Markov-style model can predict 2-round bias)
   overstated, given that only two mixers were ablated?
 
