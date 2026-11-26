@@ -1,0 +1,22 @@
+# name|spec|source
+fmix64|[33 ff51afd7ed558ccd 33 c4ceb9fe1a85ec53 33]|MurmurHash3 fmix64 (Appleby)
+Mix01|[31 7fb5d329728ea185 27 81dadef4bc2dd44d 33]|Stafford 2011, Better Bit Mixing
+Mix02|[33 64dd81482cbd31d7 31 e36aa5c613612997 31]|Stafford 2011, Better Bit Mixing
+Mix03|[31 99bcf6822b23ca35 30 14020a57acced8b7 33]|Stafford 2011, Better Bit Mixing
+Mix04|[33 62a9d9ed799705f5 28 cb24d0a5c88c35b3 32]|Stafford 2011, Better Bit Mixing
+Mix05|[31 79c135c1674b9add 29 54c77c86f6913e45 30]|Stafford 2011, Better Bit Mixing
+Mix06|[31 69b0bc90bd9a8c49 27 3d5e661a2a77868d 30]|Stafford 2011, Better Bit Mixing
+Mix07|[30 16a6ac37883af045 26 cc9c31a4274686a5 32]|Stafford 2011, Better Bit Mixing
+Mix08|[30 294aa62849912f0b 28 0a9ba9c8a5b15117 31]|Stafford 2011, Better Bit Mixing
+Mix09|[32 4cd6944c5cc20b6d 29 fc12c5b19d3259e9 32]|Stafford 2011, Better Bit Mixing
+Mix10|[30 e4c7e495f4c683f5 32 fda871baea35a293 33]|Stafford 2011, Better Bit Mixing
+Mix11|[27 97d461a8b11570d9 28 02271eb7c6c4cd6b 32]|Stafford 2011, Better Bit Mixing
+Mix12|[29 3cd0eb9d47532dfb 26 63660277528772bb 33]|Stafford 2011, Better Bit Mixing
+Mix13_splitmix64|[30 bf58476d1ce4e5b9 27 94d049bb133111eb 31]|Stafford Mix13 = SplitMix64 (Steele et al. 2014)
+Mix14|[30 4be98134a5976fd3 29 3bc0993a5ad19a13 31]|Stafford 2011, Better Bit Mixing
+moremur|[27 3c79ac492ba7b653 33 1c69b3f74ac4ae35 27]|Evensen 2019
+kagstrom_xmxmx|[27 0e9846af9b1a615d 25 0e9846af9b1a615d 27]|Kagstrom, comment on Evensen 2019 moremur post
+lea64_degski|[32 daba0b6eb09322e3 32 daba0b6eb09322e3 32]|Java 17 LXM mixLea64; degski64 uses the same shifts
+xxh64_avalanche|[33 c2b2ae3d27d4eb4f 29 165667b19e3779f9 32]|xxHash XXH64_avalanche (xxhash_spec.md)
+xxh3_avalanche_1round|[37 165667919e3779f9 32]|XXH3_avalanche (1 round)
+mx3_v3|[32 bea225f9eb34556d 29 bea225f9eb34556d 32 bea225f9eb34556d 29]|mx3 v3 (Maiga)

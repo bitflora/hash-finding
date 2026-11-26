@@ -1715,7 +1715,7 @@ random 2^22, two-bit 2^20 per pair, BIC 2^20; 6.6 min for 3 mixers):
 
 | mixer | rev counter | BIC worst corr | BIC rms z | two mean / worst | adj2, add, sac |
 |---|---|---|---|---|---|
-| fmix64 | 1.55 | 0.96 (s2 = 33 > 32, F11) | 17.8 | 1.01 / 5.4 | ≈ 1 |
+| fmix64 | 1.55 | 0.96 (not forced: one bit inside the F37 boundary, F40) | 17.8 | 1.01 / 5.4 | ≈ 1 |
 | Stafford Mix13 | 0.99 | 1.00 (exact pair) | 13.4 | 1.00 / 1.6 | ≈ 1 |
 | Moremur | **18.6** | 0.04 | 1.07 | 1.00 / 1.8 | ≈ 1 |
 
@@ -1732,6 +1732,91 @@ The two-bit metric has not been run over the whole validation set. Noise
 units have sd ≈ √(2/cells) for an ideal mixer, but replicate seeds were not
 run. (`mixlab metrics` adds an exact `sparse` column: the min NAF density of
 {m0, 3·m0} mod 2^j, the F27 screen.)
+
+### F40. Most of Stafford's 64-bit mixers, SplitMix64 and xxHash64's avalanche have shift-forced exact output pairs (solid: rule F37/F39, every case confirmed by BIC)
+
+2026-11-25. `analysis/forced64_screen.sh`, `results/forced64/`
+(`mixers.txt` lists sources; `screen.txt` has every forced pair and BIC at
+2^18, seeds 1 and 2). Everything is computed by `mixlab forced` and
+`mixlab bic`.
+
+**Method.**
+- Apply the forced-pair rule (F37, F39) to the shifts of 21 published 64-bit
+  xmx mixers. The rule depends only on the shifts.
+- Confirm with sampled BIC.
+- At 64 bits, a 2-round template is forced iff
+  max(s0 − 1, 63 − s0) ≥ s1 + max(0, 64 − 2·s2).
+
+**Results.** 15 of 21 are forced, and in every forced mixer the BIC worst
+pair is a predicted pair with corr −1.0000 on both seeds.
+
+| mixer | shifts | forced pairs | example (input → outputs) |
+|---|---|---|---|
+| **Stafford Mix13 = SplitMix64** | 30/27/31 | 16 | 29 → 2, 33 |
+| **xxHash `XXH64_avalanche`** | 33/29/32 | 13 | 29 → 0, 32 |
+| Stafford Mix01 | 31/27/33 | 31 | 27 → 0, 33 |
+| Stafford Mix03 | 31/30/33 | 7 | 30 → 0, 33 |
+| Stafford Mix04 | 33/28/32 | 21 | 28 → 0, 32 |
+| Stafford Mix06 | 31/27/30 | 3 | 62 → 4, 34 |
+| Stafford Mix07 | 30/26/32 | 46 | 26 → 0, 32 |
+| Stafford Mix08 | 30/28/31 | 10 | 60 → 2, 33 |
+| Stafford Mix09 | 32/29/32 | 12 | 29 → 0, 32 |
+| Stafford Mix10 | 30/32/33 | 3 | 62 → 0, 33 |
+| Stafford Mix11 | 27/28/32 | 45 | 55 → 0, 32 |
+| Stafford Mix12 | 29/26/33 | 51 | 26 → 0, 33 |
+| Stafford Mix14 | 30/29/31 | 6 | 61 → 2, 33 |
+| Kagstrom xmxmx (moremur comment) | 27/25/27 | 3 | 62 → 10, 37 |
+| `XXH3_avalanche` (1 round) | 37/32 | 1,051 | 0 → 0, 32 |
+
+The six clean ones, with their slack (how far s1 + max(0, 64 − 2·s2)
+exceeds the highest reachable c = max(s0 − 1, 63 − s0)) and BIC worst
+|corr|:
+
+| mixer | shifts | slack | BIC worst \|corr\| |
+|---|---|---|---|
+| MurmurHash3 fmix64 | 33/33/33 | 1 | 0.96 |
+| Java 17 LXM `mixLea64` (degski64 shares the shifts) | 32/32/32 | 1 | 0.93 |
+| Stafford Mix02 | 33/31/31 | 1 | 0.83 |
+| Stafford Mix05 | 31/29/30 | 1 | 0.25 |
+| moremur | 27/33/27 | 7 | 0.04 |
+| mx3 v3 (3 rounds) | 32/29/32/29 | 36 | 0.009 |
+
+- Stafford's annealing optimised avalanche (bias) over low-entropy and
+  random keys, and 12 of his 14 mixers ended up forced. Like F11 at 32
+  bits, the bias objective does not see the defect and seems to pull
+  toward it. SplitMix64 (Java `SplittableRandom`, xoshiro seeding and many
+  libraries) and xxHash64's final avalanche inherit it.
+- Slack 1 is not enough. The four mixers one bit short of the boundary
+  still have strong near-exact pairs (0.25-0.96), which is consistent with
+  a forced pair broken only by a rare carry. Slack 7 (moremur) and 36 (mx3)
+  look clean. This is the same as F28's fmix64 0.96, which F28 put down to
+  F11. fmix64 is not forced (the rule needs c ≥ 33 and c reaches only 32);
+  it sits just inside the boundary.
+- XXH3's avalanche is one round, and every 1-round template with
+  s1 = n/2 is heavily forced. XXH3 applies it after other mixing, so this
+  says nothing about XXH3 as a hash. Likewise, xxHash64 and Murmur apply
+  their finalisers to an accumulated state, not to raw input.
+
+**Prior art (2026-11-25, not exhaustive).** Nothing found that reports an
+exact output-bit pair in any of these, or explains one from the shifts.
+Sources checked:
+- Stafford's post (avalanche only);
+- Steele et al. 2014;
+- Evensen's Murmur3/Variant13 and moremur posts (higher-order avalanche,
+  RRC);
+- Kagstrom's bit-mixer tuning notes (max BIC bias 100 for small shapes,
+  unexplained; 20.5 for an xmxmx);
+- Reynolds' avalanche post;
+- the xxHash spec.
+
+F28's pilot measured Mix13's BIC 1.00 without a mechanism.
+
+**For 64-bit search.**
+- Treat forced templates as excluded (`mixlab race --clean-shifts`, or
+  `mixlab forced` before screening).
+- Treat slack ≤ 1 as suspect. Whether a minimum slack should be a hard
+  constraint needs a sweep of BIC worst |corr| against slack. A cheap next
+  experiment is random multipliers at templates with slack 0-8.
 
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
