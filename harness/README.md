@@ -11,6 +11,23 @@ cargo test --release -- --ignored    # slow: exact 32-bit published values, samp
 
 ## Commands
 
+### Batch screening of supplied 32-bit candidates
+
+```
+cargo build --release --example screen_list
+target/release/examples/screen_list INPUT.csv OUTPUT.csv 22 2401
+```
+
+The first input column must be `spec`. This example calls the existing SIMD
+sampler and writes signed debiased `sampled_ms`, sample count, seed and runtime.
+It resumes by skipping completed specs and rejects changes to the sample budget
+or seed. It does not estimate uncertainty or establish improvements; use fresh
+samples for selection and `mixlab eval --exact` for final verification.
+
+`analysis/new_core_search.py` uses this wrapper for the reproducible 2026-11-24
+small-denominator and shared-low-11-bit core search. Run its `generate`, `screen`,
+`exact`, `bounded`, `verify`, `history`, and `summary` stages in order from the repository root.
+
 ### Independent spectral seed search
 
 `seed-search` explores multiplier populations independently of the local-neighbour
@@ -72,6 +89,8 @@ mixlab sweep  --bits 8  --exhaustive --out ../results/sweep8.csv
 mixlab sweep  --bits 16 --random 100000 --seed 1 --out ../results/sweep16.csv
 mixlab search --bits 32 --start "[16 21f0aaad 15 735a2d97 15]" --iters 40 --seed 1 --out ../results/search32.csv
 mixlab search --bits 64 --rounds 2 --iters 100 --final-samples 26 --seed 1 --out ../results/search64.csv
+mixlab forced --bits 32 --shifts 14/15/15   # exact output pairs the shifts force for any multipliers (F37)
+mixlab forced --bits 32                    # CSV template,pairs for every template with s2 <= bits/2
 ```
 
 `p<k>` means 2^k.
@@ -220,6 +239,43 @@ samples before claiming anything.
 - Exact 16-bit sweep: about 3,800 configurations per second (20,000 random
   2-round configurations in 5.2 s, parallel across configurations).
 - 64-bit sampled, 2³⁰ inputs: about 80–120 s per mixer.
+
+### GPU scoring (`gpu.rs`, default)
+
+The GPU is the default backend. Every exact score runs there: `eval --exact`,
+`exact --list` (but not `--inverse`), race and search verification, traces,
+`paired --truth`, `surrogate --compare` and seed-search verification. So does
+race and trace sampling, which batches all live candidates of a round into
+one set of launches and generates the same xoshiro256** inputs as
+`bias::sampled` on the GPU. This covers 8–32 bits and 1–4 rounds; other
+mixers stay on the CPU. Search's successive-halving sampling also stays on
+the CPU, because it uses a different, unchunked input stream. The switch
+lives in `exact.rs`.
+
+- With no flag, the GPU is used if it can be initialised. Otherwise one note
+  is printed and everything runs on the CPU.
+- `--gpu` requires the GPU and fails at startup without it.
+- `--cpu` never uses it.
+- `seed-search` takes the same flags.
+
+Both backends give identical counts, so results and logs do not depend on the
+backend. The CUDA kernels (`gpu_kernel.cu`) use the same counting scheme as
+`fast32.rs` and are compiled at runtime by NVRTC. The GPU needs an NVIDIA
+driver and the CUDA 13.x Toolkit with its NVRTC DLL on PATH. Building needs
+neither, and `--no-default-features` drops the `gpu` feature entirely.
+`cargo test --release --test gpu` checks that the exact and sampled counts
+equal the CPU's.
+
+Measured on the laptop RTX 3050 (CUDA 13.0) against the 5600H CPU path, with
+the machine otherwise idle:
+- Exact 32-bit, 2-round scores take about 0.9 s per configuration in
+  `exact --list` (18 configurations in 16.2 s). The CPU takes 14.2 s for one
+  `eval --exact`, or 19 s per configuration in a list (6 in 114.9 s).
+- Whole runs (3 iterations, 32 neighbours, seed 11, from
+  `[16 21f0aaad 15 735a2d97 15]`) give logs identical to `--cpu`. `race`
+  takes 12 s against 171 s (14×); with only exact scoring on the GPU it took
+  31 s. `search` takes 9 s against 102 s (11×). A GPU race now spends most of
+  its time on exact verification.
 
 The hybrid B estimator computes joint carry correlations in O(bits) per
 sample using `Cov(c_k, c_{k+s}) = 2^-s Var(c_k)`, with stack storage for carry

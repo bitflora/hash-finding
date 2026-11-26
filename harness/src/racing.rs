@@ -178,6 +178,13 @@ pub struct RaceCfg {
     /// race_search only: skip neighbours whose sampled BIC worst |corr|
     /// (2^16 inputs) exceeds this (FINDINGS F15). The start is not filtered.
     pub max_bic_corr: Option<f64>,
+    /// race_search only: never move the shifts; only multiplier moves are
+    /// raced (Plan A, shift-template comparison). The start's shifts are kept.
+    pub fix_shifts: bool,
+    /// race_search only: skip neighbours whose shifts force an exact output
+    /// pair for any multipliers (FINDINGS F37/F39, `forced::shifts_clean`).
+    /// The start is not filtered, but a forced start is logged.
+    pub clean_shifts: bool,
 }
 
 /// Worst |corr| over all (input bit, output pair) at 2^16 sampled inputs.
@@ -216,9 +223,24 @@ pub struct RaceResult {
     pub exact_evals: usize,
 }
 
-/// `bias::sampled` counts for an xmx mixer; the SIMD path (identical inputs
-/// and counts) for widths 3..=32.
+/// `bias::sampled` counts for an xmx mixer, on the selected backend
+/// (`crate::exact`); all backends give identical counts.
 pub fn sample_counts(x: &Xmx, n: u64, seed: u64) -> Counts {
+    crate::exact::sampled_batch(std::slice::from_ref(x), n, &[seed]).pop().unwrap()
+}
+
+/// Add `inc` fresh samples (seed `seed(i)`) to each alive candidate's counts,
+/// all candidates in one batch.
+fn sample_more(alive: Vec<(usize, Counts)>, cands: &[Xmx], inc: u64, seed: impl Fn(usize) -> u64) -> Vec<(usize, Counts)> {
+    let xs: Vec<Xmx> = alive.iter().map(|(i, _)| cands[*i].clone()).collect();
+    let seeds: Vec<u64> = alive.iter().map(|(i, _)| seed(*i)).collect();
+    let more = crate::exact::sampled_batch(&xs, inc, &seeds);
+    alive.into_iter().zip(more).map(|((i, c), m)| (i, c.merge(m))).collect()
+}
+
+/// `bias::sampled` counts on the CPU; the SIMD path (identical inputs and
+/// counts) for widths 3..=32.
+pub fn sample_counts_cpu(x: &Xmx, n: u64, seed: u64) -> Counts {
     if (3..=32).contains(&x.bits) {
         crate::fast32::sampled_xmx(x, n, seed)
     } else {
@@ -229,7 +251,7 @@ pub fn sample_counts(x: &Xmx, n: u64, seed: u64) -> Counts {
 /// Verified ms of a candidate: exact, or a fresh sample.
 fn verify(x: &Xmx, cfg: &RaceCfg, salt: u64) -> (f64, u64) {
     match cfg.verify_samples {
-        None if x.bits >= 3 => (crate::fast32::exact_xmx(x, true).ms(), 0),
+        None if x.bits >= 3 => (crate::exact::exact_xmx(x, true).ms(), 0),
         None => (with_mixer!(x, f => crate::bias::exact(&f, x.bits).ms()), 0),
         Some(n) => {
             let s = stream_seed(cfg.seed ^ 0x7e51f1, salt);
@@ -287,13 +309,7 @@ pub fn race(cfg: &RaceCfg, inc_ms: f64, inc_var: f64, cands: Vec<Xmx>, salt: u64
     };
     let accepted = loop {
         let cseed = |i: usize| stream_seed(stream_seed(cfg.seed, (salt << 24) ^ i as u64), round);
-        alive = alive
-            .into_par_iter()
-            .map(|(i, c)| {
-                let more = sample_counts(&cands[i], inc, cseed(i));
-                (i, c.merge(more))
-            })
-            .collect();
+        alive = sample_more(alive, &cands, inc, cseed);
         inputs += inc * alive.len() as u64;
         n += inc;
         round += 1;
@@ -365,6 +381,9 @@ pub fn race_search(
     let mut total_exact = 0usize;
     let mut stale = 0usize;
     let mut bic_skipped = 0usize;
+    if cfg.clean_shifts && !crate::forced::shifts_clean(cur.bits, &cur.shifts) {
+        log(&format!("0,start_forced,{cur},,the start's shifts force an exact output pair"));
+    }
     if cfg.max_bic_corr.is_some() {
         log(&format!("0,start_bic,{cur},{:.4},worst |corr| at 2^16", bic_worst_corr(&cur, cfg.seed ^ 0xb1c)));
     }
@@ -379,6 +398,12 @@ pub fn race_search(
             tries += 1;
             let y = neighbor(&cur, &mut rng);
             if cfg.max_last_shift.is_some_and(|m| y.shifts.last().is_some_and(|&s| s >= m)) {
+                continue;
+            }
+            if cfg.fix_shifts && y.shifts != cur.shifts {
+                continue;
+            }
+            if cfg.clean_shifts && y.shifts != cur.shifts && !crate::forced::shifts_clean(y.bits, &y.shifts) {
                 continue;
             }
             if let Some(k) = cfg.fix_low_bits {
@@ -459,9 +484,9 @@ mod tests {
     #[test]
     fn multiple_looks_raise_threshold_and_cap_is_respected() {
         let x = Xmx::parse(8, "[4 ad 3 97 4]").unwrap();
-        let cfg = RaceCfg { bits: 8, n0: 16, cap: 37, z: 100.0, verify_samples: None, seed: 2, max_last_shift: None, fix_low_bits: None, max_bic_corr: None };
+        let cfg = RaceCfg { bits: 8, n0: 16, cap: 37, z: 100.0, verify_samples: None, seed: 2, max_last_shift: None, fix_low_bits: None, max_bic_corr: None, fix_shifts: false, clean_shifts: false };
         assert!(race_threshold(&cfg, 96) > race_threshold(&cfg, 1));
-        let ms = crate::fast32::exact_xmx(&x, false).ms();
+        let ms = crate::exact::exact_xmx(&x, false).ms();
         let result = race(&cfg, ms, 0.0, vec![x], 1);
         assert_eq!(result.inputs, 37);
         assert_eq!(result.decisions[0].n, 37);
@@ -471,7 +496,7 @@ mod tests {
     #[test]
     fn early_acceptance_does_not_blacklist_unfinished_candidates() {
         let x = Xmx::parse(8, "[4 ad 3 97 4]").unwrap();
-        let cfg = RaceCfg { bits: 8, n0: 32, cap: 32, z: 100.0, verify_samples: None, seed: 1, max_last_shift: None, fix_low_bits: None, max_bic_corr: None };
+        let cfg = RaceCfg { bits: 8, n0: 32, cap: 32, z: 100.0, verify_samples: None, seed: 1, max_last_shift: None, fix_low_bits: None, max_bic_corr: None, fix_shifts: false, clean_shifts: false };
         // All candidates beat the deliberately poor incumbent; only one is verified.
         let y = Xmx::parse(8, "[4 b5 3 2d 4]").unwrap();
         let result = race(&cfg, 1.0, 0.0, vec![x.clone(), y.clone()], 1);
@@ -510,13 +535,7 @@ pub fn trace(bits: u32, inc_ms: f64, cands: &[Xmx], n0: u64, cap: u64, zmax: f64
     let (mut n, mut inc, mut round) = (0u64, n0, 0u64);
     while !alive.is_empty() {
         let cseed = |i: usize| stream_seed(stream_seed(seed, (salt << 24) ^ i as u64), round);
-        alive = alive
-            .into_par_iter()
-            .map(|(i, c)| {
-                let more = sample_counts(&cands[i], inc, cseed(i));
-                (i, c.merge(more))
-            })
-            .collect();
+        alive = sample_more(alive, &cands, inc, cseed);
         n += inc;
         round += 1;
         let mut still = Vec::new();

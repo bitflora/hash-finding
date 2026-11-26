@@ -512,3 +512,189 @@ with `mixlab eval --exact`.
 - 2026-11-23: shared properties of good 32-bit mixers (FINDINGS F27): m0 ≡ ±3 mod 8 and high NAF weight hold up on random populations; m1 ≡ ±1 is lineage. Sparse small multiples (3·m0 mod 2^j) predict a two-bit-flip defect (ρ −0.87).
 - 2026-11-23: candidate 64-bit metrics validated at 32 bits (FINDINGS F28, now `mixlab metrics`): the old record's lineage has a large adjacent two-bit defect (adj2 164 vs 1.1 for F21/F26); the two-bit metric matches PractRand order on 3 mixers, BIC does not. 64-bit pilot: fmix64/Mix13 fail BIC, Moremur fails the bit-reversed counter (18.6).
 - 2026-11-24: 64-bit work now lives on the `64bit` branch (worktree `../hash-finding-64bit`). `mixlab metrics` (src/metrics.rs, with tests) replaces the example and reproduces the F28 rows exactly.
+
+## 2026-11-24: new core search (F27)
+- Screened 516 previously unscored sign-folded low-16-bit core pairs plus
+  six known controls, each with three matched high-half extensions. Of the
+  new pairs, 476 were also absent from prior generated candidate lists.
+- Tested small-denominator residuals (q=3/5/7/9/17), shared low-11-bit
+  second cores, and matched random first-core controls. q=5's coarse-screen
+  share below the 0.2 bias scale was 18.75%, versus 3.47% for random.
+- Independently rescreened 62 starts, scored 17 exactly, and refined four
+  distinct first cores with two seeds each under a fixed budget. Retained
+  two exact improvements from an interrupted adaptive pilot as well.
+- Best previously unseen pair: d2d3/34d7, full spec
+  `[16 9c04d2d3 15 335a34d7 15]`, exact bias 0.11717554315024437.
+  Best previously unscored pairing: 3335/4597, full spec
+  `[16 e0073335 15 509a4597 15]`, exact bias 0.11599999499509583.
+- No new record. BIC remains poor; details and reproducible scripts are in
+  F27 and `results/new_cores_2026_11_24/`.
+
+## 2026-11-24: local search around F26 (F29)
+- Radius 2 + 2-step beam centred on F26 (8,438 candidates, 3.1 h). Radius 2
+  and beam 1 found nothing better. Beam 2 found `[16 cb0332d3 15 549a3597 15]`
+  = 0.09908, a new best, verified on both exact counters. BIC still 0.60.
+- Also verified the F25 radius-2 hit that F26 did not report:
+  `[16 f00332d3 15 549a3597 15]` = 0.09994.
+- Next: an exact sweep of m0's top byte, and a beam on the F21 core.
+
+## Planned (not started): shift templates, then cheaper mixers
+Order: finish F29 (top-byte sweep, F21-core beam) → Plan A → Plan B.
+
+*Status 2026-11-25:* A1 and A2 are done (F34). 16/15/15 wins under equal
+budget, and 15/15/15 is the next best, 10% above it. The A3 gate is not met.
+A4 is done (F35): m0's step follows s1, not s0. F35 also found that 31 of
+the 144 templates have a shift-forced exact BIC pair, and that a native core
+search at 15/15/15 races no better than transplanted cores (best 0.12521).
+F36 ran that search at 16/14/15: native cores screen better there, but the
+best race (0.14373) is still 0.039 behind 16/15/15. Plan A closes with
+16/15/15 as the template to keep searching.
+F37 derives the forced pairs:
+at 32 bits a template is clean iff s0 + s1 >= 2*s2 and s0 - s1 <= 32 - 2*s2
+(`mixlab forced`). F39 extends the rule to any number of rounds and adds
+`mixlab race --clean-shifts`.
+
+### Plan A: other shift templates for 2-round 32-bit xmx
+**Why.** Of the ~1,500 exactly scored configs in `results/explored32.csv`,
+995 use 16/15/15. Most others are ±1 shift moves on multipliers tuned for
+16/15/15, which is an unfair test because shifts and multipliers co-adapt.
+Even so, 15/15/15 reached 0.1128 in 27 configs. The question: is 16/15/15
+really the best template, or only the one that got all the effort?
+
+**Constraints.** s2 ≤ 15 (F11: s2 ≥ 16 always leaves an exact output pair).
+Every score is from mixlab (CLAUDE.md); Python only picks configs and
+reads results.
+
+**A0. Harness prerequisites.**
+- `mixlab race --fix-shifts`: race moves currently include shift ±1, so a
+  race would drift back toward 16/15/15. With the flag, only multiplier
+  moves are allowed. Add a test in `harness/tests/`.
+- A batch sampled screen of a spec list at a chosen sample count, if
+  `screen_list` does not already cover arbitrary templates.
+
+**A1. Wide screen (cheap, a few hours).**
+- Grid: s0 ∈ 13..18, s1 ∈ 12..17, s2 ∈ 12..15 (144 templates).
+- Per template, two kinds of starts: 64 random odd multiplier pairs, and the
+  ~20 best known low-16-bit core pairs (F16, F27) with random high halves.
+- Screen all starts at 2^22 samples; also get the F4 surrogate score per
+  template as a second ranking.
+- Rank templates by the 10th-percentile and best start score, not by the
+  single best. 16/15/15 goes through the same protocol as the control.
+
+**A2. Equal-budget races (the main experiment).**
+- Take the top ~6 templates from A1 plus 16/15/15 as control.
+- Per template: the 3 best starts × 2 seeds, `--fix-shifts`, same patience
+  and iteration cap. Exact score every race winner.
+- Estimate: ~1–2 h per race, 42 races, so roughly 2–3 days of queued runs
+  through `campaign.py` (pausable).
+- Result: per-template distribution of race winners. The claim is
+  "template T reaches X under budget B, against 16/15/15's Y under the same
+  B", never a comparison against the record, which had far more effort.
+
+**A3. Follow-up only if a template gets close.** If a non-16/15/15 template's
+best race is within ~5% of 16/15/15's best under the same budget: crossover
+within that template (F21 method), then a radius-2 beam around its winner.
+
+**A4. Structure.** For each template's winners: BIC at 2^20 over 5 seeds.
+Check whether the worst pair sits at (k, k+s2) as F10/F11 predict, and
+whether low-bit cores transfer across templates (does a 16/15/15 core stay
+good at 15/15/15?). Also run `analysis/bit_sensitivity.py --base SPEC` on
+each template's best winner: F33 found steps in bit importance at m0 bit
+14/15 and m1 bit 21/22 under 16/15/15, and only another template can show
+whether they move with the shifts.
+
+**Deliverable.** A FINDINGS entry with a template × (best, median race
+winner, BIC) table, and a README/record update if anything beats the current
+best (0.09873, F30). Also keep every exactly scored mixer below 0.10704
+(TheIronBorn's published best), whatever its template: `summary` writes them
+to `below_10704.csv`, and `collect_explored32.py` picks up the race logs.
+These are the starting points for A3 and later searches, as the published
+0.107-0.113 mixers were for ours.
+
+**Tooling status (2026-11-24): built, not run.**
+- `mixlab race --fix-shifts` (only multiplier moves) and
+  `mixlab surrogate --score-list FILE` (batch surrogate, CSV
+  spec,surrogate_bias), both tested in `harness/tests/shift_templates.rs`.
+- `analysis/shift_templates.py`: `starts` → `screen` → `rank` → `jobs` →
+  (`campaign.py run` with `CAMPAIGN_DIR=results/shift_templates/campaign`) →
+  `summary`. 144 templates × (64 random + 20 known cores) = 12,096 starts;
+  screened at 2^22 by `examples/screen_list`. `jobs` takes the top 6 plus
+  16/15/15: 3 starts × 2 seeds each = 42 races, interleaved so a pause
+  leaves every template with the same number of finished races.
+- `campaign.py` status/summary now list whatever campaigns its jobs.csv has.
+- Rebuild `examples/screen_list` before `screen` if its source has changed
+  (it was locked by a running job when this was built; the source is unchanged).
+
+### Plan B: fewer instructions, similar quality
+**Goal.** A front of quality (exact bias, BIC, the F11 defect) against speed,
+not a single winner. Reference point: the current best 2-round xmx is
+8 ops (3 × shift+xor, 2 multiplies), critical path ≈ 12 cycles on x86-64
+(3-cycle multiply, 1-cycle shift and xor).
+
+**B0. Measure speed properly (harness).**
+- Add `mixlab bench`: latency-bound (each output feeds the next input) and
+  throughput-bound (independent inputs) loops in Rust, with the mixer
+  inlined. Report ns/hash and the op count. Speed is not a score, but it
+  sits next to the mixers, so it belongs in the harness.
+- Benchmark lowbias32, the record, triple32, and fmix32 first as anchors.
+
+**B1. Generalise the mixer form (harness).** Replace the fixed
+`[s0 m0 s1 m1 s2]` shape with an op list, for example
+`xs16 m:cb0332d3 xs15 m:549a3597 xs15`, plus the new ops below. Keep the
+AVX2 exact path for plain xmx, and add a generic exact path for the rest.
+Measure how much slower generic exact evaluation is; if it is minutes per
+config, add SIMD paths only for the families that survive B2.
+
+**B2. Candidate families, cheapest to test first.**
+1. **Truncated xmx.** Drop one op from the 2-round form: no first xorshift
+   (`m0 xs m1 xs`), no last xorshift, or 1.5 rounds. 6–7 ops. Needs only B1.
+   Note: without a final xorshift, high input bits can reach low output bits
+   only through the earlier xorshift, so expect a weak worst pair. BIC will
+   show it.
+2. **1-round xmx** (`[s0 m s1]`, 5 ops). Race with a fresh template scan, to
+   get the floor of what 5 ops buys.
+3. **64-bit multiply, 32-bit result.** On x86-64 and ARM64, a 64-bit
+   multiply costs the same as a 32-bit one. For example
+   `p = (u64)x * M; h = (u32)(p >> 32) ^ (u32)p`, then one xorshift or
+   multiply. 3–5 ops, but generally **not a bijection**, so add a collision
+   count to mixlab next to bias (exact over 2^32 inputs is cheap).
+4. **CRC32C as the linear step.** `crc32c(x)` is one instruction (SSE4.2,
+   ARMv8 CRC), invertible and linear over GF(2), and mixes in both
+   directions, unlike a right xorshift. Try `crc → mul → xs` and
+   `mul → crc → mul`. Exact evaluation can use a precomputed linear map.
+5. **Rotate instead of shift** where it shortens the path, for example
+   `x ^= rotr(x, a)` patterns. Mostly a test of whether low-bit cores
+   (F10/F16) still matter without the triangular structure.
+
+**B3. Search.** For each surviving family: screen (sampled), race with the
+existing racing code once B1 makes it family-agnostic, then exact-verify
+winners. Reuse core and crossover ideas only where the family keeps the
+multiply-then-right-shift structure.
+
+**B4. Report.** Bias, BIC max|z|, collisions, ops, and latency/throughput
+on this machine for each family's best, as a front. A PractRand run would
+help a lot here (needs a C toolchain, so ask first).
+
+**Branch note.** Plan B stays 32-bit and goes on `main`, even though some
+families use 64-bit instructions internally. Anything producing 64-bit
+outputs goes to the `64bit` branch.
+
+## 2026-11-24: exact sweep of m0's top byte (F30)
+- All 256 values of F29's m0 bits 24-31 scored exactly (65 min,
+  `analysis/topbyte_sweep.py`). Best: `[16 4b0332d3 15 549a3597 15]`
+  = 0.09873, a new best, F29's radius-1 neighbour; verified on both exact
+  counters. BIC still 0.60; issue-#12 slightly worse than F29.
+- The byte is not bit-separable: good values are scattered.
+- Next: sweep m1's top byte with m0 = 4b0332d3.
+- m1's top byte, swept exactly with m0 = 4b0332d3 (F31): `54` is already
+  optimal (next best d4 0.09906). No new best; the alternating byte sweeps
+  converged after one round. m1's byte is driven by its low bits (low
+  nibble 4 is best), unlike m0's.
+
+## 2026-11-24/25: joint sweep of both top bytes (F32)
+- Calibrated the sampled screen on the 511 known exact specs (2^24 too
+  noisy), then screened all 65,536 top-byte pairs at 2^26, rescreened the
+  best 4,096 at 2^28, and scored 64 + 24 (additive-model picks) exactly.
+- No new best: F30 stays at 0.09873. The bytes act almost additively
+  (residuals under 8e-4), so F30 is the joint optimum under that model.
+- Next: bits 16-23, or validation of F30 (PractRand, hash-prospector -e).
