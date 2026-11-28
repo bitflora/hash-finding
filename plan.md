@@ -303,6 +303,13 @@ Cost model: `analysis/racing_cost.py`. Data: `results/paired32_record_n18.*`
 and `results/paired64_moremur_n24.*`.
 
 ### 2026-11-19: Sequential racing search (`racing::race_search`, `mixlab race`)
+**Prior work.** Maron and Moore described statistical racing for model
+selection at NIPS 1993. The method drops candidates as evidence accumulates
+and spends more computation on close comparisons. Birattari et al. extended
+the approach to algorithm configuration with F-Race at GECCO 2002.
+[Maron and Moore, *Hoeffding Races* (1993)](https://papers.neurips.cc/paper_files/paper/1993/hash/02a32ad2669e6fe298e607fe7cc0e1a0-Abstract.html) ·
+[Birattari et al., *A Racing Algorithm for Configuring Metaheuristics* (2002)](https://eden.dei.uc.pt/~paquete/papers/gecco2002.pdf)
+
 **Design.** Each iteration races K = 96 fresh neighbours against the
 incumbent:
 - Undecided candidates have their sample count doubled each round,
