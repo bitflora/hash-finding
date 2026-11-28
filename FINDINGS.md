@@ -2311,6 +2311,27 @@ random restarts with this ILS are unlikely to reach 0.0191. The descent
 runs now hold 560,961 distinct exact scores, 9,098 of them below
 `triple32`.
 
+**Round seven** (`analysis/queue_triple32_descent7.sh`) tried new move
+types. Descent may now also step m to m ± 2^k (`--moves arith`), which
+changes a run of bits when the carry propagates; this adds 90 neighbours
+that bit flips do not reach. Neither leader improves under these steps.
+ILS then used mixed kicks (`--kick mixed`): random bit flips, random
+m ± 2^k, a randomised 4–8 bit window of one multiplier, or one or two
+shifts moved by 1–2. It ran 120 iterations from each leader:
+
+| Start | Ends below `triple32` | Back at start | Best other end |
+| --- | ---: | ---: | --- |
+| Record 0.0191341 | 101 | 10 | `[15 78bb3153 13 238d8279 17 fda6b66b 15]` 0.0195892 (shift kick) |
+| `[18 1daac69b 10 404c9af9 15 f122bb27 15]` 0.0194893 | 110 | 14 | `[18 fd9aa69b 10 424c9af9 15 4932db27 17]` 0.0195805 (arith kick) |
+
+The shift and window kicks do leave the basin: some descents ended on
+other schedules, such as 15/13/17/15 and 18/10/15/17. But every other
+end scored worse than its start. Shift kicks had the lowest median end
+around the record (0.02019, against 0.02049 for bit flips), and the
+arithmetic kicks did worst there. Both leaders remain the best points
+found. The descent runs now hold 676,445 distinct exact scores, 13,581
+of them below `triple32`.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the

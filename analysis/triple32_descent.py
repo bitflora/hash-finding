@@ -9,8 +9,14 @@ Modes:
              the best few
   schedules  score shift schedules with transplanted multipliers, then descend
              the best ones
+  probe      one descent from START with the chosen move set
 
-A step flips one of bits 1-31 of a multiplier or moves one shift by one.
+A step flips one of bits 1-31 of a multiplier or moves one shift by one
+(`--moves xor`, the default). `--moves arith` also allows m +- 2^k for
+k = 1..31, which changes a run of bits when the carry propagates.
+ILS kicks (`--kick`): `bits` (random bit flips), `arith` (random m +- 2^k),
+`window` (randomise a contiguous 4-8 bit window of a multiplier), `shift`
+(move one or two shifts by 1 or 2), or `mixed` (one of those at random).
 Descent scores shuffled neighbours in chunks and moves to the best improving
 neighbour of the first chunk that has one; it stops when all neighbours are
 no better. All exact scores go to RUN/exact.csv (resumable) and every
@@ -99,12 +105,28 @@ class Scorer:
         return {c: self.cache[c] for c in candidates}
 
 
-def descend(score, start, rng, chunk=34, mults_only=False):
+def arith_neighbors(c):
+    """m +- 2^k for k = 1..31, skipping results a single bit flip reaches."""
+    for i in MULTIPLIERS:
+        for k in range(1, 32):
+            for v in ((c[i] + (1 << k)) & 0xFFFFFFFF, (c[i] - (1 << k)) & 0xFFFFFFFF):
+                if v and bin(v ^ c[i]).count("1") > 1:
+                    yield replace(c, i, v)
+
+
+def moveset(c, moves):
+    hood = list(neighbors(c))
+    if moves == "arith":
+        hood += [n for n in dict.fromkeys(arith_neighbors(c)) if n not in set(hood)]
+    return hood
+
+
+def descend(score, start, rng, chunk=34, mults_only=False, moves="xor"):
     current = start
     best = score([start])[start]
     steps = 0
     while True:
-        hood = [n for n in neighbors(current)
+        hood = [n for n in moveset(current, moves)
                 if not (mults_only and n[0::2] != current[0::2])]
         rng.shuffle(hood)
         moved = False
@@ -156,6 +178,40 @@ def restarts(args, score, log):
         log("restarts", label, start, s[start], end, eb, steps)
 
 
+def kick(c, kind, k, rng):
+    for _ in range(k):
+        if kind == "shift":
+            while True:
+                i = rng.choice(SHIFTS)
+                v = c[i] + rng.choice((-2, -1, 1, 2))
+                if 1 <= v <= 31:
+                    c = replace(c, i, v)
+                    break
+            continue
+        i = rng.choice(MULTIPLIERS)
+        if kind == "bits":
+            v = c[i] ^ (1 << rng.randrange(1, 32))
+        elif kind == "arith":
+            v = (c[i] + rng.choice((-1, 1)) * (1 << rng.randrange(1, 32))) & 0xFFFFFFFF
+        elif kind == "window":
+            w = rng.randrange(4, 9)
+            lo = rng.randrange(1, 33 - w)
+            m = ((1 << w) - 1) << lo
+            v = (c[i] & ~m) | (rng.getrandbits(32) & m)
+        else:
+            raise ValueError(kind)
+        if v:
+            c = replace(c, i, v | 1)
+    return c
+
+
+def probe(args, score, log):
+    start = parse(args.start)
+    sb = score([start])[start]
+    end, eb, steps = descend(score, start, random.Random(args.seed), moves=args.moves)
+    log("probe", f"{args.moves}#{args.seed}", start, sb, end, eb, steps)
+
+
 def ils(args, score, log):
     # Resumable: the path depends only on the seed and on exact scores, so a
     # rerun replays logged iterations from the cache without logging them again.
@@ -164,14 +220,17 @@ def ils(args, score, log):
     inc = parse(args.start)
     inc_b = score([inc])[inc]
     for it in range(args.iters):
-        k = rng.choice(range(args.kick_min, args.kick_max + 1))
-        kicked = inc
-        for _ in range(k):
-            i = rng.choice(MULTIPLIERS)
-            kicked = replace(kicked, i, kicked[i] ^ (1 << rng.randrange(1, 32)))
+        kind = rng.choice(["bits", "arith", "window", "shift"]) if args.kick == "mixed" else args.kick
+        if kind == "window":
+            k = rng.choice((1, 2))
+        elif kind == "shift":
+            k = rng.choice((1, 2))
+        else:
+            k = rng.choice(range(args.kick_min, args.kick_max + 1))
+        kicked = kick(inc, kind, k, rng)
         kb = score([kicked])[kicked]
-        end, eb, steps = descend(score, kicked, rng, mults_only=args.fix_shifts)
-        label = f"{args.seed}.{it}.k{k}"
+        end, eb, steps = descend(score, kicked, rng, mults_only=args.fix_shifts, moves=args.moves)
+        label = f"{args.seed}.{it}.k{k}" if args.kick == "bits" else f"{args.seed}.{it}.{kind}{k}"
         if label not in done:
             log("ils", label, kicked, kb, end, eb, steps)
         if eb <= inc_b:
@@ -253,6 +312,12 @@ def main():
     i.add_argument("--kick-max", type=int, default=6)
     i.add_argument("--seed", type=int, default=1)
     i.add_argument("--fix-shifts", action="store_true")
+    i.add_argument("--kick", choices=["bits", "arith", "window", "shift", "mixed"], default="bits")
+    i.add_argument("--moves", choices=["xor", "arith"], default="xor")
+    pr = sub.add_parser("probe")
+    pr.add_argument("--start", default=RECORD)
+    pr.add_argument("--moves", choices=["xor", "arith"], default="arith")
+    pr.add_argument("--seed", type=int, default=1)
     q = sub.add_parser("radius2")
     q.add_argument("--start", default=RECORD)
     q.add_argument("--top", type=int, default=5)
@@ -281,7 +346,7 @@ def run(args):
     print(f"cache: {score.prior} prior exact scores, {score.new} from this run", flush=True)
     log = Log(args.run)
     try:
-        {"restarts": restarts, "ils": ils, "radius2": radius2, "schedules": schedules}[args.mode](args, score, log)
+        {"restarts": restarts, "ils": ils, "radius2": radius2, "schedules": schedules, "probe": probe}[args.mode](args, score, log)
     finally:
         score.close()
     print(f"done; {score.new} exact scores in this run", flush=True)
