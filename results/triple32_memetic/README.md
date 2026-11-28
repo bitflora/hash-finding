@@ -238,3 +238,8 @@ Round five (`bash analysis/queue_triple32_descent5.sh`) scored both leaders'
 full two-step neighbourhoods (`radius2_*5/neighborhood.csv`) and ran 150 ILS
 iterations from each (`ils_*5`). Nothing beat either start; both are strict
 radius-two minima.
+
+Round six (`bash analysis/queue_triple32_descent6.sh`) ran 120 random-restart
+descents on six schedules (`restarts6_*`) and 100 ILS iterations from the
+best two (`ils_basin6_*`). The best new basin reached 0.0200589,
+about 5% above the record.

@@ -2297,6 +2297,20 @@ better than its start. These two basins look exhausted at this kick
 size. The descent runs now hold 447,106 distinct exact scores, 7,674 of
 them below `triple32`.
 
+**Round six** (`analysis/queue_triple32_descent6.sh`) looked for new
+basins: 20 random-restart descents (best of 64 random starts each) on
+each of six strong schedules, then 100 ILS iterations from the best
+restart ends on two different schedules. Of the 120 restart ends, 65
+beat `triple32`; the best were `[17 5526ea5d 13 32ef5ecd 17 7a774cd3 17]`
+at 0.0201171 and `[18 cb12391b 10 1d6a5771 15 49b4d94b 15]` at 0.0202223.
+ILS could not improve the first (best end 0.0203480). It took the second
+to `[18 c236395b 10 716b77f9 15 6d94598b 14]` at 0.0200589 by iteration
+21, then stalled. Both stay about 5% above the record. Fresh basins start
+near 0.0201 and the existing ILS lowers them by at most about 1%, so
+random restarts with this ILS are unlikely to reach 0.0191. The descent
+runs now hold 560,961 distinct exact scores, 9,098 of them below
+`triple32`.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
