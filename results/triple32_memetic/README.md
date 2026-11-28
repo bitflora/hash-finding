@@ -243,3 +243,8 @@ Round six (`bash analysis/queue_triple32_descent6.sh`) ran 120 random-restart
 descents on six schedules (`restarts6_*`) and 100 ILS iterations from the
 best two (`ils_basin6_*`). The best new basin reached 0.0200589,
 about 5% above the record.
+
+Round seven (`bash analysis/queue_triple32_descent7.sh`) added m ± 2^k steps
+to descent and mixed kicks (bit flips, m ± 2^k, random bit windows, shift
+moves) to ILS, 120 iterations from each leader (`ils_mixed7_*`). Neither leader
+improved; the best other ends were 0.0195892 and 0.0195805.
