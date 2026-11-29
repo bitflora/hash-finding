@@ -2333,6 +2333,46 @@ arithmetic kicks did worst there. Both leaders remain the best points
 found. The descent runs now hold 676,445 distinct exact scores, 13,581
 of them below `triple32`.
 
+**Round eight** (`analysis/queue_triple32_descent8.sh`) scored two
+deterministic large neighbourhoods exhaustively. `triple32_descent.py
+windows` sets each 8-bit window (bits lo..lo+7, lo = 1..24) of each
+multiplier to all 256 values: 9,598 distinct specs per leader. Both
+leaders are strict minima of that neighbourhood. The best window moves
+all touch the top byte of the third multiplier: 0.0193624 around the
+record (`3da6b66b`) and 0.0195682 around the second leader (`6222bb27`).
+Descents from the best ten of each returned to the leader or stopped
+higher. The `schedules` grid then put both leaders' multipliers on every
+schedule with shifts 11..20 (20,000 specs). Only 9 of the 10,000
+schedules scored below `triple32` with a transplant. The best other
+schedules were 16/13/17/17 (0.0201825), 15/13/17/17 (0.0206328) and
+19/12/16/15 (0.0206480). Multiplier-only descent from the best 30 ends
+no lower than 0.0201563 (`[17 acbb3153 13 238e8679 17 7d36b66b 16]`).
+The round added 43,022 exact scores, 806 below `triple32`; the descent
+runs now hold 719,467, 14,387 below `triple32`.
+
+**Round nine** (`analysis/queue_triple32_descent9.sh`) ran 60 ILS
+iterations (3–6 bit kicks) from the three best round-eight ends. The two
+schedules one shift from the record kept their shifts fixed, so ILS could
+not return to the record's basin:
+
+| Start | Ends below `triple32` | Best end |
+| --- | ---: | --- |
+| 17/13/17/16, 0.0201563 (shifts fixed) | 37 | `[17 a1abb16b 13 238e8471 17 ad36a62b 16]` 0.0197333 (iteration 38) |
+| 16/13/17/17, 0.0201825 (shifts fixed) | 34 | `[16 eeb332d3 13 23ce8271 17 4ae4b66b 17]` 0.0197662 (iteration 52) |
+| 16/12/16/19, 0.0202662 | 11 | no improvement |
+
+The first two are now the third- and fourth-best basins found, about 3%
+above the record. Both dropped 2% in 60 iterations and were still
+improving, much as the 17/13/17/17 lineage did in round three, so round
+ten continues them.
+
+**Round ten** (`analysis/queue_triple32_descent10.sh`) ran 150 more
+iterations from each, with shift moves allowed. Neither improved: 80 and
+110 ends beat `triple32`, but none beat its start. Unlike the 17/13/17/17
+lineage, these basins stalled near 0.0197. Rounds eight to ten leave the
+record as the best of all exact scores. The descent runs now hold
+873,820 distinct exact scores, 16,939 of them below `triple32`.
+
 
 ### F51. The three-round record has measurable single-bit correlation and ten forced two-bit pairs
 
