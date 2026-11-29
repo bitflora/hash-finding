@@ -7,6 +7,25 @@
 
 Avalanche bias: **0.09873011186879989**
 
+### Low-correlation two-round 32-bit frontier
+
+The record's worst output-bit pair has exact single-bit correlation 0.603,
+and every two-round mixer below 0.10704 has at least 0.397 (FINDINGS F52).
+These are the best known exact biases at lower worst-pair |corr|, all exact
+over 2^32 inputs (`mixlab exact --bic`):
+
+| Mixer | Exact bias | Max \|corr\| |
+|---|---:|---:|
+| `[16 4b0332d3 15 549a3597 15]` (record) | 0.09873 | 0.6029 |
+| `[16 9c013335 15 335a2d97 15]` | 0.10207 | 0.4000 |
+| `[16 21f0aaad 15 735a2d97 15]` (TheIronBorn) | 0.10704 | 0.3334 |
+| `[16 750732cb 15 42d72537 14]` | 0.12931 | 0.1389 |
+| `[16 760f3553 15 26521a93 14]` | 0.12990 | 0.0816 |
+| `[16 f4032ad3 15 51b94597 13]` | 0.14680 | 0.0417 |
+| `[16 e3fd2ab3 15 89b22d37 13]` | 0.14911 | 0.0348 |
+| `[16 78302aad 15 86521593 12]` | 0.19763 | 0.0132 |
+| `[16 20f0aaad 15 52debcd7 12]` | 0.21895 | 0.0096 |
+
 
 ## Current best three-round 32-bit hash
 `[17 88bb3153 13 238e8679 17 7da6b66b 17]`

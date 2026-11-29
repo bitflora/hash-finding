@@ -1,0 +1,6 @@
+[     0s] 0,start,[16 cbf13335 15 edb72d97 14],0.2381094656,sd=0.000e0
+[     1s] 0,start_bic,[16 cbf13335 15 edb72d97 14],0.1382,worst |corr| at 2^16
+[     1s] 0,start_bic_exact,[16 cbf13335 15 edb72d97 14],0.138290,exact worst |corr|
+[    46s] 1,iter,[16 cbf13335 15 edb72d97 14],0.2381094656,k=1 worse=1 rejected=0 unraced=0 median_n_drop=2^19.0 inputs=2^19.0 exact=0 cum_inputs=2^19.0 cum_exact=0 bic_skipped=4606
+[    66s] 2,exhausted,[16 cbf13335 15 edb72d97 14],0.2381094656,
+best [16 cbf13335 15 edb72d97 14]  score 0.2381094656

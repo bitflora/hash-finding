@@ -1,0 +1,29 @@
+[     1s] 0,start,[16 cbf13335 15 edb72d97 14],0.2381094656,sd=0.000e0
+[     1s] 0,start_bic,[16 cbf13335 15 edb72d97 14],0.1382,worst |corr| at 2^16
+[     2s] 0,start_bic_exact,[16 cbf13335 15 edb72d97 14],0.138290,exact worst |corr|
+[    10s] 1,bic_exact_ok,[16 cbf13335 15 e5b72d97 14],0.1994071882,exact worst |corr| 0.138290
+[    10s] 1,improved,[16 cbf13335 15 e5b72d97 14],0.1994071882,k=96 worse=35 rejected=0 unraced=60 median_n_drop=2^22.0 inputs=2^30.2 exact=1 cum_inputs=2^30.2 cum_exact=1 bic_skipped=176
+[    17s] 2,bic_exact_ok,[16 cb793335 15 e5b72d97 14],0.1783481720,exact worst |corr| 0.138290
+[    17s] 2,improved,[16 cb793335 15 e5b72d97 14],0.1783481720,k=96 worse=54 rejected=0 unraced=41 median_n_drop=2^22.0 inputs=2^30.9 exact=1 cum_inputs=2^31.6 cum_exact=2 bic_skipped=333
+[    25s] 3,bic_exact_ok,[16 eb793335 15 e5b72d97 14],0.1779778361,exact worst |corr| 0.138290
+[    25s] 3,improved,[16 eb793335 15 e5b72d97 14],0.1779778361,k=96 worse=82 rejected=3 unraced=10 median_n_drop=2^23.0 inputs=2^32.5 exact=4 cum_inputs=2^33.1 cum_exact=6 bic_skipped=513
+[    34s] 4,bic_exact_ok,[16 eb793335 15 e5bd2d97 14],0.1720707669,exact worst |corr| 0.138290
+[    34s] 4,improved,[16 eb793335 15 e5bd2d97 14],0.1720707669,k=96 worse=85 rejected=1 unraced=9 median_n_drop=2^24.0 inputs=2^32.6 exact=2 cum_inputs=2^33.9 cum_exact=8 bic_skipped=736
+[    41s] 5,bic_exact_ok,[16 6b793335 15 e5bd2d97 14],0.1715819648,exact worst |corr| 0.138290
+[    41s] 5,improved,[16 6b793335 15 e5bd2d97 14],0.1715819648,k=96 worse=83 rejected=1 unraced=11 median_n_drop=2^23.0 inputs=2^32.4 exact=2 cum_inputs=2^34.3 cum_exact=10 bic_skipped=875
+[    50s] 6,bic_exact_ok,[16 4b793335 15 e5bd2d97 14],0.1700626736,exact worst |corr| 0.138290
+[    50s] 6,improved,[16 4b793335 15 e5bd2d97 14],0.1700626736,k=96 worse=82 rejected=1 unraced=12 median_n_drop=2^23.0 inputs=2^32.5 exact=2 cum_inputs=2^34.7 cum_exact=12 bic_skipped=1059
+[    58s] 7,bic_exact_ok,[16 4b793335 15 65bd2d97 14],0.1698356697,exact worst |corr| 0.138290
+[    58s] 7,improved,[16 4b793335 15 65bd2d97 14],0.1698356697,k=96 worse=82 rejected=0 unraced=13 median_n_drop=2^23.0 inputs=2^32.4 exact=1 cum_inputs=2^35.0 cum_exact=13 bic_skipped=1214
+[    66s] 8,bic_exact_ok,[16 5b793335 15 65bd2d97 14],0.1697779029,exact worst |corr| 0.138290
+[    66s] 8,improved,[16 5b793335 15 65bd2d97 14],0.1697779029,k=96 worse=83 rejected=2 unraced=10 median_n_drop=2^24.0 inputs=2^32.5 exact=3 cum_inputs=2^35.2 cum_exact=16 bic_skipped=1353
+[    74s] 9,bic_exact_ok,[16 db793335 15 65bd2d97 14],0.1692422338,exact worst |corr| 0.138290
+[    74s] 9,improved,[16 db793335 15 65bd2d97 14],0.1692422338,k=96 worse=84 rejected=1 unraced=10 median_n_drop=2^23.0 inputs=2^32.4 exact=2 cum_inputs=2^35.4 cum_exact=18 bic_skipped=1510
+[    83s] 10,iter,[16 db793335 15 65bd2d97 14],0.1692422338,k=96 worse=85 rejected=11 unraced=0 median_n_drop=2^23.0 inputs=2^32.3 exact=11 cum_inputs=2^35.5 cum_exact=29 bic_skipped=1680
+[    91s] 11,iter,[16 db793335 15 65bd2d97 14],0.1692422338,k=96 worse=91 rejected=5 unraced=0 median_n_drop=2^22.0 inputs=2^31.8 exact=5 cum_inputs=2^35.7 cum_exact=34 bic_skipped=2007
+[    99s] 12,iter,[16 db793335 15 65bd2d97 14],0.1692422338,k=96 worse=95 rejected=1 unraced=0 median_n_drop=2^23.0 inputs=2^31.1 exact=1 cum_inputs=2^35.7 cum_exact=35 bic_skipped=2397
+[   108s] 13,iter,[16 db793335 15 65bd2d97 14],0.1692422338,k=96 worse=91 rejected=5 unraced=0 median_n_drop=2^23.0 inputs=2^31.7 exact=5 cum_inputs=2^35.8 cum_exact=40 bic_skipped=2795
+[   116s] 14,iter,[16 db793335 15 65bd2d97 14],0.1692422338,k=96 worse=86 rejected=10 unraced=0 median_n_drop=2^23.0 inputs=2^32.1 exact=10 cum_inputs=2^35.9 cum_exact=50 bic_skipped=3304
+[   126s] 15,iter,[16 db793335 15 65bd2d97 14],0.1692422338,k=96 worse=88 rejected=8 unraced=0 median_n_drop=2^22.0 inputs=2^31.9 exact=8 cum_inputs=2^36.0 cum_exact=58 bic_skipped=3930
+[   126s] 16,patience,[16 db793335 15 65bd2d97 14],0.1692422338,no improvement in 6 iterations
+best [16 db793335 15 65bd2d97 14]  score 0.1692422338
