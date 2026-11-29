@@ -2504,6 +2504,58 @@ most 2 per template) and 2 just above C, seeds 1 and 2; shifts free with
   rejected at exactly 0.156235, again a core constant. The race then
   escaped to s2 = 13 and reached `[16 7903352d 15 386ba64b 13]` = 0.18257
   (max 0.0425).
+- **C = 0.30 at s2 = 15 is closed off locally.** Four races from
+  TheIronBorn's `[16 21f0aaad 15 735a2d97 15]` (0.10704, max 0.3334) and
+  its `535a2d97` sibling found that 4,451–4,464 of about 4,465 neighbours fail
+  the sampled pre-filter (C + 0.03 = 0.33). The one survivor was worse on
+  bias, so no race moved. Around the best 1/3 mixers nothing in one move
+  gets under about 0.33, so getting under 1/3 at s2 = 15 would need a
+  different core.
+
+**Low-s2 campaign** (2026-11-28/29, `analysis/queue_lows2.sh`,
+`results/lows2/`). Only about 130 specs at s2 = 13/14 had ever been scored,
+so each of 16/15/14, 17/15/14, 16/16/14, 16/15/13 and 17/15/13 got a fresh
+native core screen (`native_cores.py`: 20,000 random and arithmetic core
+pairs, 2^22 screen, stage 2 top 300 × 8, exact bias for 40 finalists + 5
+controls). The 45 finalists got exact BIC, then exact-BIC-constrained races
+ran (shifts free, `--clean-shifts`, seeds 1 and 2) from 12 starts per
+template: the 8 lowest-bias finalists and the 4 least correlated of the
+better half. That is 120 races at 50–210 s each, about 5 hours.
+- A first 16/15/14 pass at a fixed C = 0.10 from starts above C (0.12–0.15)
+  never moved: every neighbour kept the start's worst cell, a core constant
+  (see the mechanism above). So each start instead raced at C = its own
+  exact worst |corr|, i.e. "lower the bias without getting more correlated".
+- 1,358 moves were accepted after an exact check and 453 winners were
+  rejected. All 1,378 accepted or winning specs were then scored with
+  `exact --bic` (`results/lows2/exact_bic.csv`, 19 min).
+- Races starting at s0 = 17 mostly migrated to s0 = 16. The two best s2 = 14
+  points came from 17/15/14 starts. 16/16/14 is weak (best 0.152, mostly
+  ≥ 0.18), and some of its races moved to s1 = 15, in line with F46.
+- The race's own C is an upper bound. A winner's exact worst cell is often
+  lower than the start's, because a move can change the low-bit core.
+- **The frontier moved at every level from 0.03 to 0.14.** F18's
+  `[16 6870aaad 15 f452f593 14]` and the earlier
+  `[17 83332acd 15 af5b2d95 13]` are now dominated on both axes:
+
+  | Mixer | Exact bias | max \|corr\| | Worst cell (in → out j,k) | rms ×1000 | Replaces |
+  |---|---:|---:|---|---:|---|
+  | `[16 750732cb 15 42d72537 14]` | 0.12931 | 0.1389 | 11 → 4,18 | 4.95 | best s2 = 14 bias (was 0.13168) |
+  | **`[16 760f3553 15 26521a93 14]`** | **0.12990** | **0.0816** | 29 → 6,20 | 2.88 | F18 0.13168 / 0.0832 |
+  | `[16 e3fd2ab3 15 a9322d37 13]` | 0.14657 | 0.0482 | 29 → 13,20 | 1.70 | |
+  | `[16 f4032ad3 15 51b94597 13]` | 0.14680 | 0.0417 | 27 → 6,19 | 1.35 | |
+  | **`[16 e3fd2ab3 15 89b22d37 13]`** | **0.14911** | **0.0348** | 26 → 13,20 | 1.64 | 0.14948 / 0.0378 |
+  | `[16 2130aad3 15 2d90b635 13]` | 0.16931 | 0.0340 | 16 → 7,20 | 1.30 | |
+  | `[16 c3deaab3 15 28b22cb7 13]` | 0.19416 | 0.0305 | 16 → 7,20 | 1.25 | |
+  | `[16 78302aad 15 86521593 12]` | 0.19763 | 0.0132 | 1 → 8,20 | 0.58 | F18's 0.20300 / 0.0233 (map) |
+  | `[16 20f0aaad 15 52debcd7 12]` | 0.21895 | 0.0096 | 16 → 9,21 | 0.52 | |
+
+  None has an exact pair. At s2 = 13 the worst cell leaves the final-shift
+  pairs (13,20 has k − j = 7). The cost of correlation is now: max 0.33 →
+  0.08 for +0.023 bias over the 0.10704 mark, and 0.08 → 0.035 for a
+  further +0.019. The s2 = 12 points come from the map and were not raced
+  again; a 16/15/12 campaign is the obvious next step.
+- No race produced a mixer below 0.10704 (the campaign was at s2 ≤ 14,
+  which starts at 0.129).
 
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
