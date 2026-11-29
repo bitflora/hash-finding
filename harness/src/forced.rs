@@ -193,3 +193,48 @@ pub fn exact_pairs_exhaustive(f: &Xmx) -> Vec<ExactPair> {
     }
     out
 }
+
+/// An output pair forced under a fixed XOR input mask (FINDINGS F41/F51).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct MaskPair {
+    pub input_mask: u64,
+    pub out_lo: u32,
+    pub out_hi: u32,
+    pub sign: i8,
+}
+
+/// The output pairs forced by the shifts alone when the input is XORed with
+/// `d` (any odd multipliers): the F39 walk applied to the lowest set bit of
+/// `d ^ (d >> s0)` instead of a single flipped bit.
+pub fn forced_pairs_mask(bits: u32, shifts: &[u32], d: u64) -> Vec<MaskPair> {
+    assert!(shifts.len() >= 2, "need at least one round");
+    let v = (d ^ (d >> shifts[0])) & mask(bits);
+    if v == 0 {
+        return vec![];
+    }
+    let mut c = i64::from(v.trailing_zeros());
+    for &s in &shifts[1..shifts.len() - 1] {
+        let s = i64::from(s);
+        if c < s {
+            return vec![];
+        }
+        c -= s;
+    }
+    let n = bits as i64;
+    let last = i64::from(shifts[shifts.len() - 1]);
+    ((n - 2 * last).max(0)..(n - last))
+        .filter(|&j| j <= c && c < j + last)
+        .map(|j| MaskPair { input_mask: d, out_lo: j as u32, out_hi: (j + last) as u32, sign: if j == c { -1 } else { 1 } })
+        .collect()
+}
+
+/// Every forced pair over all two-bit input masks.
+pub fn forced_pairs_two_bit(bits: u32, shifts: &[u32]) -> Vec<MaskPair> {
+    let mut out = Vec::new();
+    for p in 0..bits {
+        for q in p + 1..bits {
+            out.extend(forced_pairs_mask(bits, shifts, (1u64 << p) | (1u64 << q)));
+        }
+    }
+    out
+}

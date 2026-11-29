@@ -19,9 +19,11 @@ USAGE:
   mixlab exact  --bits B --list FILE [--inverse] [--out F.csv]  # batch exact bias, one spec per line (- = stdin);
   mixlab exact  --bits B --stream [--inverse]                  # worker: one spec per stdin line, one flushed CSV line back
                                                                # --inverse scores f^-1 (bits <= 24); CSV spec,bias,max_abs
+                                                              # --bic adds exact BIC: bic_rms (1000*rms corr), bic_max, worst cell, bic_exact_pairs
   mixlab exhaust --bits B --shifts S0/S1/S2 --max-score X [--m0 LO:HI] --out F.csv
                 # every 2-round [S0 m0 S1 m1 S2] at 9..=16 bits with exact bias <= X (fast16, pruned); CSV spec,bias
   mixlab bic    --bits B --spec SPEC [--samples p16] [--seeds 1,2,3]   # sampled BIC, one line per seed
+  mixlab bic    --bits B --spec SPEC --exact [--table T.csv]          # exact BIC over all inputs (GPU at 12..32 bits)
   mixlab forced --bits B [--shifts S0/S1[/S2..] | --spec SPEC] [--parity]
                                                # --parity: shortest forced output parity for one schedule
                                                # no schedule: every 2-round template with s2 <= B/2, CSV template,pairs
@@ -34,7 +36,7 @@ USAGE:
   mixlab surrogate --bits 16 --random N [--top 0.1] [--baseline p12] [--seed S] [--out F.csv]
   mixlab scale  (--list FILE.csv | --bits 24 --random N) [--widths 12,16,20,24] [--maps offset:low,prop:high] [--truth]
                 [--baseline] [--seed S] --out F.csv   # exact small-width projections vs 32-bit exact
-  mixlab race   --bits B --start SPEC [--iters N] [--neighbors K] [--n0 p14] [--cap p28] [--z 3] [--patience P] [--max-s2 S] [--fix-low-bits K] [--max-bic-corr C]
+  mixlab race   --bits B --start SPEC [--iters N] [--neighbors K] [--n0 p14] [--cap p28] [--z 3] [--patience P] [--max-s2 S] [--fix-low-bits K] [--max-bic-corr C [--bic-exact]]
                 [--fix-shifts]  # only multiplier moves; the start's shifts never change
                 [--clean-shifts]  # never move to shifts that force an exact output pair (F37, F39)
                 [--verify-samples p31] [--candidates FILE] [--patience P] [--seed S] --out F.csv  # sequential racing search
@@ -205,6 +207,31 @@ fn main() {
             let bits = a.num("bits", 32) as u32;
             let spec = a.get("spec").unwrap_or_else(|| die("need --spec"));
             let x = Xmx::parse(bits, spec).unwrap_or_else(|e| die(&e));
+            if a.has("exact") {
+                let t = Instant::now();
+                let c = mixlab::exact::exact_bic_xmx(&x);
+                let s = c.summary();
+                let (wi, wj, wk, wc) = s.worst;
+                println!(
+                    "{x} exact bias={} bic rms={:.6} (x1000) max|corr|={:.10} worst: in {wi} -> out {wj},{wk} corr {wc:+.11} exact_pairs={} undefined={}  [{:.2}s]",
+                    s.bias, s.rms, s.max_abs, s.exact_pairs, s.undefined, t.elapsed().as_secs_f64()
+                );
+                if let Some(p) = a.get("table") {
+                    let mut w = BufWriter::new(File::create(p).unwrap_or_else(|e| die(&format!("create {p}: {e}"))));
+                    writeln!(w, "input,out_j,out_k,n,flips_j,flips_k,both,corr").unwrap();
+                    let b = bits as usize;
+                    for i in 0..b {
+                        for j in 0..b {
+                            for k in (j + 1)..b {
+                                let r = c.corr(i, j, k).map_or(String::new(), |v| v.to_string());
+                                writeln!(w, "{i},{j},{k},{},{},{},{},{r}", c.n, c.flips(i, j), c.flips(i, k), c.both(i, j, k)).unwrap();
+                            }
+                        }
+                    }
+                    w.flush().unwrap();
+                }
+                return;
+            }
             let n = a.num("samples", 1 << 16);
             let seeds: Vec<u64> = a
                 .get("seeds")
@@ -399,6 +426,12 @@ fn exact_list_cmd(a: &Args) {
     if inverse && bits > 24 {
         die("--inverse needs --bits <= 24");
     }
+    if a.has("bic") {
+        if inverse {
+            die("--bic and --inverse are exclusive");
+        }
+        return exact_bic_list(a, bits);
+    }
     let score = |x: &Xmx| {
         if inverse {
             mixlab::search::exact_inverse_score_serial(x)
@@ -464,6 +497,58 @@ fn exact_list_cmd(a: &Args) {
     }
     w.flush().unwrap();
     eprintln!("scored {} configs{}  [{:.1}s]", cfgs.len(), if inverse { " (inverse)" } else { "" }, t.elapsed().as_secs_f64());
+}
+
+/// `exact --bic`: exact bias plus exact single-bit BIC (bic.rs), one config
+/// at a time (each score already uses the whole GPU or every CPU thread).
+fn exact_bic_list(a: &Args, bits: u32) {
+    use std::io::{BufRead, BufReader, Read};
+    let header = format!("spec,{}", mixlab::bic::CSV_HEADER);
+    let score = |x: &Xmx| mixlab::exact::exact_bic_xmx(x).summary().csv();
+    if a.has("stream") {
+        let mut w = std::io::stdout().lock();
+        writeln!(w, "{header}").unwrap();
+        w.flush().unwrap();
+        for line in std::io::stdin().lock().lines() {
+            let line = line.expect("read stdin");
+            let t = line.trim();
+            if t.is_empty() || t.starts_with('#') || t == "spec" {
+                continue;
+            }
+            let x = Xmx::parse(bits, t).unwrap_or_else(|e| die(&format!("stdin: {e}")));
+            writeln!(w, "{x},{}", score(&x)).unwrap();
+            w.flush().unwrap();
+        }
+        return;
+    }
+    let path = a.get("list").unwrap_or_else(|| die("need --list FILE (or - for stdin)"));
+    let input: Box<dyn Read> = if path == "-" {
+        Box::new(std::io::stdin())
+    } else {
+        Box::new(File::open(path).unwrap_or_else(|e| die(&format!("open {path}: {e}"))))
+    };
+    let mut cfgs = Vec::new();
+    for (i, line) in BufReader::new(input).lines().enumerate() {
+        let line = line.expect("read list");
+        let t = line.trim();
+        if t.is_empty() || t.starts_with('#') || t == "spec" {
+            continue;
+        }
+        cfgs.push(Xmx::parse(bits, t).unwrap_or_else(|e| die(&format!("{path}:{}: {e}", i + 1))));
+    }
+    let out: Box<dyn Write> = match a.get("out") {
+        Some(p) => Box::new(File::create(p).unwrap_or_else(|e| die(&format!("create {p}: {e}")))),
+        None => Box::new(std::io::stdout().lock()),
+    };
+    // Written and flushed per config, so a long list can be watched and resumed.
+    let mut w = BufWriter::new(out);
+    writeln!(w, "{header}").unwrap();
+    let t = Instant::now();
+    for x in &cfgs {
+        writeln!(w, "{x},{}", score(x)).unwrap();
+        w.flush().unwrap();
+    }
+    eprintln!("scored {} configs (exact BIC)  [{:.1}s]", cfgs.len(), t.elapsed().as_secs_f64());
 }
 
 fn sampled_ms(x: &Xmx, n: u64, seed: u64) -> f64 {
@@ -882,6 +967,7 @@ fn race_cmd(a: &Args) {
         max_bic_corr: a.get("max-bic-corr").map(|v| v.parse().unwrap_or_else(|_| die("bad --max-bic-corr"))),
         fix_shifts: a.has("fix-shifts"),
         clean_shifts: a.has("clean-shifts"),
+        bic_exact: a.has("bic-exact"),
     };
     let t = Instant::now();
     if let Some(path) = a.get("candidates") {

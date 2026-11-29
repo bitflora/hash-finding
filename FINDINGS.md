@@ -2242,7 +2242,8 @@ both multipliers and at least one shift.
 - The shift grid only tuned transplanted multipliers; its ranking of
   schedules is weak evidence. Schedules with s1 = 13 (15/13/17/19,
   14/13/16/14, 17/13/13/16) reached ~0.0205 with four to seven steps.
-- Not checked yet: BIC and forced two-bit parities (F41) for the round-two record (0.0199396).
+- F51 measures single-bit BIC and confirms the forced two-bit parities for
+  the round-two record (0.0199396).
 
 **Round three** (`analysis/queue_triple32_descent3.sh`) continued ILS
 from the three lineage leaders:
@@ -2331,6 +2332,178 @@ around the record (0.02019, against 0.02049 for bit flips), and the
 arithmetic kicks did worst there. Both leaders remain the best points
 found. The descent runs now hold 676,445 distinct exact scores, 13,581
 of them below `triple32`.
+
+
+### F51. The three-round record has measurable single-bit correlation and ten forced two-bit pairs
+
+2026-11-26. The F50 leader at `18/10/16/15` has exact RMS avalanche bias
+**0.01993962725769077**. In five BIC runs with `2^20` samples each (seeds
+1–5), input bit 17 and output bits 3 and 18 were the worst pair every
+time, with sample correlations from +0.0099 to +0.0125. Exhaustive counts
+confirmed **+0.01243992885**. Two other low-bias descent leaders had
+smaller exact correlations on pairs that recurred in the screen.
+
+| Mixer | Exact avalanche bias | Input bit | Output bits | Exact Pearson correlation |
+| --- | ---: | ---: | --- | ---: |
+| `[18 111a45bb 10 e04c12d1 16 a2869b67 15]` | 0.0199396273 | 17 | 3, 18 | +0.01243992885 |
+| `[18 19924dbb 10 e04c13d1 15 4ac49b27 14]` | 0.0199618970 | 17 | 0, 19 | +0.00368014911 |
+| `[17 a03ac133 11 ad92e95d 15 994cd969 14]` | 0.0200770344 | 16 | 4, 18 | +0.00384196943 |
+
+**Prediction.** Apply F39–F41 to any nonzero XOR input mask `d`. For shifts
+`s0/s1/s2/s3`, compute `c = ctz(d ^ (d >> s0)) - s1 - s2`, where `ctz`
+counts trailing zeros. Odd multiplication preserves the lowest changed
+bit, and each middle xorshift lowers it by its shift distance when the
+bit survives. For `c >= 0`, the pre-final difference is zero below `c`
+and one at `c`. For `c < 0`, the prefix rule yields no witness.
+
+At width 32 the final xorshift gives `Δout[j] ^ Δout[j+s3] = Δpre[j]`
+for `max(0, 32 - 2*s3) <= j < 32 - s3`. With `j <= c < j+s3`, this
+forces agreement for `j < c` and disagreement for `j = c`. When both
+flip indicators vary, these are Pearson correlations +1 and −1.
+
+For `18/10/16/15`, every single-bit mask leaves its lowest change at bit
+17 or lower after the first xorshift, below the sum of the middle shifts
+(26). Among the 496 two-bit masks, four meet the pair condition. In each,
+the first xorshift cancels the lower input bit with the shifted copy of
+the higher bit. The higher bit alone determines `c`.
+
+| Input bits | XOR mask (hex) | `c` | Output pairs with +1 | Output pairs with −1 |
+| --- | --- | ---: | --- | --- |
+| 10, 28 | `10000400` | 2 | | (2,17) |
+| 11, 29 | `20000800` | 3 | (2,17) | (3,18) |
+| 12, 30 | `40001000` | 4 | (2,17), (3,18) | (4,19) |
+| 13, 31 | `80002000` | 5 | (2,17), (3,18), (4,19) | (5,20) |
+
+**Verification.** [`flip_pair`](harness/examples/flip_pair.rs) with the
+`exact` argument counted all `2^31` unordered input pairs for each table
+entry. For each of the ten forced pairs, both bins with the predicted
+parity were populated and both bins with the opposite parity were empty.
+For the leader's single-bit check (`00020000`, outputs 3 and 18), the
+joint counts `(00, 01, 10, 11)` were `(543566018, 530180108, 530204444,
+543533078)`. By the same final-shift identity, the two indicators
+disagree exactly when pre-final bit 3 flips, which happened 49.3780% of
+the time. Computing the smaller Pearson correlation requires that
+multiplier-dependent probability and the two marginal flip rates. The
+exact single-bit checks cover the selected recurring pairs.
+
+### F52. An exact bit-correlation metric: every sub-0.10704 mixer has a worst pair of at least 0.397, set by the low-bit core, and only a lower final shift removes it (solid: exact over 2^32 for 6,445 specs; races are one run per seed)
+
+2026-11-28. Code: `harness/src/bic.rs`, GPU kernel `bic_r*` in
+`gpu_kernel.cu`, `mixlab bic --exact [--table T.csv]`,
+`mixlab exact --bic (--list F | --stream)`, `mixlab race --max-bic-corr C
+--bic-exact`, `forced::forced_pairs_two_bit`; tests in
+`harness/tests/bic_exact.rs` and `harness/tests/forced_pairs.rs`. Scripts:
+`analysis/bic_exact32.py` (map, report), `analysis/bic_frontier_races.py`,
+`analysis/queue_lows2.sh`. `analysis/exact_pair_corr.py` (numpy scoring) is
+removed; `mixlab bic --exact` replaces it.
+
+**Metric.** For input bit i let d = f(x) ^ f(x ^ 2^i). The exact BIC table
+is the Pearson correlation of the flip indicators d_j, d_k for all 32 × 496
+cells, over all 2^32 inputs. Bit j of `d ^ rotr(d, t)` is d_j xor
+d_{(j+t) mod 32}, so 17 words (t = 0..16) summed with the avalanche
+counters give every joint count: N11 = (N_j + N_k − X_jk) / 2, in exact
+integers. The t = 0 table is the avalanche table, so one pass gives both
+the exact bias and every correlation. Reported: `bic_max` (largest |corr|,
+the quantity F18 constrained), `bic_rms` (1000 × RMS corr, on the bias
+scale), the worst cell, and `bic_exact_pairs` (cells with |corr| = 1, the
+F37 forced pairs). The kernel takes 1.1 s per 32-bit spec on the RTX 5080
+(about 20 exact biases), and 0.83 s per spec in a long batch.
+
+**Checks.**
+- At 6–12 bits, the counts equal direct joint-flip counts for random 1–3
+  round mixers. The GPU equals the CPU at 12–20 bits and on 32-bit windows.
+  The t = 0 table equals `exact_xmx` bit for bit.
+- It reproduces F51's exhaustive joint counts (543566018, 530180108,
+  530204444, 543533078) and corr +0.01243992885 for
+  `[18 111a45bb 10 e04c12d1 16 a2869b67 15]`. It also gives the old numpy
+  value 0.33337 for `[16 21f0aaad 15 735a2d97 15]` (F14).
+- Every F37 forced pair comes out as corr ±1 with the predicted sign.
+  The sampled BIC at 2^20 agrees with the exact value within 5.5 sd per cell.
+- A race with `--bic-exact` accepts a winner only when its exact worst |corr|
+  is within C (tested at 12 bits).
+
+**References** (exact, all 2^32 inputs):
+
+| Mixer | Exact bias | max \|corr\| | Worst cell (in → out j,k) | rms ×1000 | Exact pairs |
+|---|---:|---:|---|---:|---:|
+| F30 record `[16 4b0332d3 15 549a3597 15]` | 0.09873 | **0.6029** | 0 → 2,17 | 11.31 | 0 |
+| F45 `[16 87c0cab5 15 62b9ad19 15]` | 0.10018 | 0.6654 | 3 → 2,17 | 20.42 | 0 |
+| F21 `[16 9c013335 15 335a2d97 15]` | 0.10207 | 0.4000 | 17 → 2,17 | 10.25 | 0 |
+| TheIronBorn `[16 21f0aaad 15 735a2d97 15]` | 0.10704 | 0.3334 | 17 → 2,17 | 7.57 | 0 |
+| F18 `[16 6870aaad 15 f452f593 14]` | 0.13168 | 0.0832 | 2 → 4,18 | 3.17 | 0 |
+| F18 `[16 d610aaad 15 4d90b597 12]` | 0.20300 | 0.0233 | 16 → 8,20 | 0.64 | 0 |
+| lowbias32 | 0.17353 | 1 | 15 → 0,16 | 29.53 | 2 |
+| murmur3 fmix32 | 0.26399 | 1 | 13 → 0,16 | 39.42 | 12 |
+| prospector32 | 0.34968 | 1 | 14 → 2,17 | 35.82 | 7 |
+| triple32 (3 rounds) | 0.02089 | 0.0011 | 28 → 5,19 | 0.032 | 0 |
+| F50 record (3 rounds) | 0.01913 | 0.0062 | 15 → 0,17 | 0.101 | 0 |
+
+The bias record is worse on correlation than the mixer it beat. F15's
+sampled figures (0.33–0.43 at 2^20) understated the F30 lineage, which had
+not been checked.
+
+**The map** (`results/bic_exact32/exact_bic.csv`, `report.txt`). It covers every
+`explored32.csv` spec below 0.12, every spec outside 16/15/15, and the
+references: 6,445 specs.
+- Bias and correlation are unrelated across the pool: Spearman(bias, max) =
+  +0.000, and +0.084 among the 849 specs below 0.10704. Bias races neither
+  find nor avoid correlation.
+- The 849 sub-0.10704 mixers have max |corr| from 0.397 to 0.666, with a
+  median of 0.603 (most share F30's core). Every one has its worst cell at
+  outputs (2, 17).
+- No 16/15/15 (4,037 specs) or 15/15/15 (752) spec gets below 0.3333; 123 and 147
+  of them sit at about 1/3. The lowest at s2 = 15 is 0.296 (16/14/15, bias 0.20).
+  Whether 1/3 is a bound at s2 = 15 is open.
+- By final shift (lowest max |corr|, best bias):
+
+  | s2 | specs | lowest max \|corr\| | median | best bias |
+  |---:|---:|---:|---:|---:|
+  | 16 | 162 | 0.668 | 1 | 0.11225 |
+  | 15 | 6,070 | 0.296 | 0.603 | 0.09873 |
+  | 14 | 49 | 0.083 | 0.128 | 0.13168 |
+  | 13 | 78 | 0.036 | 0.043 | 0.15174 |
+  | 12 | 65 | 0.0096 | 0.025 | 0.19542 |
+
+**Mechanism: the final-shift pairs.** At width 32 with final shift s, output
+bit k ≥ 32 − s is y_k alone, and output j = y_j ^ y_{j+s}. So for
+32 − 2s ≤ j < 32 − s, Δout_j ^ Δout_{j+s} = Δy_j, and with marginals
+near 1/2 the cell's corr is about 1 − 2·P(Δy_j = 1). F37's forced pairs are
+the case where Δy_j is constant. Otherwise Δy_j depends only on the low
+j + 1 bits of z and Δz, which makes it coarse when j is small. At 16/15/15
+the lowest such pair is (2, 17), and Δy_2 depends only on m0 mod 2^18
+and m1 mod 8. A test changes all higher bits of both multipliers of F30 and
+the xor counts of every (i, 2, 17) cell stay identical
+(`pair_2_17_is_set_by_the_low_bits_at_16_15_15`). So the worst pair is a property of the
+low-bit core (F10, F16). This is why races keep a core's defect (F19), and why
+`[16 4b0332d3 15 ffff3597 15]` (bias 7.03) has the record's 0.602935.
+Lowering s2 moves the lowest pair to j = 32 − 2·s2 = 4, 6, 8, which
+depends on more bits, and the worst |corr| drops 4–10× per step. This is
+the mechanism behind F18's trade-off.
+
+**Two-bit input masks give no usable filter in 2 rounds.** The mask
+{i, i + s0} cancels the shifted copy of the higher bit (F41), leaving the
+lowest change at min(n − 1, 2·s0 − 1). So a 2-round schedule has a forced pair
+under some two-bit mask iff
+max(min(n−1, 2·s0−1), n−2−s0) − s1 ≥ max(0, n − 2·s2). This is checked for every
+2-round template at 8, 10 and 12 bits, holding for every input at 8 and 10.
+At 32 bits every schedule with s0 ≥ 16 and 2·s2 > s1 has such pairs; for
+16/15/15 they are (j, j+15), j = 2..16, under {15, 31}. The hard filter
+therefore stays the single-bit rule (`--clean-shifts`).
+
+**Constrained races from the map** (`results/bic_frontier_exact/`, 48
+races: C ∈ {0.25, 0.15, 0.10, 0.05}, the 4 lowest-bias feasible specs (at
+most 2 per template) and 2 just above C, seeds 1 and 2; shifts free with
+`--clean-shifts`, 96 neighbours, patience 6). Each race took 30–120 s.
+- The starts were already bias-race optima, and most did not move. The F18
+  winner `[16 6870aaad 15 f452f593 14]` stays the best point at C ≥ 0.0832.
+- New frontier point: **`[17 83332acd 15 af5b2d95 13]`, bias 0.14948,
+  max |corr| 0.0378**. 11 of the 14 races from the 17/15/13 `…f32acd` starts
+  ended there. It replaces 0.15174/0.0456 on the frontier.
+- The lazy exact check works as intended. From the infeasible lowbias32-core start
+  `[16 7803352d 15 49eb26cb 14]` (0.41173, max 0.156), 16 winners were
+  rejected at exactly 0.156235, again a core constant. The race then
+  escaped to s2 = 13 and reached `[16 7903352d 15 386ba64b 13]` = 0.18257
+  (max 0.0425).
 
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
@@ -2458,3 +2631,4 @@ sweep (F14) from the new winners.
 - Each findings section is committed together with the work it describes;
   `git log` is the authoritative record. Commit subjects cite the F-numbers
   above.
+

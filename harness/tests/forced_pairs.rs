@@ -234,3 +234,51 @@ fn shortest_parity_can_span_a_full_64_bit_word() {
         [31, 63].map(|input| ForcedParity { input, output_mask: u64::MAX, flips: true })
     );
 }
+
+/// Two-bit input masks (F41/F51) in 2-round xmx: the predicted pairs hold for
+/// every input, and a schedule has one iff
+/// max(min(n-1, 2*s0-1), n-2-s0) - s1 >= max(0, n - 2*s2).
+/// The mask {i, i+s0} cancels the shifted copy of the higher bit, leaving its
+/// lowest change at i + s0 (up to n - 1). So at 32 bits every schedule with
+/// s0 >= 16 and 2*s2 > s1 has two-bit forced pairs; filtering on them would
+/// remove all useful 2-round templates.
+#[test]
+fn two_bit_mask_pairs_in_two_rounds() {
+    use mixlab::forced::forced_pairs_two_bit;
+    let mut rng = Xoshiro256::new(52);
+    let mut checked = 0;
+    for bits in [8u32, 10, 12] {
+        let n = bits as i64;
+        for s0 in 1..bits {
+            for s1 in 1..bits {
+                for s2 in 1..=bits / 2 {
+                    let sh = [s0, s1, s2];
+                    let pairs = forced_pairs_two_bit(bits, &sh);
+                    let (a, b, c) = (s0 as i64, s1 as i64, s2 as i64);
+                    let reach = (n - 1).min(2 * a - 1).max(n - 2 - a);
+                    assert_eq!(!pairs.is_empty(), reach - b >= (n - 2 * c).max(0), "{bits} bits {sh:?}");
+                    if pairs.is_empty() || bits > 10 {
+                        continue;
+                    }
+                    for _ in 0..3 {
+                        let f = Xmx { bits, shifts: sh.to_vec(), mults: vec![odd(&mut rng, bits), odd(&mut rng, bits)] };
+                        for p in &pairs {
+                            for x in 0..=mask(bits) {
+                                let d = f.apply(x) ^ f.apply(x ^ p.input_mask);
+                                assert_eq!((d >> p.out_lo & 1) == (d >> p.out_hi & 1), p.sign > 0, "{f} {p:?} x={x}");
+                            }
+                            checked += 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    assert!(checked > 1000);
+    // 32 bits: the record's template has the pairs (j, j+15), j = 2..16, under {15, 31}.
+    let p = forced_pairs_two_bit(32, &[16, 15, 15]);
+    let under: Vec<_> = p.iter().filter(|q| q.input_mask == 0x8000_8000).collect();
+    assert_eq!(under.len(), 15);
+    assert!(under.iter().any(|q| (q.out_lo, q.out_hi, q.sign) == (2, 17, 1)));
+    assert!(under.iter().any(|q| (q.out_lo, q.out_hi, q.sign) == (16, 31, -1)));
+}
