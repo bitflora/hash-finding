@@ -463,3 +463,123 @@ EXACT_PAIR(1, exact_pair_r1)
 EXACT_PAIR(2, exact_pair_r2)
 EXACT_PAIR(3, exact_pair_r3)
 EXACT_PAIR(4, exact_pair_r4)
+
+// ---- exact BIC (bic.rs) ---------------------------------------------------------
+//
+// For input bit i = blockIdx.y and pair index p in [base, end), x is p with a
+// zero inserted at bit i and d = f(x) ^ f(x ^ 2^i); each unordered pair
+// (x, x ^ 2^i) is visited once and the host doubles the counts. For each
+// offset t in this block's group (blockIdx.z), the word d (t = 0) or
+// d ^ rotr(d, t) (rotation within the width, 1 <= t <= bits/2) is summed per
+// bit with the Harley-Seal tree of count_thread.
+// out: [i][t][j] for i, j < bits and t <= bits/2.
+
+#define BIC_TB 9          // offsets per block (two groups cover t = 0..16)
+#define BIC_NB 64         // Harley-Seal blocks per thread
+#define BIC_P 7           // planes for weight-16 carries (counts up to BIC_NB)
+#define BIC_PER (G * BIC_NB)
+
+template <int R, bool FULL>
+__device__ void bic_body(u64 base, u64 end, u32 bits, u32 mask, const u32* s, const u32* m, u64* out) {
+    __shared__ u32 acc[BIC_TB * 32];
+    for (u32 q = threadIdx.x; q < BIC_TB * 32; q += blockDim.x) acc[q] = 0;
+    __syncthreads();
+    const u32 i = blockIdx.y, tg = blockIdx.z;
+    const u64 p0 = base + ((u64)blockIdx.x * blockDim.x + threadIdx.x) * BIC_PER;
+    if (p0 < end) {
+        u32 low[BIC_TB][4];
+        u32 pl[BIC_TB][BIC_P];
+#pragma unroll
+        for (int tt = 0; tt < BIC_TB; tt++) {
+#pragma unroll
+            for (int q = 0; q < 4; q++) low[tt][q] = 0;
+#pragma unroll
+            for (int q = 0; q < BIC_P; q++) pl[tt][q] = 0;
+        }
+        const u32 lowm = (1u << i) - 1u;
+        const u32 e = (1u << i) ^ ((1u << i) >> s[0]);
+        for (int b = 0; b < BIC_NB; b++) {
+            u32 d[G];
+#pragma unroll
+            for (int g = 0; g < G; g++) {
+                const u32 p = (u32)(p0 + b * G + g);
+                const u32 x = (p & lowm) | ((p & ~lowm) << 1);
+                const u32 y = x ^ (x >> s[0]);
+                d[g] = tail<R, FULL>(y, mask, s, m) ^ tail<R, FULL>(y ^ e, mask, s, m);
+            }
+#pragma unroll
+            for (int tt = 0; tt < BIC_TB; tt++) {
+                const u32 t = tg * BIC_TB + tt;
+                if (t <= bits / 2) {
+                    u32 w[G];
+#pragma unroll
+                    for (int g = 0; g < G; g++)
+                        w[g] = t == 0 ? d[g] : d[g] ^ (((d[g] >> t) | (d[g] << (bits - t))) & mask);
+                    u32 ones = low[tt][0], twos = low[tt][1], fours = low[tt][2], eights = low[tt][3];
+                    u32 ta, tb, fa, fb, ea, eb, c;
+                    CSA(ta, ones, ones, w[0], w[1]);
+                    CSA(tb, ones, ones, w[2], w[3]);
+                    CSA(fa, twos, twos, ta, tb);
+                    CSA(ta, ones, ones, w[4], w[5]);
+                    CSA(tb, ones, ones, w[6], w[7]);
+                    CSA(fb, twos, twos, ta, tb);
+                    CSA(ea, fours, fours, fa, fb);
+                    CSA(ta, ones, ones, w[8], w[9]);
+                    CSA(tb, ones, ones, w[10], w[11]);
+                    CSA(fa, twos, twos, ta, tb);
+                    CSA(ta, ones, ones, w[12], w[13]);
+                    CSA(tb, ones, ones, w[14], w[15]);
+                    CSA(fb, twos, twos, ta, tb);
+                    CSA(eb, fours, fours, fa, fb);
+                    CSA(c, eights, eights, ea, eb);
+                    low[tt][0] = ones;
+                    low[tt][1] = twos;
+                    low[tt][2] = fours;
+                    low[tt][3] = eights;
+#pragma unroll
+                    for (int q = 0; q < BIC_P; q++) {
+                        u32 z = pl[tt][q] & c;
+                        pl[tt][q] ^= c;
+                        c = z;
+                    }
+                }
+            }
+        }
+#pragma unroll
+        for (int tt = 0; tt < BIC_TB; tt++) {
+            if (tg * BIC_TB + tt <= bits / 2) {
+                for (u32 k = 0; k < bits; k++) {
+                    u32 n = 0;
+#pragma unroll
+                    for (int q = 0; q < 4; q++) n += ((low[tt][q] >> k) & 1u) << q;
+#pragma unroll
+                    for (int q = 0; q < BIC_P; q++) n += ((pl[tt][q] >> k) & 1u) << (q + 4);
+                    if (n) atomicAdd(&acc[tt * 32 + k], n);
+                }
+            }
+        }
+    }
+    __syncthreads();
+    for (u32 q = threadIdx.x; q < BIC_TB * 32; q += blockDim.x) {
+        const u32 t = tg * BIC_TB + q / 32, k = q % 32;
+        if (t <= bits / 2 && k < bits && acc[q]) atomicAdd(&out[((u64)i * (bits / 2 + 1) + t) * bits + k], (u64)acc[q]);
+    }
+}
+
+#define BIC(R, FULL, NAME)                                                     \
+    extern "C" __global__ void __launch_bounds__(256)                          \
+        NAME(u32 bits, u32 mask, u32 s0, u32 s1, u32 s2, u32 s3, u32 s4,      \
+             u32 m0, u32 m1, u32 m2, u32 m3, u64* out, u64 base, u64 end) {    \
+        const u32 s[5] = {s0, s1, s2, s3, s4};                                 \
+        const u32 m[4] = {m0, m1, m2, m3};                                     \
+        bic_body<R, FULL>(base, end, bits, mask, s, m, out);                   \
+    }
+
+BIC(1, true, bic_r1_full)
+BIC(2, true, bic_r2_full)
+BIC(3, true, bic_r3_full)
+BIC(4, true, bic_r4_full)
+BIC(1, false, bic_r1_mask)
+BIC(2, false, bic_r2_mask)
+BIC(3, false, bic_r3_mask)
+BIC(4, false, bic_r4_mask)

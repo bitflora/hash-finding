@@ -7,6 +7,7 @@
 //! picks the backend.
 
 use crate::bias::{Counts, SAMPLE_CHUNK};
+use crate::bic::BicCounts;
 use crate::mixers::{mask, Xmx};
 use cudarc::driver::{CudaContext, CudaFunction, CudaStream, LaunchConfig, PushKernelArg};
 use std::sync::{Arc, Mutex, OnceLock};
@@ -37,6 +38,8 @@ pub struct Gpu {
     /// [rounds-1], bits = 32 over all 2^32 inputs
     pair: Vec<CudaFunction>,
     sampled: Vec<[CudaFunction; 2]>,
+    /// [rounds-1][full as usize], exact BIC (bic.rs)
+    bic: Vec<[CudaFunction; 2]>,
     prep: CudaFunction,
     name: String,
 }
@@ -97,13 +100,15 @@ impl Gpu {
         let mut exact = Vec::new();
         let mut sampled = Vec::new();
         let mut pair = Vec::new();
+        let mut bic = Vec::new();
         for r in 1..=4 {
+            bic.push([f(format!("bic_r{r}_mask"))?, f(format!("bic_r{r}_full"))?]);
             exact.push([f(format!("exact_r{r}_mask"))?, f(format!("exact_r{r}_full"))?]);
             pair.push(f(format!("exact_pair_r{r}"))?);
             sampled.push([f(format!("sampled_r{r}_mask"))?, f(format!("sampled_r{r}_full"))?]);
         }
         let prep = f("sample_prep".into())?;
-        Ok(Gpu { stream: ctx.default_stream(), exact, pair, sampled, prep, name })
+        Ok(Gpu { stream: ctx.default_stream(), exact, pair, sampled, bic, prep, name })
     }
 
     pub fn name(&self) -> &str {
@@ -244,6 +249,56 @@ impl Gpu {
         }
         let bins = s.clone_dtoh(&out).map_err(err("copy"))?;
         Ok(bins.chunks(nb).map(|c| Counts { bits, n, bins: c.to_vec() }).collect())
+    }
+}
+
+/// Pair indices per BIC thread (BIC_PER in the kernel) and offsets per block (BIC_TB).
+pub const BIC_PER: u64 = 1024;
+const BIC_TB: u32 = 9;
+/// Pair indices per BIC launch: a 32-bit score takes 64 launches.
+const BIC_LAUNCH: u64 = 1 << 25;
+
+impl Gpu {
+    /// Exact BIC counts over all 2^bits inputs (12 <= bits <= 32, 1..=4 rounds).
+    pub fn exact_bic(&self, x: &Xmx) -> Result<BicCounts, String> {
+        self.bic_pair_range(x, 0, 1u64 << (x.bits - 1))
+    }
+
+    /// BIC counts over pair indices [lo, hi) for every input bit, as
+    /// `bic::bic_pair_range` (lo, hi multiples of BIC_PER).
+    pub fn bic_pair_range(&self, x: &Xmx, lo: u64, hi: u64) -> Result<BicCounts, String> {
+        check(x)?;
+        let bits = x.bits;
+        if bits < 12 {
+            return Err(format!("gpu BIC needs 12..=32 bits, got {bits}"));
+        }
+        if lo % BIC_PER != 0 || hi % BIC_PER != 0 || lo > hi || hi > 1u64 << (bits - 1) {
+            return Err(format!("bad pair range [{lo}, {hi})"));
+        }
+        let p = params(x);
+        let f = &self.bic[x.rounds() - 1][(bits == 32) as usize];
+        let mut out = self.stream.alloc_zeros::<u64>(crate::bic::table_len(bits)).map_err(err("alloc"))?;
+        let mut base = lo;
+        while base < hi {
+            let end = hi.min(base + BIC_LAUNCH);
+            let threads = (end - base) / BIC_PER;
+            let block = BLOCK.min(threads as u32);
+            let cfg = LaunchConfig {
+                grid_dim: (threads.div_ceil(block as u64) as u32, bits, (bits / 2 + 1).div_ceil(BIC_TB)),
+                block_dim: (block, 1, 1),
+                shared_mem_bytes: 0,
+            };
+            let mut l = self.stream.launch_builder(f);
+            l.arg(&bits);
+            for v in &p {
+                l.arg(v);
+            }
+            l.arg(&mut out).arg(&base).arg(&end);
+            unsafe { l.launch(cfg) }.map_err(err("launch bic"))?;
+            base = end;
+        }
+        let raw = self.stream.clone_dtoh(&out).map_err(err("copy"))?;
+        Ok(BicCounts { bits, n: 2 * (hi - lo), x: raw.into_iter().map(|v| 2 * v).collect() })
     }
 }
 

@@ -156,3 +156,16 @@ pub fn sampled_batch(xs: &[Xmx], n: u64, seeds: &[u64]) -> Vec<Counts> {
     }
     out.into_iter().map(Option::unwrap).collect()
 }
+
+/// Exact BIC counts (bic.rs) for an xmx mixer with 2 <= bits <= 32: on the
+/// GPU for 12..=32 bits when it is active, otherwise on the CPU (slow at 32
+/// bits: about 32x an exact CPU bias).
+pub fn exact_bic_xmx(x: &Xmx) -> crate::bic::BicCounts {
+    #[cfg(feature = "gpu")]
+    if crate::gpu::supports(x) && x.bits >= 12 {
+        if let Some(g) = gpu() {
+            return g.lock().unwrap().exact_bic(x).unwrap_or_else(|e| panic!("gpu exact BIC of {x} failed: {e}"));
+        }
+    }
+    crate::with_mixer!(x, f => crate::bic::exact_bic(&f, x.bits))
+}

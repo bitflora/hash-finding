@@ -185,6 +185,22 @@ pub struct RaceCfg {
     /// pair for any multipliers (FINDINGS F37/F39, `forced::shifts_clean`).
     /// The start is not filtered, but a forced start is logged.
     pub clean_shifts: bool,
+    /// race_search with `max_bic_corr`: make the cutoff exact (bic.rs). The
+    /// 2^16 sampled filter then only drops neighbours above cutoff +
+    /// BIC_PREFILTER_MARGIN; a race winner is accepted only if its exact
+    /// worst |corr| is within the cutoff, otherwise it is dropped and the
+    /// candidates the race left unraced are raced again.
+    pub bic_exact: bool,
+}
+
+/// Margin over the cutoff for the sampled pre-filter of `bic_exact` races:
+/// at 2^16 inputs one cell's sampling sd is 1/256 (about 0.004), and the
+/// worst of 15,872 cells sits about 0.017 above its true value.
+pub const BIC_PREFILTER_MARGIN: f64 = 0.03;
+
+/// Exact worst |corr| over all (input bit, output pair) (bic.rs).
+pub fn bic_exact_worst(x: &Xmx) -> f64 {
+    crate::exact::exact_bic_xmx(x).summary().max_abs
 }
 
 /// Worst |corr| over all (input bit, output pair) at 2^16 sampled inputs.
@@ -387,6 +403,9 @@ pub fn race_search(
     }
     if cfg.max_bic_corr.is_some() {
         log(&format!("0,start_bic,{cur},{:.4},worst |corr| at 2^16", bic_worst_corr(&cur, cfg.seed ^ 0xb1c)));
+        if cfg.bic_exact {
+            log(&format!("0,start_bic_exact,{cur},{:.6},exact worst |corr|", bic_exact_worst(&cur)));
+        }
     }
     for it in 1..=iters {
         if stale >= patience {
@@ -423,7 +442,8 @@ pub fn race_search(
                     bic_skipped += 1;
                     continue;
                 }
-                if bic_worst_corr(&y, cfg.seed ^ 0xb1c) > c {
+                let cut = if cfg.bic_exact { c + BIC_PREFILTER_MARGIN } else { c };
+                if bic_worst_corr(&y, cfg.seed ^ 0xb1c) > cut {
                     bic_rejected.insert(key);
                     bic_skipped += 1;
                     continue;
@@ -437,11 +457,39 @@ pub fn race_search(
             break;
         }
         let k = cands.len();
-        let r = race(cfg, cur_ms, cur_var, cands, it as u64);
+        let mut r = race(cfg, cur_ms, cur_var, cands, it as u64);
+        let mut bic_exact_rejected = 0usize;
+        if let (true, Some(c)) = (cfg.bic_exact, cfg.max_bic_corr) {
+            // Lazy exact constraint: only race winners are scored exactly.
+            let mut salt = it as u64;
+            while let Some((x, m)) = r.accepted.clone() {
+                let w = bic_exact_worst(&x);
+                if w <= c {
+                    log(&format!("{it},bic_exact_ok,{x},{:.10},exact worst |corr| {w:.6}", ms_to_score(m)));
+                    break;
+                }
+                log(&format!("{it},bic_exact_reject,{x},{:.10},exact worst |corr| {w:.6}", ms_to_score(m)));
+                bic_rejected.insert(x.to_string());
+                bic_exact_rejected += 1;
+                let rest: Vec<Xmx> =
+                    r.decisions.iter().filter(|d| d.verdict == Verdict::Unraced).map(|d| d.cand.clone()).collect();
+                total_inputs += r.inputs;
+                total_exact += r.exact_evals;
+                if rest.is_empty() {
+                    r.accepted = None;
+                    r.inputs = 0;
+                    r.exact_evals = 0;
+                    break;
+                }
+                salt += 1 << 20;
+                r = race(cfg, cur_ms, cur_var, rest, salt);
+            }
+        }
         // Early acceptance is not evidence against unfinished candidates.
         release_unraced(&mut seen, &r.decisions);
         total_inputs += r.inputs;
         total_exact += r.exact_evals;
+        bic_skipped += bic_exact_rejected;
         let cnt = |v: Verdict| r.decisions.iter().filter(|d| d.verdict == v).count();
         let mut ns: Vec<u64> = r.decisions.iter().filter(|d| d.verdict == Verdict::Worse).map(|d| d.n).collect();
         ns.sort();
@@ -491,7 +539,7 @@ mod tests {
     #[test]
     fn multiple_looks_raise_threshold_and_cap_is_respected() {
         let x = Xmx::parse(8, "[4 ad 3 97 4]").unwrap();
-        let cfg = RaceCfg { bits: 8, n0: 16, cap: 37, z: 100.0, verify_samples: None, seed: 2, max_last_shift: None, fix_low_bits: None, max_bic_corr: None, fix_shifts: false, clean_shifts: false };
+        let cfg = RaceCfg { bits: 8, n0: 16, cap: 37, z: 100.0, verify_samples: None, seed: 2, max_last_shift: None, fix_low_bits: None, max_bic_corr: None, fix_shifts: false, clean_shifts: false, bic_exact: false };
         assert!(race_threshold(&cfg, 96) > race_threshold(&cfg, 1));
         let ms = crate::exact::exact_xmx(&x, false).ms();
         let result = race(&cfg, ms, 0.0, vec![x], 1);
@@ -503,7 +551,7 @@ mod tests {
     #[test]
     fn early_acceptance_does_not_blacklist_unfinished_candidates() {
         let x = Xmx::parse(8, "[4 ad 3 97 4]").unwrap();
-        let cfg = RaceCfg { bits: 8, n0: 32, cap: 32, z: 100.0, verify_samples: None, seed: 1, max_last_shift: None, fix_low_bits: None, max_bic_corr: None, fix_shifts: false, clean_shifts: false };
+        let cfg = RaceCfg { bits: 8, n0: 32, cap: 32, z: 100.0, verify_samples: None, seed: 1, max_last_shift: None, fix_low_bits: None, max_bic_corr: None, fix_shifts: false, clean_shifts: false, bic_exact: false };
         // All candidates beat the deliberately poor incumbent; only one is verified.
         let y = Xmx::parse(8, "[4 b5 3 2d 4]").unwrap();
         let result = race(&cfg, 1.0, 0.0, vec![x.clone(), y.clone()], 1);
