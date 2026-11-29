@@ -9,6 +9,8 @@ Modes:
              the best few
   schedules  score shift schedules with transplanted multipliers, then descend
              the best ones
+  windows    score every setting of each W-bit window of each multiplier,
+             then descend the best few
   probe      one descent from START with the chosen move set
 
 A step flips one of bits 1-31 of a multiplier or moves one shift by one
@@ -262,6 +264,37 @@ def radius2(args, score, log):
         log("radius2", label, c, s[c], end, eb, steps)
 
 
+def windows(args, score, log):
+    """Score every setting of each W-bit window (bits lo..lo+W-1, lo >= 1) of
+    each multiplier of START exactly, then descend from the best few."""
+    center = parse(args.start)
+    w = args.width
+    hood = {center: (None, None)}
+    for i in MULTIPLIERS:
+        for lo in range(1, 33 - w):
+            m = ((1 << w) - 1) << lo
+            for v in range(1 << w):
+                c = replace(center, i, (center[i] & ~m) | (v << lo))
+                hood.setdefault(c, (i, lo))
+    print(f"windows of {w} bits: {len(hood)} specs", flush=True)
+    s = score(list(hood))
+    ranked = sorted(hood, key=s.get)
+    with (score.run / f"windows{w}.csv").open("w", newline="") as stream:
+        out = csv.writer(stream)
+        out.writerow(("spec", "multiplier", "lo", "bias"))
+        for c in ranked:
+            i, lo = hood[c]
+            out.writerow((fmt(c), "" if i is None else MULTIPLIERS.index(i), "" if lo is None else lo, s[c]))
+    rng = random.Random(args.seed)
+    done = done_labels(log, "windows")
+    for k, c in enumerate([c for c in ranked if c != center][:args.top]):
+        label = f"w{w}#{k}"
+        if label in done:
+            continue
+        end, eb, steps = descend(score, c, rng, moves=args.moves)
+        log("windows", label, c, s[c], end, eb, steps)
+
+
 def schedules(args, score, log):
     lo, hi = (int(x) for x in args.range.split(".."))
     donors = [parse(s) for s in args.donors]
@@ -322,6 +355,12 @@ def main():
     q.add_argument("--start", default=RECORD)
     q.add_argument("--top", type=int, default=5)
     q.add_argument("--seed", type=int, default=1)
+    wn = sub.add_parser("windows")
+    wn.add_argument("--start", default=RECORD)
+    wn.add_argument("--width", type=int, default=8)
+    wn.add_argument("--top", type=int, default=10)
+    wn.add_argument("--moves", choices=["xor", "arith"], default="xor")
+    wn.add_argument("--seed", type=int, default=1)
     s = sub.add_parser("schedules")
     s.add_argument("--range", default="13..19")
     s.add_argument("--donors", nargs="+", default=[RECORD])
@@ -346,7 +385,7 @@ def run(args):
     print(f"cache: {score.prior} prior exact scores, {score.new} from this run", flush=True)
     log = Log(args.run)
     try:
-        {"restarts": restarts, "ils": ils, "radius2": radius2, "schedules": schedules, "probe": probe}[args.mode](args, score, log)
+        {"restarts": restarts, "ils": ils, "radius2": radius2, "schedules": schedules, "windows": windows, "probe": probe}[args.mode](args, score, log)
     finally:
         score.close()
     print(f"done; {score.new} exact scores in this run", flush=True)
