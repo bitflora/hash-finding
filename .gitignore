@@ -16,3 +16,7 @@ results/campaign/runner.lock
 results/campaign/PAUSE
 results/campaign/STOP
 .vscode/settings.json
+
+# Large sampled screens kept gzipped in git; the plain copies stay local for the scripts
+results/sweep_16_15_15/screen1.csv
+results/sweep_16_15_15/stage1.csv

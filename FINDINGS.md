@@ -2619,8 +2619,15 @@ better half. That is 120 races at 50–210 s each, about 5 hours.
 4. **Novelty of F9**: searched all hash-prospector issues and the web
    (2026-11-20; see F9); forks and private code are not covered.
 5. **Bias is not overall quality.** hash-prospector issue #28 notes the
-   lowest-bias function is not always best on PractRand or RRC. No
-   PractRand/RRC runs have been done; no C compiler is installed.
+   lowest-bias function is not always best on PractRand or RRC.
+   *(Partly addressed 2026-11-21 to 11-27: PractRand 0.96 is built with
+   MSVC (`results/practrand32/README.md`). F21 and F26 were run on the
+   bit-reversed counter, and nine two-round and three three-round mixers on
+   five input streams. It bears out #28: `lowbias32` (bias 0.1735) has
+   fewer `FAIL` rows at 512 MiB than the F30 record (38 against 45), and
+   the three-round mixers cannot be told apart.)* Still open: Evensen's full
+   RRC protocol, the F52 low-correlation frontier mixers, and the fact that
+   `FAIL` counts are not a calibrated scale.
 6. ~~**BIC is sampled at 2^16** with a fixed seed.~~ Resolved by F15:
    5 seeds at 2^20; the identical worst entries are structural.
 7. **The F6 projection maps are ad hoc.** A better map (for example, one
@@ -2659,9 +2666,13 @@ The ideas below are experimental options, not established improvements.
    - Switch to best-improvement within a race.
    - Repeat the racing-versus-old comparison over about 5 seeds to turn F8's
      comparison into a solid claim.
-4. **Independent quality check of the new constants.** Build PractRand (this
-   needs a C toolchain, and the user's approval to download and install it),
-   then run RRC-style tests on 7870aaad against the record and lowbias32.
+4. ~~**Independent quality check of the new constants.** Build PractRand,
+   then run RRC-style tests against the record and lowbias32.~~ Done with
+   PractRand 0.96 (MSVC build, `analysis/run_practrand.py`): counter,
+   rotated, reversed, complemented and Weyl streams for the leading 2- and
+   3-round mixers, `results/practrand32/README.md`. Remaining: the F52
+   frontier mixers (does a lower worst-pair |corr| mean fewer failures?) and
+   Evensen's full RRC protocol.
 5. **64-bit racing search** with fresh-sample verification at 2^32.
    - It costs hours per run, and 2-round bias is near the measurement floor
      (F2, F7), so first decide whether bias is still the right objective at
