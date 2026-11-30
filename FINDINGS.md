@@ -2840,6 +2840,194 @@ transplanted) finds starts near 0.23–0.25 at the 2^22 screen. The gains come
 from races on the few points that are already good, and two of the three F54
 points still moved under one more pair of seeds. More seeds on the current
 frontier points are likely to pay more than a new screen.
+### F56. Properties shared by good 32-bit mixers (indicative; lineage-confounded)
+**Method.** `analysis/shared_props32.py` computes multiplier features (popcount,
+NAF weight, bit runs, mod 8, inverse, 2-D spectral figure, pair features) for
+the 2,008 exactly scored 16/15/15 mixers in `results/explored32.csv`. It also
+keeps one mixer per low-16-bit core pair (206) to reduce lineage duplication,
+and compares the 16 elite core pairs (bias < 0.11) against random odd
+multipliers. `analysis/mod8_check.py` re-tests on independent random
+populations (5,000 random 16-bit, 1,200 random 24-bit, all exact).
+
+- **mod 8 class.** All 16 elite pairs have m0 ≡ ±3 and m1 ≡ ±1 (mod 8). The
+  class is negation-invariant, consistent with F12.
+  - m0 ≡ ±3 is also favoured in the random populations: ±1/±1 is worst
+    (share in the best 10%: 0.04–0.05, against 0.15–0.17 for ±3/±3).
+  - m1 ≡ ±1 is **not** supported. The random populations prefer ±3 for m1,
+    races almost never change the class (9 of 650 accepted moves), and
+    flipping bit 1 or 2 of an elite m1 (class change) costs about as much as
+    flipping bits 3–6 (median 1.5–1.8× the bias at 2^26 sampled for both;
+    `analysis/mod8_flip.py`, `results/mod8_flip.csv`). So it is most likely
+    inherited from the 2d97/3597 lineages.
+- **NAF weight.** Elite m1 NAF weight 14.4 against 11.4 for random multipliers;
+  m0 13.0. In the random 16/24-bit populations a higher NAF density goes with
+  lower bias (ρ −0.14 to −0.45). The published 64-bit multipliers sit
+  0.5–1.8 sd above random (fmix64 23, Moremur 24/25, NASAM 26 vs mean 22.1).
+  Most 64-bit references are also ±3 mod 8 (Mix13's m0 is the exception).
+- **Not predictive:** popcount, spectral figure (elite low cores are, if
+  anything, *worse* LCG multipliers, again matching F17), inverse features,
+  and pair features (product, XOR). No single bit position is enriched among
+  the elite.
+- **Sparse small multiples (the useful one; see F57).** If k·m mod 2^j has a
+  very sparse signed-digit form for a small odd k, then a low-weight input
+  difference whose additive value is k·2^i reaches the next xorshift as a
+  sparse difference. For the record's core, 3·0x21f0aaad = 0x65d20007: the low
+  17 bits are 7. The exact screen "NAF density of {m0, 3·m0} mod 2^j, j ≥ 12"
+  predicts the adjacent-two-bit-flip defect with Spearman −0.87 among the 28
+  validation mixers with bias < 0.2. F21's m0 has 5·m0 ≡ 9 (mod 2^17), and its
+  worst two-bit flip is bits (13, 15), a gap of 2, as predicted.
+
+### F57. Candidate 64-bit metrics validated at 32 bits, plus a 64-bit pilot (indicative)
+**Method.** `mixlab metrics` (`harness/src/metrics.rs`; first run as
+`examples/metrics_validate.rs`, whose rows it reproduces exactly) scores any-width xmx in
+noise units (ideal ≈ 1; a defect adds ms·n, so it grows with n):
+- counter, bit-reversed counter and high-half counter inputs (2^24 at 32 bits);
+- adjacent two-bit flips (`adj2`), additive differences x vs x+2^i (`add`), and
+  plain avalanche (`sac`), all at 2^22;
+- every two-bit flip {i, j} with j − i ≠ s0 (`two`, 2^18 per pair);
+- BIC at 2^20.
+
+The set is 65 exactly scored mixers, bias 0.0997–16.1, including every elite
+core pair, log-spaced others and the BIC-frontier points
+(`results/metric_validation/`, analysis `analysis/metric_validation.py`).
+
+| metric | ρ vs bias, all | bias < 0.2 (n=28) | < 0.12 (n=19) |
+|---|---|---|---|
+| counter | 0.95 | 0.43 | 0.30 |
+| bit-reversed counter | 0.93 | 0.36 | 0.41 |
+| adj2 | 0.44 | 0.48 | 0.41 |
+| add | 0.61 | 0.26 | 0.24 |
+| sac (2^22) | 0.95 | 0.38 | −0.29 |
+| BIC rms z | 0.60 | 0.07 | −0.08 |
+| BIC worst corr | 0.54 | 0.03 | −0.01 |
+
+- Across the full range everything tracks bias; among good mixers nothing
+  does. These metrics see **different defects**, which is what a 64-bit
+  objective needs.
+- **Two-bit flips expose a large, previously unseen defect in the old record's
+  lineage.** adj2 = 164 for the record, 150–230 for every `aaad`/`f0aaad`
+  m0 core (record, 0.1076, 7870aaad, 5e0f5553, 61f0aaad, 6870aaad), against
+  1.1–1.2 for F21 and F26. The record's worst flip is input bits {14, 15} →
+  output 19 at 53% (`add` 17 vs 1.7). The cause is the sparse 3·m0 (F56).
+- **Two-bit metrics agree with PractRand; BIC does not.** On the three mixers
+  with PractRand runs (bit-reversed counter, 512 MB), clean tests are
+  111 < 122 < 126 for record < F21 < F26. The mean two-bit metric is
+  3.56 > 2.04 > 1.52, the same order; the worst-pair values are 123, 86 and 35.
+  The BIC worst pair goes the other way (0.33, 0.40, 0.60). The bit-reversed
+  counter metric at 2^24 does not separate them (2.6–2.8). n = 3.
+- **Structural two-bit defect.** Flipping {i, i+s0} becomes a single high-bit
+  difference after the first xorshift, for every constant. Some output bits
+  then never or always flip (units up to 6·10^4 at 2^18). The metric excludes
+  these pairs; they cannot be fixed by constants and will also exist at
+  64 bits.
+
+**64-bit pilot** (`results/metric_validation/pilot64.csv`; counters 2^22,
+random 2^22, two-bit 2^20 per pair, BIC 2^20; 6.6 min for 3 mixers):
+
+| mixer | rev counter | BIC worst corr | BIC rms z | two mean / worst | adj2, add, sac |
+|---|---|---|---|---|---|
+| fmix64 | 1.55 | 0.96 (not forced: one bit inside the F37 boundary, F58) | 17.8 | 1.01 / 5.4 | ≈ 1 |
+| Stafford Mix13 | 0.99 | 1.00 (exact pair) | 13.4 | 1.00 / 1.6 | ≈ 1 |
+| Moremur | **18.6** | 0.04 | 1.07 | 1.00 / 1.8 | ≈ 1 |
+
+- At 64 bits, cheap structured metrics still find defects. Each reference
+  fails a different one: fmix64 and Mix13 on BIC, Moremur strongly on the
+  bit-reversed counter. Plain avalanche, adj2 and add are saturated at these
+  sample counts.
+- So a 64-bit scorecard needs several metrics. Candidates: BIC worst pair,
+  bit-reversed counter, the two-bit worst pair at larger n, and the exact
+  sparse-multiple screen as a free pre-filter.
+
+**Limits.** The PractRand comparison is three mixers with one input pattern.
+The two-bit metric has not been run over the whole validation set. Noise
+units have sd ≈ √(2/cells) for an ideal mixer, but replicate seeds were not
+run. (`mixlab metrics` adds an exact `sparse` column: the min NAF density of
+{m0, 3·m0} mod 2^j, the F56 screen.)
+
+### F58. Most of Stafford's 64-bit mixers, SplitMix64 and xxHash64's avalanche have shift-forced exact output pairs (solid: rule F37/F39, every case confirmed by BIC)
+
+2026-11-25. `analysis/forced64_screen.sh`, `results/forced64/`
+(`mixers.txt` lists sources; `screen.txt` has every forced pair and BIC at
+2^18, seeds 1 and 2). Everything is computed by `mixlab forced` and
+`mixlab bic`.
+
+**Method.**
+- Apply the forced-pair rule (F37, F39) to the shifts of 21 published 64-bit
+  xmx mixers. The rule depends only on the shifts.
+- Confirm with sampled BIC.
+- At 64 bits, a 2-round template is forced iff
+  max(s0 − 1, 63 − s0) ≥ s1 + max(0, 64 − 2·s2).
+
+**Results.** 15 of 21 are forced, and in every forced mixer the BIC worst
+pair is a predicted pair with corr −1.0000 on both seeds.
+
+| mixer | shifts | forced pairs | example (input → outputs) |
+|---|---|---|---|
+| **Stafford Mix13 = SplitMix64** | 30/27/31 | 16 | 29 → 2, 33 |
+| **xxHash `XXH64_avalanche`** | 33/29/32 | 13 | 29 → 0, 32 |
+| Stafford Mix01 | 31/27/33 | 31 | 27 → 0, 33 |
+| Stafford Mix03 | 31/30/33 | 7 | 30 → 0, 33 |
+| Stafford Mix04 | 33/28/32 | 21 | 28 → 0, 32 |
+| Stafford Mix06 | 31/27/30 | 3 | 62 → 4, 34 |
+| Stafford Mix07 | 30/26/32 | 46 | 26 → 0, 32 |
+| Stafford Mix08 | 30/28/31 | 10 | 60 → 2, 33 |
+| Stafford Mix09 | 32/29/32 | 12 | 29 → 0, 32 |
+| Stafford Mix10 | 30/32/33 | 3 | 62 → 0, 33 |
+| Stafford Mix11 | 27/28/32 | 45 | 55 → 0, 32 |
+| Stafford Mix12 | 29/26/33 | 51 | 26 → 0, 33 |
+| Stafford Mix14 | 30/29/31 | 6 | 61 → 2, 33 |
+| Kagstrom xmxmx (moremur comment) | 27/25/27 | 3 | 62 → 10, 37 |
+| `XXH3_avalanche` (1 round) | 37/32 | 1,051 | 0 → 0, 32 |
+
+The six clean ones, with their slack (how far s1 + max(0, 64 − 2·s2)
+exceeds the highest reachable c = max(s0 − 1, 63 − s0)) and BIC worst
+|corr|:
+
+| mixer | shifts | slack | BIC worst \|corr\| |
+|---|---|---|---|
+| MurmurHash3 fmix64 | 33/33/33 | 1 | 0.96 |
+| Java 17 LXM `mixLea64` (degski64 shares the shifts) | 32/32/32 | 1 | 0.93 |
+| Stafford Mix02 | 33/31/31 | 1 | 0.83 |
+| Stafford Mix05 | 31/29/30 | 1 | 0.25 |
+| moremur | 27/33/27 | 7 | 0.04 |
+| mx3 v3 (3 rounds) | 32/29/32/29 | 36 | 0.009 |
+
+- Stafford's annealing optimised avalanche (bias) over low-entropy and
+  random keys, and 12 of his 14 mixers ended up forced. Like F11 at 32
+  bits, the bias objective does not see the defect and seems to pull
+  toward it. SplitMix64 (Java `SplittableRandom`, xoshiro seeding and many
+  libraries) and xxHash64's final avalanche inherit it.
+- Slack 1 is not enough. The four mixers one bit short of the boundary
+  still have strong near-exact pairs (0.25-0.96), which is consistent with
+  a forced pair broken only by a rare carry. Slack 7 (moremur) and 36 (mx3)
+  look clean. This is the same as F57's fmix64 0.96, which F57 put down to
+  F11. fmix64 is not forced (the rule needs c ≥ 33 and c reaches only 32);
+  it sits just inside the boundary.
+- XXH3's avalanche is one round, and every 1-round template with
+  s1 = n/2 is heavily forced. XXH3 applies it after other mixing, so this
+  says nothing about XXH3 as a hash. Likewise, xxHash64 and Murmur apply
+  their finalisers to an accumulated state, not to raw input.
+
+**Prior art (2026-11-25, not exhaustive).** Nothing found that reports an
+exact output-bit pair in any of these, or explains one from the shifts.
+Sources checked:
+- Stafford's post (avalanche only);
+- Steele et al. 2014;
+- Evensen's Murmur3/Variant13 and moremur posts (higher-order avalanche,
+  RRC);
+- Kagstrom's bit-mixer tuning notes (max BIC bias 100 for small shapes,
+  unexplained; 20.5 for an xmxmx);
+- Reynolds' avalanche post;
+- the xxHash spec.
+
+F57's pilot measured Mix13's BIC 1.00 without a mechanism.
+
+**For 64-bit search.**
+- Treat forced templates as excluded (`mixlab race --clean-shifts`, or
+  `mixlab forced` before screening).
+- Treat slack ≤ 1 as suspect. Whether a minimum slack should be a hard
+  constraint needs a sweep of BIC worst |corr| against slack. A cheap next
+  experiment is random multipliers at templates with slack 0-8.
 
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs

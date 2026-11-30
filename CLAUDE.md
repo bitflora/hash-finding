@@ -14,6 +14,6 @@ Anything that *computes* a score lives in the harness (`harness/`, the `mixlab` 
 - Python in `analysis/` does the glue around the harness: choosing which configs to score, building variant specs, running `mixlab` (`mixlab exact --list` scores a batch of specs exactly), parsing logs and CSVs, and statistics over the scores (Spearman, quantiles, multiplier features such as popcount or NAF).
 - If a script needs a score that mixlab can't produce yet, add a subcommand or flag to mixlab (with a test in `harness/tests/`) instead of computing it in Python.
 
-## 64-bit work lives on the `64bit` branch
+## 64-bit work
 
-All 64-bit mixer work (candidate 64-bit metrics, `mixlab metrics` / `harness/src/metrics.rs`, FINDINGS F27-F28 and later 64-bit findings, 64-bit searches) is kept on the `64bit` branch until the user says to merge it, checked out as a worktree at `../hash-finding-64bit`. Do that work there, not on `main`; `main` stays the 32-bit line. When `main` gains harness changes the 64-bit work needs, merge `main` into `64bit`, not the reverse.
+The `64bit` branch was merged into `main` on 2026-11-29 (its findings were renumbered F56-F58). 64-bit work (candidate 64-bit metrics, `mixlab metrics` / `harness/src/metrics.rs`, 64-bit searches) now happens on `main` alongside the 32-bit line.
