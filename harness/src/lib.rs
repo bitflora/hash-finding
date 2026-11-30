@@ -7,6 +7,7 @@
 
 pub mod bias;
 pub mod bic;
+pub mod corescan;
 pub mod exact;
 pub mod extra;
 pub mod fast16;

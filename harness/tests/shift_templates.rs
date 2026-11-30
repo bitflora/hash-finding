@@ -21,6 +21,7 @@ fn cfg_with(fix_shifts: bool, clean_shifts: bool) -> RaceCfg {
         fix_shifts,
         clean_shifts,
         bic_exact: false,
+        max_core_corr: None,
     }
 }
 

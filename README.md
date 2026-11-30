@@ -11,6 +11,9 @@ Avalanche bias: **0.09873011186879989**
 
 The record's worst output-bit pair has exact single-bit correlation 0.603,
 and every two-round mixer below 0.10704 has at least 0.397 (FINDINGS F52).
+At 15/15/15, 16/15/15 and 17/15/15 no mixer can go below 0.33328: an
+exhaustive scan of every low-bit core shows the (2, 17) pair never does (F53).
+Races from all 198 cores near that floor did not beat TheIronBorn's 0.10704.
 These are the best known exact biases at lower worst-pair |corr|, all exact
 over 2^32 inputs (`mixlab exact --bic`):
 

@@ -211,6 +211,7 @@ fn bic_exact_race_only_accepts_feasible_winners() {
         fix_shifts: false,
         clean_shifts: true,
         bic_exact: true,
+        max_core_corr: None,
     };
     let start = Xmx::parse(12, "[6 b35 5 e93 5]").unwrap();
     let mut accepted = Vec::new();
