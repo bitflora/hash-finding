@@ -2597,6 +2597,62 @@ better half. That is 120 races at 50–210 s each, about 5 hours.
 - No race produced a mixer below 0.10704 (the campaign was at s2 ≤ 14,
   which starts at 0.129).
 
+### F54. 16/15/12 campaign: races move the s2 = 12 frontier to 0.16994 at max |corr| 0.0183 and 0.21526 at 0.0084; transplanted 16/15/15 cores still race best (exact bias and BIC over 2^32; races are one run per seed)
+
+2026-11-29. Queue `analysis/queue_lows2_12.sh`, results in `results/lows2_12/`.
+It is F52's low-s2 pipeline for one more template. Before this, about 65
+specs at s2 = 12 had been scored, and F52's two s2 = 12 frontier points came
+from the map without being raced.
+- **Screen.** `native_cores.py`, seed 7: 20,000 random core pairs plus 3,122
+  arithmetic and 60 transplant pairs, 2 high halves, 2^22 samples. Stage 2
+  took the top 300 × 8 draws, then exact bias for 40 finalists and 5
+  transplant controls. Exact BIC ran on those 45 plus the two F52 map points.
+- **Races.** 12 starts, seeds 1 and 2, `--max-bic-corr` = each start's own
+  exact worst |corr|, `--bic-exact --clean-shifts`, shifts free, 96
+  neighbours, patience 6. The 24 races took 74 min (65–397 s each), with 261
+  moves accepted after an exact BIC check and 131 rejected. All 257 accepted
+  or winning specs were then scored with `exact --bic` (3.3 min).
+
+Results:
+- **The screen found nothing better than the map.** The best screen finalist
+  scored 0.24536 (`[16 c29fb2d3 15 32b23597 12]`, a transplant of the
+  record's `32d3/3597` core). The best new random core scored 0.25707. Both
+  F52 map points (0.19763 and 0.21895) beat every finalist.
+- **Races lowered bias 10–40% from screen starts but did not move the best
+  map point.** `[16 78302aad 15 86521593 12]` stayed put on both seeds. Every
+  race stayed at 16/15/12.
+- **The best ends came from transplanted 16/15/15 cores.**
+  `[16 20092ccb 15 2e90b597 12]` started from the transplant
+  `[16 e70934cb 15 60973597 12]` (0.28678 → 0.16994).
+  `[16 9ef72ccb 15 c96f3597 12]` started from `[16 175d354b 15 8e3b3597 12]`
+  (0.28385 → 0.17352). Both moved the m0 core, so the race changed the core,
+  as F52 also saw. The least correlated end, `f80cd553/9acb1ad9`, came from an
+  `arith_q9` core.
+- **The worst cell is the final-shift pair.** In 226 of the 303 new specs it
+  is (8, 20), which is j = 32 − 2·s2, as F52's mechanism predicts. The next
+  most common is (9, 21), in 15 specs. None has an exact pair.
+- **New frontier points** (exact over 2^32):
+
+  | Mixer | Exact bias | max \|corr\| | Worst cell (in → out j,k) | rms ×1000 | Replaces |
+  |---|---:|---:|---|---:|---|
+  | **`[16 20092ccb 15 2e90b597 12]`** | **0.16994** | **0.0183** | 2 → 8,20 | 0.69 | `[16 c3deaab3 15 28b22cb7 13]` 0.19416 / 0.0305 |
+  | `[16 9ef72ccb 15 c96f3597 12]` | 0.17352 | 0.0181 | 16 → 8,20 | 0.63 | |
+  | `[16 e9e0d55b 15 2af69cdb 12]` | 0.21287 | 0.0131 | 4 → 5,31 | 0.62 | (0.0001 below `78302aad`) |
+  | **`[16 f80cd553 15 9acb1ad9 12]`** | **0.21526** | **0.0084** | 5 → 8,20 | 0.52 | `[16 20f0aaad 15 52debcd7 12]` 0.21895 / 0.0096 |
+
+  Exact biases: 0.1699379214369491, 0.1735199349251461, 0.2128693653314614
+  and 0.21526012278366669. `[16 78302aad 15 86521593 12]` (0.19763 / 0.0132)
+  stays on the frontier. In the 0.034 to 0.018 range, max |corr| now drops by
+  half for +0.0006 bias, where s2 = 13 needed +0.025.
+- **No new sub-0.10704 mixers.** The best new bias is 0.16994.
+  `collect_explored32.py` now lists 25,081 exact specs, 301 more than before.
+
+**Next.** All four best ends came from 16/15/15 transplants, and the native
+screen was weak. So a transplant-seeded 16/15/12 run is the cheaper way to
+continue: the best 16/15/15 cores, and the F53 cores that are good at small
+j, moved to s2 = 12. 17/15/12 was not run. At 17/15/13 and 17/15/14 the
+starts mostly migrated to s0 = 16 (F52).
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
