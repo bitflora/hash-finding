@@ -2714,6 +2714,23 @@ which input differences are possible.
   holds 28,901 exact specs (+3,820, nearly all from these races), and the
   count below 0.10704 stays at 849: no new sub-0.10704 mixers.
 
+**A gate at 16/14/15** (`TEMPLATE=16/14/15 … near_third_cores.py`,
+`results/near_fifth_16_14_15/`). This tested whether the ≈1/5 cores could fill the frontier gap
+between 0.10704/0.333 and 0.12931/0.139, which needs a point below 0.129 with
+max |corr| inside that range.
+- 136 core pairs below 0.30 (`core_scan/16_14_15_j2_below030.csv`), 256 high
+  parts each (34,816 specs), 2^22 screen, best 3 per core scored exactly (408
+  finalists): best 0.18299, median 0.266.
+- Calibration races from the best 3, two seeds, `--max-core-corr 0.30`, gave 0.1463
+  at best. But that winner's exact max |corr| is **0.547**, at input 15 → outputs (5, 20):
+  another final-shift pair (j = 5), which the j = 2 filter does not constrain.
+  The best winner whose worst cell is still (2, 17) is
+  `[16 720f932d 14 31d6f297 15]` = 0.15012 at 0.2996.
+- Both are dominated by 0.12931/0.139, so no further races were run. A low
+  (2, 17) floor does not make a template low-correlation: at 16/14/15 the
+  pairs j = 3..16 also need their cores checked. `core-scan --j` scores
+  them one cell at a time, for j ≤ 7.
+
 ### F54. 16/15/12 campaign: races move the s2 = 12 frontier to 0.16994 at max |corr| 0.0183 and 0.21526 at 0.0084; transplanted 16/15/15 cores still race best (exact bias and BIC over 2^32; races are one run per seed)
 
 2026-11-29. Queue `analysis/queue_lows2_12.sh`, results in `results/lows2_12/`.
