@@ -2493,7 +2493,8 @@ references: 6,445 specs.
   outputs (2, 17).
 - No 16/15/15 (4,037 specs) or 15/15/15 (752) spec gets below 0.3333; 123 and 147
   of them sit at about 1/3. The lowest at s2 = 15 is 0.296 (16/14/15, bias 0.20).
-  Whether 1/3 is a bound at s2 = 15 is open.
+  Whether 1/3 is a bound at s2 = 15 was open; F53 shows it is (0.33328) at
+  15/15/15, 16/15/15 and 17/15/15, but not at 16/14/15 or s1 = 16 (0.2).
 - By final shift (lowest max |corr|, best bias):
 
   | s2 | specs | lowest max \|corr\| | median | best bias |
@@ -2596,6 +2597,122 @@ better half. That is 120 races at 50–210 s each, about 5 hours.
   again; a 16/15/12 campaign is the obvious next step.
 - No race produced a mixer below 0.10704 (the campaign was at s2 ≤ 14,
   which starts at 0.129).
+
+### F53. Exhaustive core scan: at 16/15/15 no mixer can have max |corr| below 0.33328, and the (2,17) cell predicts the exact worst cell of 4,037 of 4,043 scored specs (solid: exact over every low-bit core; tested against exact BIC)
+
+2026-11-29. Code: `harness/src/corescan.rs`, binary `core-scan`
+(`harness/src/bin/core-scan.rs`), tests in `harness/tests/core_scan.rs`.
+Script: `analysis/queue_core_scan.sh`. Results: `results/core_scan/`.
+
+**Method.** F52 showed that at width n with final shift s2, a cell
+(j, k = j + s2) with n − 2·s2 ≤ j < n − s2 has xor count X = #{inputs with
+Δy_j = 1}, and that Δy_j depends only on m1 mod 2^(j+1) and m0 mod 2^L,
+L = min(n, j + 1 + s1). Because w = v ^ (v >> s0) is a bijection, X can be
+counted over w mod 2^L with the truncated input difference
+Δw = 2^i ^ (2^i >> s0). So every odd core pair can be scored exactly. At
+32 bits and 16/15/15 (cell (2, 17), L = 18) that is 2^17 m0 cores times 4 m1
+cores, in 30 s on the CPU. The scan reports the implied correlation
+r = 1 − 2X/2^32, the cell's Pearson correlation when both marginals are 1/2.
+With marginals 1/2 + a and 1/2 + b the correlation is
+(1/2 − X/2^32 − 2ab) / (2·sqrt((1/4 − a²)(1/4 − b²))), so |corr| ≥ |r| − 4·10^-6
+whenever |a|, |b| ≤ 10^-3, which covers every mixer below bias 1.
+
+**Checks.**
+- The counts equal `BicCounts::xor(i, j, k)` of the exact BIC table for every
+  input bit, for random 2-round mixers at 8–16 bits on nine templates and the
+  first three final-shift cells of each (`xor_counts_match_exact_bic_on_small_widths`).
+- At 32 bits they equal the GPU exact table of the record for all 32 input
+  bits, and the implied value matches its exact corr 0.6029 to 10^-5.
+- Over all 4,043 16/15/15 specs with an exact `bic_max` on file, none is
+  below its core's scan value minus 4·10^-6. For 4,037 of them the exact
+  worst |corr| equals the scan value to 10^-5, so the (2, 17) cell is almost
+  always the worst cell.
+
+**Result at 16/15/15** (`16_15_15_j2.txt`; the 4,942 cores below 0.40 are in
+`16_15_15_j2_below040.csv`; rerun `core-scan` for the full table):
+- The minimum over all 524,288 core pairs is **0.333282** (X/2^32 =
+  0.333359). Every 16/15/15 mixer therefore has max |corr| ≥ 0.33328. This
+  answers F52's open question: 1/3 is a floor at s2 = 15 for this template,
+  up to 5·10^-5.
+- 42 core pairs reach 0.333282, 62 more reach 0.333344, and 94 reach 0.333374
+  (TheIronBorn's `…aaad`/7 core is among the 94, rank 118 overall). Only 1,134
+  core pairs are below 0.34, and the median is 0.844.
+- 182 of the 198 cores below 0.3334 have 3·m0 ≡ ±1 (mod 2^10), so m0 is
+  close to ±1/3 2-adically (low 12 bits mostly `…aab`, `…6ab`, `…555`, `…955`,
+  `…aad`). It is a strong tendency, not a rule: 16 of the 198 do not satisfy it.
+- Only 36 of the 198 near-1/3 core pairs appear in `explored32.csv`, and the
+  best bias among them is TheIronBorn's 0.10704. With the bound, the 16/15/15
+  frontier from explored specs is 0.09873/0.603, 0.10207/0.400,
+  0.10447/0.397 and 0.10704/0.333; nothing can lie left of 0.3333.
+
+**Other s2 = 15 templates** (cell (2, 17), minimum over all core pairs):
+
+| s1 \ s0 | 14 | 15 | 16 | 17 | 18 |
+|---|---:|---:|---:|---:|---:|
+| 13 | 1 | 1 | 1 | 1 | 1 |
+| 14 | 1 | 1 | **0.19995** | 1 | 1 |
+| 15 | 1 | 0.33328 | **0.33328** | 0.33328 | 1 |
+| 16 | 0.33269 | 0.20001 | 0.20001 | 0.20001 | 0.20001 |
+| 17 | 0.33332 | 0.20000 | 0.20000 | 0.20000 | 0.33332 |
+
+Core pairs below 1/3: 0 on the forced templates, 16–42 at s1 = 15, 32 at
+14/16/15, 1,050–2,476 at s1 = 16, 18–2,118 at s1 = 17 and 1,244 at 16/14/15. The median is
+0.83–0.85 everywhere a core can avoid a forced pair. The 0.2 floors at s1 = 16
+come from m0 cores `…cccd` (5·m0 ≡ 1 mod 2^16), the same pattern as 16/14/15's `…ccd`.
+At s1 = 17 the 0.2 floors come from `…3333`/5 (5·m0 ≡ −1 mod 2^17) and the
+0.33332 floors at s0 = 14, 18 from the `…6ab`/`…aab` pattern of 16/15/15. Over
+all 25 templates the floor is about 1/q with m0 ≈ ±1/q 2-adically (q = 3, 5).
+F46's 16/16/15 races stayed far behind on bias, so these floors are
+feasibility bounds, not candidates.
+
+A minimum of 1 means a forced pair (F37) under some input bit, for every core.
+The floor depends on s1 (it sets which m0 bits enter), and s0 changes only
+which input differences are possible.
+
+**What it changes.**
+- Getting below 1/3 at s2 = 15 needs s1 ≠ 15: 16/14/15 allows 0.19995, with
+  floor cores `…ccd` (5·m0 ≡ ±1 mod 2^14, i.e. m0 ≈ 1/5). This is a
+  feasibility bound only; F36's 16/14/15 races were ≥ 0.039 behind 16/15/15 on
+  bias, and the best scored 16/14/15 point at max |corr| below 1/3 is
+  F52's 0.20/0.296.
+- At 16/15/15 the only remaining question is bias at |corr| ≈ 1/3: whether a
+  mixer on one of the 162 unexplored near-1/3 cores beats 0.10704. Racing
+  can now filter cores exactly and for free (the core's scan value) instead
+  of with the sampled BIC pre-filter, which F52 found rejected nearly every
+  neighbour of TheIronBorn's mixer.
+
+**Races from every near-1/3 core** (2026-11-29, `analysis/near_third_cores.py`,
+`analysis/queue_near_third.sh`, `results/near_third/`). Code: `mixlab race
+--max-core-corr C` skips any neighbour whose core's scan value exceeds C
+(`corescan::core_worst`, cached per core; test
+`core_constrained_race_only_accepts_feasible_cores`).
+- Starts: each of the 198 core pairs below 0.3334 got 224 random high parts
+  and the high parts of the 32 best explored 16/15/15 mixers (50,688 specs).
+  These were screened at 2^22, and the best 3 per core were scored exactly (595 finalists:
+  best 0.10704, TheIronBorn's own mixer; next 0.13028; median 0.180).
+- Races: the best exact spec of every core pair, `--fix-shifts
+  --max-core-corr 0.3334`, 96 neighbours, patience 6, seeds 1 and 2. That makes 396
+  races at 3–20 s each (about 70 min, partly sharing the GPU with F55). A race
+  skipped a median of about 2,000 neighbours for leaving the near-1/3 cores.
+  Races lowered their start by a median of 0.043.
+- **No race got below 0.10704**, and none beat TheIronBorn's mixer, which
+  did not move in either seed. The best new points are
+  `[16 1f032aad 15 975a3597 15]` = 0.10995, a new `…d555` family
+  `[16 0dc3d555 15 d75a3597 15]` = 0.11043, and `[16 cef85555 15 d75a3597 15]`
+  = 0.11195. Most winners carry the `…5a3597` / `…da3597` m1 high parts of the
+  F30 and TheIronBorn lineages.
+- By core level, the best winners are 0.10704 (0.333374; 191 races),
+  0.11465 (0.333344; 171) and 0.12201 (0.333282, the 42 floor cores; 34).
+  So the cores right at the floor race worst.
+- Exact BIC of all 3,256 start, accepted and winning specs: none is below its
+  core's scan value (the smallest difference is −2·10^-7, inside the 4·10^-6
+  margin). 2,873 equal it to 10^-5, and every sub-0.115 winner has max |corr|
+  0.33337, with worst cell 17 → (2, 17) or 1 → (2, 17).
+- So under this race budget, 0.10704 at 0.3334 stays the best known mixer at
+  16/15/15 with max |corr| ≈ 1/3, and the bias/correlation frontier between
+  0.10207/0.400 and 0.12931/0.139 is unchanged. `collect_explored32.py` now
+  holds 28,901 exact specs (+3,820, nearly all from these races), and the
+  count below 0.10704 stays at 849: no new sub-0.10704 mixers.
 
 ### F54. 16/15/12 campaign: races move the s2 = 12 frontier to 0.16994 at max |corr| 0.0183 and 0.21526 at 0.0084; transplanted 16/15/15 cores still race best (exact bias and BIC over 2^32; races are one run per seed)
 

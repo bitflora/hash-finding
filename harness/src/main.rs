@@ -36,7 +36,7 @@ USAGE:
   mixlab surrogate --bits 16 --random N [--top 0.1] [--baseline p12] [--seed S] [--out F.csv]
   mixlab scale  (--list FILE.csv | --bits 24 --random N) [--widths 12,16,20,24] [--maps offset:low,prop:high] [--truth]
                 [--baseline] [--seed S] --out F.csv   # exact small-width projections vs 32-bit exact
-  mixlab race   --bits B --start SPEC [--iters N] [--neighbors K] [--n0 p14] [--cap p28] [--z 3] [--patience P] [--max-s2 S] [--fix-low-bits K] [--max-bic-corr C [--bic-exact]]
+  mixlab race   --bits B --start SPEC [--iters N] [--neighbors K] [--n0 p14] [--cap p28] [--z 3] [--patience P] [--max-s2 S] [--fix-low-bits K] [--max-bic-corr C [--bic-exact]] [--max-core-corr C]
                 [--fix-shifts]  # only multiplier moves; the start's shifts never change
                 [--clean-shifts]  # never move to shifts that force an exact output pair (F37, F39)
                 [--verify-samples p31] [--candidates FILE] [--patience P] [--seed S] --out F.csv  # sequential racing search
@@ -968,6 +968,7 @@ fn race_cmd(a: &Args) {
         fix_shifts: a.has("fix-shifts"),
         clean_shifts: a.has("clean-shifts"),
         bic_exact: a.has("bic-exact"),
+        max_core_corr: a.get("max-core-corr").map(|v| v.parse().unwrap_or_else(|_| die("bad --max-core-corr"))),
     };
     let t = Instant::now();
     if let Some(path) = a.get("candidates") {
