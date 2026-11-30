@@ -3029,6 +3029,76 @@ F57's pilot measured Mix13's BIC 1.00 without a mechanism.
   constraint needs a sweep of BIC worst |corr| against slack. A cheap next
   experiment is random multipliers at templates with slack 0-8.
 
+### F59. 64-bit two rounds: the shift template matters most; 32/28/27-28 reaches bias 0.00065 (vs moremur 0.0130 and SplitMix64 0.00158) with no forced pair (sampled at 2^40 on the GPU; BIC at 2^20, two seeds; one funnel per batch)
+
+2026-11-29/30. Scores are the debiased sampled bias (score = 1000·√ms) from
+`mixlab sample --bits 64` and `mixlab race --bits 64`, now on the GPU
+(`sampled64_r*` in `gpu_kernel.cu`, bit-identical to `bias::sampled`,
+~2^32 inputs/s on the RTX 5080, about 60x the CPU). All mixers here are on
+clean templates (`--clean-shifts`, F58).
+
+**The floor.** For a near-ideal mixer the noise of the debiased ms is
+sd ≈ √2/(64·n), so 2^32 inputs resolve ms only to ±5e-12 (score ≈ 0.0022) and
+2^40 to ±2e-14. Moremur's ms is 1.7e-10, but everything good below is
+1e-12 or less, so 2^28-2^32 screens only remove failures.
+
+**Races** (`results/race64_2026_11_29/`, `analysis/race64.sh`). Starts:
+SplitMix64's and fmix64's multipliers moved to moremur's 27/33/27 (0.0085
+and 0.0106 at 2^32, already below moremur). Stage 1 (cap 2^31, verify
+2^32): one accepted step each (to 0.0041 and 0.0024), then every candidate
+ran to the cap and failed verification; the incumbent was within noise
+of zero. Stage 2 (cap 2^34, verify 2^36, 48 neighbours): 0.0017 and 0.0020
+after ~1.5 h, ~40 min per iteration, because every tied candidate goes to
+the cap and to a 2^36 verification. At 2^40 the two race winners are 0.0017
+and 0.0021. Racing from a fixed start is too slow at this floor.
+
+**Transplant screen** (`analysis/transplant64.py`, `results/transplant64/`).
+The 19 published 2-round multiplier pairs (`results/forced64/mixers.txt`)
+on every template with s0, s2 in 23..36, s1 in 24..37 and slack ≥ 3 against
+the F58 boundary: 23,617 specs. Funnel: 2^28 (keep ms < 1 floor sd: 2,144),
+2^31 (206), 2^34 (top 24), 2^37 on fresh inputs, 2^40 on the finalists.
+- The good region is narrow: all of the 2^34 top 24 have s0 = 31-33,
+  s1 = 27-31, s2 = 27-30, and 15 of the 19 pairs have their lowest 2^31
+  template there (a noisy minimum; the exceptions are within one or two
+  shifts: Mix11 33/28/24, Mix14 30/30/28, fmix64 30/27/27, Mix13 31/33/31). fmix64's multipliers at 32/28/27 score
+  0.00117 (ms 1.36e-12 ± 0.04e-12), 16x below fmix64 itself (0.0190 at
+  33/33/33) and below SplitMix64.
+- Low s2 leaves an output pair (k, k+s2) correlated. At 2^18-2^20 the
+  worst BIC pair of most low-bias transplants is (6, 35), (8, 36) or
+  (10, 37) at 0.07-0.49. 41 of the 206 have worst |corr| < 0.03 at 2^18, and 28
+  of those 41 carry fmix64's multipliers (SplitMix64's: 8).
+
+**Random multipliers on the best templates** (`analysis/random64.py`,
+`results/random64/`). 5,000 random odd pairs on each of 32/28/27, 31/28/27,
+32/28/28 and 32/27/27, through the same funnel (2^28: 3,159 kept; 2^31:
+429; 2^34: 19 by bias and by BIC; 2^37 fresh; 2^40). 15% of random pairs
+pass the first cut, so the template does most of the work.
+
+| Mixer | Bias (2^40) | ms ± sd | BIC worst (2^20, 2 seeds) |
+|---|---:|---|---:|
+| `[32 ed28512f362b0ab5 28 7a62d6b836947145 28]` (random) | **0.00065** | 4.25e-13 ± 0.28e-13 | 0.116 (9, 37) |
+| `[32 d079ca1ab95674a3 28 443ca6a9ab44c749 27]` (random) | 0.00077 | 5.86e-13 ± 0.30e-13 | 0.030 (10, 37) |
+| `[32 c94eec5ca1662659 27 6fb88d3dc4d5c9db 27]` (random) | 0.00082 | 6.69e-13 ± 0.32e-13 | 0.023 (10, 37) |
+| `[32 0e9846af9b1a615d 30 0e9846af9b1a615d 30]` (Kagstrom's m) | 0.00092 | 8.47e-13 ± 0.34e-13 | 0.49 (4, 34) |
+| `[32 1b2a6c46d72a6b4d 28 b2018e0ea490a9b1 27]` (random) | 0.00099 | 9.89e-13 ± 0.36e-13 | 0.025 |
+| `[32 ff51afd7ed558ccd 28 c4ceb9fe1a85ec53 27]` (fmix64's m) | 0.00117 | 1.36e-12 ± 0.04e-12 | 0.016 (10, 37) |
+| race winner `[27 ff51afd74d558ccd 33 c4ceb8de1a85ed53 27]` | 0.0017 | 3.00e-12 | 0.024 |
+| SplitMix64 / Mix13 `[30 bf58476d1ce4e5b9 27 94d049bb133111eb 31]` | 0.00158 | 2.49e-12 | 1.0 (forced) |
+| moremur `[27 3c79ac492ba7b653 33 1c69b3f74ac4ae35 27]` | 0.0130 | 1.68e-10 | 0.036 |
+| fmix64 `[33 ff51afd7ed558ccd 33 c4ceb9fe1a85ec53 33]` | 0.0190 | 3.62e-10 | 0.96 |
+
+Full 2^40 rows: `results/final64/`. The BIC noise floor at 2^20 is about
+0.005, so every worst pair above is real; the clean templates still leave
+weak (k, k+s2) pairs.
+
+**Limits.** Sampled, not exact: the 2^40 values have ~5% standard error,
+and the finalists were picked from thousands, but the 2^37 and 2^40 passes
+use fresh inputs, so the table values are unbiased for those specs. Bias
+and BIC only; none of these has been through PractRand or the F57
+scorecard. The random batch is one seed per template. The searched shift
+box (s in 23..37) is a guess, though no template outside s0 = 31-33,
+s2 = 27-30 reached the 2^34 top 24.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
