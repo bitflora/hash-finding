@@ -12,6 +12,7 @@ pub mod exact;
 pub mod extra;
 pub mod fast16;
 pub mod fast32;
+pub mod metrics;
 pub mod forced;
 #[cfg(feature = "gpu")]
 pub mod gpu;
