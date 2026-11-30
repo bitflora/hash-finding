@@ -22,6 +22,9 @@ USAGE:
                                                               # --bic adds exact BIC: bic_rms (1000*rms corr), bic_max, worst cell, bic_exact_pairs
   mixlab exhaust --bits B --shifts S0/S1/S2 --max-score X [--m0 LO:HI] --out F.csv
                 # every 2-round [S0 m0 S1 m1 S2] at 9..=16 bits with exact bias <= X (fast16, pruned); CSV spec,bias
+  mixlab sample --bits B --list FILE [--samples p30] [--seed S] [--chunk 64] [--out F.csv]
+                # batch sampled bias (GPU at 8..32 and 64 bits), common inputs for every spec;
+                # CSV spec,score,ms,sd_ms,log2n (score = 1000*sqrt(max(0, debiased ms)))
   mixlab bic    --bits B --spec SPEC [--samples p16] [--seeds 1,2,3]   # sampled BIC, one line per seed
   mixlab bic    --bits B --spec SPEC --exact [--table T.csv]          # exact BIC over all inputs (GPU at 12..32 bits)
   mixlab metrics --bits B (--spec SPEC | --list FILE) [--kctr 24] [--nrand p22] [--ntwo p18] [--nbic p20]
@@ -333,6 +336,7 @@ fn main() {
         "exact" => exact_list_cmd(&a),
         "exhaust" => exhaust_cmd(&a),
         "metrics" => metrics_cmd(&a),
+        "sample" => sample_cmd(&a),
         "surrogate" => surrogate_cmd(&a),
         "forced" => forced_cmd(&a),
         "scale" => scale_cmd(&a),
@@ -436,6 +440,35 @@ fn read_spec_list(bits: u32, path: &str) -> Vec<Xmx> {
         cfgs.push(Xmx::parse(bits, t).unwrap_or_else(|e| die(&format!("{path}:{}: {e}", i + 1))));
     }
     cfgs
+}
+
+/// Batch sampled bias: every spec gets the same `--samples` inputs (seed
+/// `--seed`), so differences between specs have common-input variance.
+/// Rows are written in input order, a chunk of specs at a time.
+fn sample_cmd(a: &Args) {
+    let bits = a.num("bits", 64) as u32;
+    let n = a.num("samples", 1 << 30);
+    let seed = a.num("seed", 1);
+    let chunk = a.num("chunk", 64).max(1) as usize;
+    let cfgs = read_spec_list(bits, a.get("list").unwrap_or_else(|| die("need --list FILE (or - for stdin)")));
+    let out: Box<dyn Write> = match a.get("out") {
+        Some(p) => Box::new(File::create(p).unwrap_or_else(|e| die(&format!("create {p}: {e}")))),
+        None => Box::new(std::io::stdout().lock()),
+    };
+    let mut w = BufWriter::new(out);
+    writeln!(w, "spec,score,ms,sd_ms,log2n").unwrap();
+    let t = Instant::now();
+    for (ci, xs) in cfgs.chunks(chunk).enumerate() {
+        let seeds = vec![seed; xs.len()];
+        let cs = mixlab::exact::sampled_batch(xs, n, &seeds);
+        for (x, c) in xs.iter().zip(cs) {
+            let ms = c.ms_debiased();
+            let sd = mixlab::racing::sd_ms(ms, n, bits);
+            writeln!(w, "{x},{},{ms:e},{sd:e},{:.2}", mixlab::search::ms_to_score(ms), (n as f64).log2()).unwrap();
+        }
+        w.flush().unwrap();
+        eprintln!("{} / {} specs  [{:.0}s]", (ci * chunk + xs.len()), cfgs.len(), t.elapsed().as_secs_f64());
+    }
 }
 
 /// Candidate 64-bit scorecard (FINDINGS F28) for one spec or a list; one CSV

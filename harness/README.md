@@ -250,7 +250,8 @@ samples before claiming anything.
 - Exact 32-bit, 2-round: about 29 s per configuration (AVX2 path, `fast32.rs`).
 - Exact 16-bit sweep: about 3,800 configurations per second (20,000 random
   2-round configurations in 5.2 s, parallel across configurations).
-- 64-bit sampled, 2³⁰ inputs: about 80–120 s per mixer.
+- 64-bit sampled, 2³⁰ inputs: about 15 s per mixer on the CPU (2026-11-29
+  hardware), about 0.25 s on the GPU (RTX 5080, ~2^32 inputs/s, batched).
 
 ### GPU scoring (`gpu.rs`, default)
 
@@ -259,8 +260,9 @@ The GPU is the default backend. Every exact score runs there: `eval --exact`,
 `paired --truth`, `surrogate --compare` and seed-search verification. So does
 race and trace sampling, which batches all live candidates of a round into
 one set of launches and generates the same xoshiro256** inputs as
-`bias::sampled` on the GPU. This covers 8–32 bits and 1–4 rounds; other
-mixers stay on the CPU. Search's successive-halving sampling also stays on
+`bias::sampled` on the GPU. This covers 8–32 bits and 64 bits (`sampled64_r*`,
+u64 lanes), 1–4 rounds; other mixers stay on the CPU. `mixlab sample --list`
+scores a batch of specs this way, all on the same inputs. Search's successive-halving sampling also stays on
 the CPU, because it uses a different, unchunked input stream. The switch
 lives in `exact.rs`.
 

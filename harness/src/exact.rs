@@ -127,9 +127,9 @@ pub fn sampled_batch(xs: &[Xmx], n: u64, seeds: &[u64]) -> Vec<Counts> {
     assert_eq!(xs.len(), seeds.len());
     let mut out: Vec<Option<Counts>> = vec![None; xs.len()];
     #[cfg(feature = "gpu")]
-    if let Some(g) = xs.iter().any(crate::gpu::supports).then(gpu).flatten() {
+    if let Some(g) = xs.iter().any(crate::gpu::supports_sampled).then(gpu).flatten() {
         let mut groups: std::collections::BTreeMap<(u32, usize), Vec<usize>> = Default::default();
-        for (i, x) in xs.iter().enumerate().filter(|(_, x)| crate::gpu::supports(x)) {
+        for (i, x) in xs.iter().enumerate().filter(|(_, x)| crate::gpu::supports_sampled(x)) {
             groups.entry((x.bits, x.rounds())).or_default().push(i);
         }
         let g = g.lock().unwrap();

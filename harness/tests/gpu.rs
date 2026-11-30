@@ -111,3 +111,27 @@ fn backend_batch_mixes_gpu_and_cpu_widths() {
         assert_eq!(mixlab::racing::sample_counts_cpu(x, 5000, *s).bins, c.bins, "{x}");
     }
 }
+
+#[test]
+fn gpu_sampling_matches_cpu_at_64_bits() {
+    let g = gpu();
+    let mut rng = Xoshiro256::new(64);
+    for n in [1u64, 255, 1000, 1 << 14, 3 * (1 << 14) + 77, (1 << 18) + 300] {
+        for rounds in 1..=4 {
+            let k = if n >= 1 << 18 { 40 } else { 3 };
+            let xs: Vec<Xmx> = (0..k).map(|_| random_config(64, rounds, &mut rng)).collect();
+            let seeds: Vec<u64> = (0..k).map(|_| rng.next_u64()).collect();
+            let got = g.sampled_batch(&xs, n, &seeds).unwrap();
+            for ((x, s), c) in xs.iter().zip(&seeds).zip(&got) {
+                let want = mixlab::racing::sample_counts_cpu(x, n, *s);
+                assert_eq!(want.n, c.n);
+                assert_eq!(want.bins, c.bins, "{x} n={n} seed={s}");
+            }
+        }
+    }
+    drop(g);
+    // the backend routes 64-bit sampling to the GPU and still matches
+    let x = Xmx::parse(64, "[27 3c79ac492ba7b653 33 1c69b3f74ac4ae35 27]").unwrap();
+    let got = mixlab::exact::sampled_batch(std::slice::from_ref(&x), 1 << 16, &[5]).pop().unwrap();
+    assert_eq!(got.bins, mixlab::racing::sample_counts_cpu(&x, 1 << 16, 5).bins);
+}
