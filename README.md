@@ -43,8 +43,8 @@ Avalanche bias: **0.019134091125396723**
 
 `x ^= x >> 32; x *= 0xed28512f362b0ab5; x ^= x >> 28; x *= 0x7a62d6b836947145; x ^= x >> 28`.
 
-Avalanche bias: **0.000652** (sampled, 2^40 inputs: debiased mean square
-4.25e-13 ± 0.28e-13; FINDINGS F59)
+Avalanche bias: **0.000644** (sampled, 2^42 inputs: debiased mean square
+4.15e-13 ± 0.11e-13; 0.000652 at 2^40; FINDINGS F59)
 
 At 64 bits the bias can only be sampled. Every score here uses 2^40 random
 inputs, scored on the GPU (`mixlab sample --bits 64 --samples p40`), so the
@@ -55,7 +55,7 @@ bias:
 | Mixer | Bias (2^40) | Max \|corr\| (BIC 2^20) |
 |---|---:|---:|
 | `[32 ed28512f362b0ab5 28 7a62d6b836947145 28]` | 0.00065 | 0.116 |
-| `[32 d079ca1ab95674a3 28 443ca6a9ab44c749 27]` | 0.00077 | 0.030 |
+| `[32 23bc9bca8db54b53 28 fe375f5ae4b95717 27]` | 0.00070 (0.00072 at 2^42) | 0.030 |
 | `[32 c94eec5ca1662659 27 6fb88d3dc4d5c9db 27]` | 0.00082 | 0.023 |
 | `[32 ff51afd7ed558ccd 28 c4ceb9fe1a85ec53 27]` (fmix64's multipliers) | 0.00117 | 0.016 |
 | SplitMix64 / Stafford Mix13 `[30 bf58476d1ce4e5b9 27 94d049bb133111eb 31]` | 0.00158 | 1.0 (forced pair) |

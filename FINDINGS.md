@@ -3029,7 +3029,7 @@ F57's pilot measured Mix13's BIC 1.00 without a mechanism.
   constraint needs a sweep of BIC worst |corr| against slack. A cheap next
   experiment is random multipliers at templates with slack 0-8.
 
-### F59. 64-bit two rounds: the shift template matters most; 32/28/27-28 reaches bias 0.00065 (vs moremur 0.0130 and SplitMix64 0.00158) with no forced pair (sampled at 2^40 on the GPU; BIC at 2^20, two seeds; one funnel per batch)
+### F59. 64-bit two rounds: the shift template matters most; 32/28/27-28 reaches bias 0.00064 (vs moremur 0.0130 and SplitMix64 0.00158) with no forced pair (sampled at 2^40 on the GPU; BIC at 2^20, two seeds; one funnel per batch)
 
 2026-11-29/30. Scores are the debiased sampled bias (score = 1000·√ms) from
 `mixlab sample --bits 64` and `mixlab race --bits 64`, now on the GPU
@@ -3077,6 +3077,8 @@ pass the first cut, so the template does most of the work.
 | Mixer | Bias (2^40) | ms ± sd | BIC worst (2^20, 2 seeds) |
 |---|---:|---|---:|
 | `[32 ed28512f362b0ab5 28 7a62d6b836947145 28]` (random) | **0.00065** | 4.25e-13 ± 0.28e-13 | 0.116 (9, 37) |
+| `[32 23bc9bca8db54b53 28 fe375f5ae4b95717 27]` (random, batch b) | 0.00070 | 4.91e-13 ± 0.29e-13 | 0.030 (10, 37) |
+| `[32 03d8d05e3455254b 27 0790fc78594d5737 27]` (random, batch b) | 0.00075 | 5.55e-13 ± 0.30e-13 | 0.068 (10, 37) |
 | `[32 d079ca1ab95674a3 28 443ca6a9ab44c749 27]` (random) | 0.00077 | 5.86e-13 ± 0.30e-13 | 0.030 (10, 37) |
 | `[32 c94eec5ca1662659 27 6fb88d3dc4d5c9db 27]` (random) | 0.00082 | 6.69e-13 ± 0.32e-13 | 0.023 (10, 37) |
 | `[32 0e9846af9b1a615d 30 0e9846af9b1a615d 30]` (Kagstrom's m) | 0.00092 | 8.47e-13 ± 0.34e-13 | 0.49 (4, 34) |
@@ -3087,7 +3089,21 @@ pass the first cut, so the template does most of the work.
 | moremur `[27 3c79ac492ba7b653 33 1c69b3f74ac4ae35 27]` | 0.0130 | 1.68e-10 | 0.036 |
 | fmix64 `[33 ff51afd7ed558ccd 33 c4ceb9fe1a85ec53 33]` | 0.0190 | 3.62e-10 | 0.96 |
 
-Full 2^40 rows: `results/final64/`. The BIC noise floor at 2^20 is about
+Full 2^40 rows: `results/final64/`.
+
+**Batch b** (`results/random64b/`): 15,000 more random pairs on each of
+32/28/27 and 32/27/27, stricter cuts (2^28: 3,173 kept; 2^31: 401; 2^34:
+16 by bias and BIC; 2^37 fresh; 2^40). Its best, `[32 23bc9bca8db54b53 28
+fe375f5ae4b95717 27]`, read 3.73e-13 at 2^37 and 4.91e-13 at 2^40 (the
+2^37 pick was among 16, so some winner's curse). It is 1.6 sd above the
+headline `ed28...` at 2^40 with a quarter of its worst BIC pair, so the two
+were rescored at 2^42 on new inputs: `ed28...` 4.15e-13 ± 0.11e-13 (score
+0.000644), `23bc...` 5.21e-13 ± 0.12e-13 (0.000722). The difference is
+6.6 sd, so `ed28...` is the lowest-bias mixer found and `23bc...` the best
+at worst |corr| ≈ 0.03 (`results/final64/bias_p42.csv`). Two batches of 20,000 and 30,000 random
+pairs gave finalists of the same size (ms 4-6e-13), which suggests the
+32/28/27-28 floor for random constants is about there; a third batch is
+unlikely to move it by more than the noise. The BIC noise floor at 2^20 is about
 0.005, so every worst pair above is real; the clean templates still leave
 weak (k, k+s2) pairs.
 

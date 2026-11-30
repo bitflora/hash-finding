@@ -520,6 +520,8 @@ with `mixlab eval --exact`.
 - 2026-11-23: candidate 64-bit metrics validated at 32 bits (FINDINGS F57, now `mixlab metrics`): the old record's lineage has a large adjacent two-bit defect (adj2 164 vs 1.1 for F21/F26); the two-bit metric matches PractRand order on 3 mixers, BIC does not. 64-bit pilot: fmix64/Mix13 fail BIC, Moremur fails the bit-reversed counter (18.6).
 - 2026-11-24: 64-bit work now lives on the `64bit` branch (worktree `../hash-finding-64bit`). `mixlab metrics` (src/metrics.rs, with tests) replaces the example and reproduces the F57 rows exactly.
 - 2026-11-25: shift-forced exact pairs at 64 bits (FINDINGS F58): 12 of 14 Stafford mixers (incl. Mix13 = SplitMix64) and XXH64_avalanche are forced, confirmed by BIC; fmix64, Lea64, Mix02, Mix05 sit 1 bit inside the boundary with |corr| 0.25-0.96. Next: BIC worst |corr| vs slack on random multipliers.
+- 2026-11-29: `64bit` merged into main (64-bit findings renumbered F56-F58). GPU 64-bit sampling (`sampled64_r*`, ~2^32 inputs/s) and `mixlab sample --list`.
+- 2026-11-30: 64-bit two-round search (FINDINGS F59): races stall at the sampling floor; a transplant screen shows the template matters most (s0 32, s1 27-28, s2 27-28); random multipliers there reach bias 0.00065 (BIC 0.116) and 0.00070 (BIC 0.030) at 2^40, vs moremur 0.0130 and SplitMix64 0.00158. Next: PractRand and the F57 scorecard on the frontier; a BIC-aware objective.
 
 ## 2026-11-24: new core search (F27)
 - Screened 516 previously unscored sign-folded low-16-bit core pairs plus
