@@ -3115,6 +3115,75 @@ scorecard. The random batch is one seed per template. The searched shift
 box (s in 23..37) is a guess, though no template outside s0 = 31-33,
 s2 = 27-30 reached the 2^34 top 24.
 
+### F60. Chained frontier races: s2 = 13 reaches 0.13414 at max |corr| 0.0347 and s2 = 12 reaches 0.15083 at 0.0131; the record and all 15 sub-0.10704 cores are race optima under 3 more seeds (exact bias and BIC over 2^32; races are one run per seed)
+
+2026-11-30, about 2 h of GPU time in four rounds. Queues
+`analysis/queue_races_20261130{,b,c,d}.sh`, results in
+`results/races_2026_11_30{,b,c,d}/`. Every race used F18 settings
+(25 iterations, 96 neighbours, patience 6). The low-|corr| races used
+`--max-bic-corr C --bic-exact --clean-shifts` with C = the start's own
+exact worst |corr|, shifts free. Every accepted or winning spec was then
+scored with `exact --bic`.
+
+- **Round 1 (24 min).**
+  - Record pool: the best spec of each of the 15 distinct sub-0.10704 core
+    pairs in `explored32.csv`, raced without constraint by `race_list.py`
+    (seeds 901+, 3 per start, 45 races). 12 of the 15 starts never moved,
+    the record and `9c013335` among them. The other three moved a little:
+    `[16 2c013335 15 cca5d269 15]` 0.10307, `[16 e10332d3 15 84ca34d7 15]`
+    0.10519 and `[16 230734cb 15 749a3597 15]` 0.10594. These are the
+    session's **3 new sub-0.10704 mixers**, and none is close to the record.
+  - The 9 README frontier points, seeds 3-5 (27 races). Only two moved.
+    `e3fd2ab3/89b22d37` (s2 = 13, 0.14911) went to
+    `[16 efbf2ab3 15 d9b22d37 13]` 0.13579 at the same worst cell, and
+    `30094ccb` went to `[16 f0094ccb 15 2e90b597 12]` 0.16254.
+- **Round 2 (47 min).** The starts were the best spec per low-16-bit core
+  pair from every exact-BIC CSV under `results/`. That meant 15 starts at
+  s2 = 13 (max |corr| ≤ 0.06, seeds 6-8), 12 at s2 = 14 (≤ 0.15) and 9 at
+  s2 = 12 (≤ 0.03), each with seeds 6-7. 87 races ran and 25 of the 36
+  starts moved.
+- **Rounds 3-4 (29 + 12 min).** Every end that moved in the round before was
+  raced again: 28 ends with seeds 9-10, then 13 ends with seeds 11-12.
+  Round 3 moved 13 of the 28. Round 4 moved no frontier point.
+
+New frontier points (exact over 2^32):
+
+| Mixer | Exact bias | max \|corr\| | Worst cell (in → j,k) | rms ×1000 | Lineage | Replaces |
+|---|---:|---:|---|---:|---|---|
+| **`[16 efbf2ab3 15 69b22d37 13]`** | **0.13414** | **0.0347** | 26 → 13,20 | 1.51 | `e3fd2ab3/89b22d37` → `abff2ab3/69b22d37` (r1) → (r3) | `f4032ad3` 0.14680 / 0.0417, `e3fd2ab3` 0.14911 / 0.0348 |
+| **`[16 7008cccb 15 c990b597 12]`** | **0.15083** | **0.0131** | 4 → 8,20 | 0.60 | F54 `20092ccb` → `f008cccb` (r2) → (r3) | `30094ccb` 0.16325 / 0.0131 |
+| `[16 f0094ccb 15 2e90b597 12]` | 0.16254 | 0.01305 | 28 → 20,29 | 0.66 | `30094ccb` (r1) | |
+| `[16 7470aaad 15 3e521593 12]` | 0.20469 | 0.0124 | 13 → 8,20 | 0.53 | `7870aaad/be521593` 0.22606 (r2) | new point |
+
+Exact biases: 0.1341385575339098, 0.15083095985180664,
+0.16254053973351873 and 0.20468805550974645.
+`7008cccb` is 0.00008 above `f0094ccb` in max |corr|, so both stay on the
+frontier. At s2 = 13 the frontier now runs from 0.0347 straight to s2 = 12:
+dividing max |corr| by 2.6 costs +0.017 bias (it was +0.014 from a worse
+s2 = 13 point). The s2 = 14 points (`750732cb`, `760f3553`) and
+`f83cd553` (0.21218 / 0.0084) did not move under 4-7 seeds each.
+
+- **Chains matter.** Both large gains needed two rounds: an end raced again
+  with new seeds found moves its first race missed. `efbf2ab3/69b22d37`
+  combines the m0 that one round-1 seed found with the m1 that another
+  found. A start that sits still under 2-3 seeds stayed still in every
+  later round.
+- **Template drift.** Two 17/15/14 starts stayed at s0 = 17, and
+  `[17 49fd3553 15 55b21a93 14]` reached 0.13506 at 0.0816. That is 0.005
+  above `760f3553` at the same |corr|, so not a frontier point. Other
+  17/15/14 starts moved to s0 = 16, as in F52.
+- **No new record.** `collect_explored32.py` lists 146 specs that are new
+  since the last commit (29,499 in all). Three are below 0.10704, and the
+  best of them is 0.10307.
+
+**What it means.** The record's neighbourhood is exhausted for
+single-race search: 3 more seeds on each of the 15 sub-0.10704 cores moved
+none of the top two. The low-|corr| frontier was not: re-racing moved ends
+lowered bias by 10% at s2 = 13 and 7.6% at s2 = 12, and these gains appeared
+only after a second round. A next run could race the moved ends again
+until a round moves nothing, from more F52/F54 map points per template.
+That would likely reach the same kind of local optima again.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the

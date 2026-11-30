@@ -1,0 +1,14 @@
+[     0s] 0,start,[16 aa033553 15 6e325a93 14],0.1424507879,sd=0.000e0
+[     0s] 0,start_bic,[16 aa033553 15 6e325a93 14],0.0815,worst |corr| at 2^16
+[     1s] 0,start_bic_exact,[16 aa033553 15 6e325a93 14],0.081621,exact worst |corr|
+[     9s] 1,iter,[16 aa033553 15 6e325a93 14],0.1424507879,k=96 worse=79 rejected=17 unraced=0 median_n_drop=2^24.0 inputs=2^32.8 exact=17 cum_inputs=2^32.8 cum_exact=17 bic_skipped=97 core_skipped=0
+[    18s] 2,bic_exact_ok,[16 aa033553 15 ae325a93 14],0.1423168963,exact worst |corr| 0.081621
+[    18s] 2,improved,[16 aa033553 15 ae325a93 14],0.1423168963,k=96 worse=86 rejected=0 unraced=9 median_n_drop=2^24.0 inputs=2^32.6 exact=1 cum_inputs=2^33.7 cum_exact=18 bic_skipped=303 core_skipped=0
+[    26s] 3,iter,[16 aa033553 15 ae325a93 14],0.1423168963,k=96 worse=82 rejected=14 unraced=0 median_n_drop=2^24.0 inputs=2^32.7 exact=14 cum_inputs=2^34.3 cum_exact=32 bic_skipped=411 core_skipped=0
+[    34s] 4,iter,[16 aa033553 15 ae325a93 14],0.1423168963,k=96 worse=94 rejected=2 unraced=0 median_n_drop=2^24.0 inputs=2^32.0 exact=2 cum_inputs=2^34.6 cum_exact=34 bic_skipped=682 core_skipped=0
+[    42s] 5,iter,[16 aa033553 15 ae325a93 14],0.1423168963,k=96 worse=91 rejected=5 unraced=0 median_n_drop=2^24.0 inputs=2^32.1 exact=5 cum_inputs=2^34.8 cum_exact=39 bic_skipped=999 core_skipped=0
+[    50s] 6,iter,[16 aa033553 15 ae325a93 14],0.1423168963,k=96 worse=87 rejected=9 unraced=0 median_n_drop=2^24.0 inputs=2^32.3 exact=9 cum_inputs=2^35.0 cum_exact=48 bic_skipped=1317 core_skipped=0
+[    59s] 7,iter,[16 aa033553 15 ae325a93 14],0.1423168963,k=96 worse=93 rejected=3 unraced=0 median_n_drop=2^24.0 inputs=2^31.8 exact=3 cum_inputs=2^35.2 cum_exact=51 bic_skipped=1743 core_skipped=0
+[    68s] 8,iter,[16 aa033553 15 ae325a93 14],0.1423168963,k=96 worse=91 rejected=5 unraced=0 median_n_drop=2^24.0 inputs=2^32.1 exact=5 cum_inputs=2^35.3 cum_exact=56 bic_skipped=2194 core_skipped=0
+[    68s] 9,patience,[16 aa033553 15 ae325a93 14],0.1423168963,no improvement in 6 iterations
+best [16 aa033553 15 ae325a93 14]  score 0.1423168963
