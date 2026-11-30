@@ -38,6 +38,31 @@ Avalanche bias: **0.019134091125396723**
 (FINDINGS F50; [campaign results](results/triple32_memetic/README.md))
 
 
+## Current best two-round 64-bit hash
+`[32 ed28512f362b0ab5 28 7a62d6b836947145 28]`
+
+`x ^= x >> 32; x *= 0xed28512f362b0ab5; x ^= x >> 28; x *= 0x7a62d6b836947145; x ^= x >> 28`.
+
+Avalanche bias: **0.000652** (sampled, 2^40 inputs: debiased mean square
+4.25e-13 ± 0.28e-13; FINDINGS F59)
+
+At 64 bits the bias can only be sampled. Every score here uses 2^40 random
+inputs, scored on the GPU (`mixlab sample --bits 64 --samples p40`), so the
+standard error is about 5% of the mean square. No mixer below has a
+shift-forced output pair (F58). Lower worst-pair correlation costs a little
+bias:
+
+| Mixer | Bias (2^40) | Max \|corr\| (BIC 2^20) |
+|---|---:|---:|
+| `[32 ed28512f362b0ab5 28 7a62d6b836947145 28]` | 0.00065 | 0.116 |
+| `[32 d079ca1ab95674a3 28 443ca6a9ab44c749 27]` | 0.00077 | 0.030 |
+| `[32 c94eec5ca1662659 27 6fb88d3dc4d5c9db 27]` | 0.00082 | 0.023 |
+| `[32 ff51afd7ed558ccd 28 c4ceb9fe1a85ec53 27]` (fmix64's multipliers) | 0.00117 | 0.016 |
+| SplitMix64 / Stafford Mix13 `[30 bf58476d1ce4e5b9 27 94d049bb133111eb 31]` | 0.00158 | 1.0 (forced pair) |
+| moremur `[27 3c79ac492ba7b653 33 1c69b3f74ac4ae35 27]` | 0.0130 | 0.036 |
+| MurmurHash3 fmix64 `[33 ff51afd7ed558ccd 33 c4ceb9fe1a85ec53 33]` | 0.0190 | 0.96 |
+
+
 ## Current best 16-bit hash
 
 TheIronBorn's record for 8/7/9 is undefeated and will forever be undefeated. This project searched that space exhaustively.

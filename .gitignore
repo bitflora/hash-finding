@@ -20,3 +20,7 @@ results/campaign/STOP
 # Large sampled screens kept gzipped in git; the plain copies stay local for the scripts
 results/sweep_16_15_15/screen1.csv
 results/sweep_16_15_15/stage1.csv
+results/transplant64/screen_p28.csv
+results/transplant64/specs.txt
+results/random64/screen_p28.csv
+results/random64/specs.txt
