@@ -1,0 +1,16 @@
+# RaceCfg { bits: 32, n0: 16384, cap: 268435456, z: 3.0, verify_samples: None, seed: 10, max_last_shift: None, fix_low_bits: None, max_bic_corr: Some(0.034739), fix_shifts: false, clean_shifts: true, bic_exact: true, max_core_corr: None }
+iter,event,config,score,detail
+0,start,[16 afbf2ab3 15 49b22d37 13],0.1368462721,sd=0.000e0
+0,start_bic,[16 afbf2ab3 15 49b22d37 13],0.0331,worst |corr| at 2^16
+0,start_bic_exact,[16 afbf2ab3 15 49b22d37 13],0.034738,exact worst |corr|
+1,bic_exact_reject,[16 afbf2ab3 15 49322d37 13],0.1343157376,exact worst |corr| 0.048708
+1,bic_exact_reject,[16 afbf2ab3 15 09322d37 13],0.1350497040,exact worst |corr| 0.048708
+1,iter,[16 afbf2ab3 15 49b22d37 13],0.1368462721,k=96 worse=0 rejected=11 unraced=0 median_n_drop=2^NaN inputs=2^31.5 exact=11 cum_inputs=2^33.6 cum_exact=14 bic_skipped=74 core_skipped=0
+2,bic_exact_reject,[16 afbf2ab3 15 59322d37 13],0.1331488606,exact worst |corr| 0.048708
+2,bic_exact_reject,[16 afbf2ab3 15 69322d37 13],0.1359561541,exact worst |corr| 0.048708
+2,iter,[16 afbf2ab3 15 49b22d37 13],0.1368462721,k=96 worse=2 rejected=8 unraced=0 median_n_drop=2^28.0 inputs=2^31.3 exact=8 cum_inputs=2^34.6 cum_exact=24 bic_skipped=209 core_skipped=0
+3,iter,[16 afbf2ab3 15 49b22d37 13],0.1368462721,k=96 worse=96 rejected=0 unraced=0 median_n_drop=2^23.0 inputs=2^31.1 exact=0 cum_inputs=2^34.7 cum_exact=24 bic_skipped=394 core_skipped=0
+4,iter,[16 afbf2ab3 15 49b22d37 13],0.1368462721,k=96 worse=94 rejected=2 unraced=0 median_n_drop=2^23.0 inputs=2^31.1 exact=2 cum_inputs=2^34.8 cum_exact=26 bic_skipped=598 core_skipped=0
+5,iter,[16 afbf2ab3 15 49b22d37 13],0.1368462721,k=96 worse=93 rejected=3 unraced=0 median_n_drop=2^23.0 inputs=2^31.4 exact=3 cum_inputs=2^34.9 cum_exact=29 bic_skipped=858 core_skipped=0
+6,iter,[16 afbf2ab3 15 49b22d37 13],0.1368462721,k=96 worse=92 rejected=4 unraced=0 median_n_drop=2^23.0 inputs=2^31.4 exact=4 cum_inputs=2^35.0 cum_exact=33 bic_skipped=1129 core_skipped=0
+7,patience,[16 afbf2ab3 15 49b22d37 13],0.1368462721,no improvement in 6 iterations

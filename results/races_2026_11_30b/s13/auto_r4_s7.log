@@ -1,0 +1,14 @@
+[     0s] 0,start,[16 1f02d533 15 d2b8b29d 13],0.1534370295,sd=0.000e0
+[     0s] 0,start_bic,[16 1f02d533 15 d2b8b29d 13],0.0520,worst |corr| at 2^16
+[     1s] 0,start_bic_exact,[16 1f02d533 15 d2b8b29d 13],0.049501,exact worst |corr|
+[     9s] 1,iter,[16 1f02d533 15 d2b8b29d 13],0.1534370295,k=96 worse=83 rejected=13 unraced=0 median_n_drop=2^24.0 inputs=2^32.7 exact=13 cum_inputs=2^32.7 cum_exact=13 bic_skipped=75 core_skipped=0
+[    17s] 2,bic_exact_ok,[16 7f02d533 15 d2b8b29d 13],0.1534012472,exact worst |corr| 0.049501
+[    17s] 2,improved,[16 7f02d533 15 d2b8b29d 13],0.1534012472,k=96 worse=89 rejected=1 unraced=5 median_n_drop=2^23.0 inputs=2^32.0 exact=2 cum_inputs=2^33.4 cum_exact=15 bic_skipped=241 core_skipped=0
+[    25s] 3,iter,[16 7f02d533 15 d2b8b29d 13],0.1534012472,k=96 worse=88 rejected=8 unraced=0 median_n_drop=2^24.0 inputs=2^32.3 exact=8 cum_inputs=2^33.9 cum_exact=23 bic_skipped=322 core_skipped=0
+[    34s] 4,iter,[16 7f02d533 15 d2b8b29d 13],0.1534012472,k=96 worse=86 rejected=10 unraced=0 median_n_drop=2^24.0 inputs=2^32.3 exact=10 cum_inputs=2^34.3 cum_exact=33 bic_skipped=451 core_skipped=0
+[    41s] 5,iter,[16 7f02d533 15 d2b8b29d 13],0.1534012472,k=96 worse=93 rejected=3 unraced=0 median_n_drop=2^24.0 inputs=2^31.7 exact=3 cum_inputs=2^34.6 cum_exact=36 bic_skipped=582 core_skipped=0
+[    49s] 6,iter,[16 7f02d533 15 d2b8b29d 13],0.1534012472,k=96 worse=92 rejected=4 unraced=0 median_n_drop=2^24.0 inputs=2^31.6 exact=4 cum_inputs=2^34.7 cum_exact=40 bic_skipped=797 core_skipped=0
+[    57s] 7,iter,[16 7f02d533 15 d2b8b29d 13],0.1534012472,k=96 worse=94 rejected=2 unraced=0 median_n_drop=2^23.0 inputs=2^31.4 exact=2 cum_inputs=2^34.9 cum_exact=42 bic_skipped=1034 core_skipped=0
+[    66s] 8,iter,[16 7f02d533 15 d2b8b29d 13],0.1534012472,k=96 worse=93 rejected=3 unraced=0 median_n_drop=2^23.0 inputs=2^31.7 exact=3 cum_inputs=2^35.0 cum_exact=45 bic_skipped=1318 core_skipped=0
+[    66s] 9,patience,[16 7f02d533 15 d2b8b29d 13],0.1534012472,no improvement in 6 iterations
+best [16 7f02d533 15 d2b8b29d 13]  score 0.1534012472

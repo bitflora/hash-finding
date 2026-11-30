@@ -1,0 +1,16 @@
+# RaceCfg { bits: 32, n0: 16384, cap: 268435456, z: 3.0, verify_samples: None, seed: 3, max_last_shift: None, fix_low_bits: None, max_bic_corr: Some(0.008383), fix_shifts: false, clean_shifts: true, bic_exact: true, max_core_corr: None }
+iter,event,config,score,detail
+0,start,[16 f83cd553 15 9acb1ad9 12],0.2121836869,sd=0.000e0
+0,start_bic,[16 f83cd553 15 9acb1ad9 12],0.0176,worst |corr| at 2^16
+0,start_bic_exact,[16 f83cd553 15 9acb1ad9 12],0.008382,exact worst |corr|
+1,bic_exact_reject,[16 f83cd553 15 9adb1ad9 12],0.2081575661,exact worst |corr| 0.037615
+1,bic_exact_reject,[16 f83cd553 15 8adb1ad9 12],0.2100290306,exact worst |corr| 0.034774
+1,iter,[16 f83cd553 15 9acb1ad9 12],0.2121836869,k=96 worse=0 rejected=8 unraced=0 median_n_drop=2^NaN inputs=2^31.0 exact=8 cum_inputs=2^33.3 cum_exact=12 bic_skipped=33 core_skipped=0
+2,iter,[16 f83cd553 15 9acb1ad9 12],0.2121836869,k=96 worse=92 rejected=4 unraced=0 median_n_drop=2^23.0 inputs=2^31.2 exact=4 cum_inputs=2^33.6 cum_exact=16 bic_skipped=87 core_skipped=0
+3,iter,[16 f83cd553 15 9acb1ad9 12],0.2121836869,k=96 worse=93 rejected=3 unraced=0 median_n_drop=2^23.0 inputs=2^31.3 exact=3 cum_inputs=2^33.9 cum_exact=19 bic_skipped=149 core_skipped=0
+4,iter,[16 f83cd553 15 9acb1ad9 12],0.2121836869,k=96 worse=92 rejected=4 unraced=0 median_n_drop=2^23.0 inputs=2^31.6 exact=4 cum_inputs=2^34.1 cum_exact=23 bic_skipped=212 core_skipped=0
+5,bic_exact_reject,[16 f83cd553 15 aadb1ad9 12],0.2097874259,exact worst |corr| 0.041070
+5,bic_exact_reject,[16 f83cd553 15 dadb1ad9 12],0.2092324626,exact worst |corr| 0.037615
+5,iter,[16 f83cd553 15 9acb1ad9 12],0.2121836869,k=96 worse=0 rejected=1 unraced=0 median_n_drop=2^NaN inputs=2^28.0 exact=1 cum_inputs=2^34.4 cum_exact=26 bic_skipped=293 core_skipped=0
+6,iter,[16 f83cd553 15 9acb1ad9 12],0.2121836869,k=96 worse=90 rejected=6 unraced=0 median_n_drop=2^23.0 inputs=2^31.6 exact=6 cum_inputs=2^34.6 cum_exact=32 bic_skipped=360 core_skipped=0
+7,patience,[16 f83cd553 15 9acb1ad9 12],0.2121836869,no improvement in 6 iterations
