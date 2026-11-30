@@ -14,6 +14,10 @@ Stages (state in results/native_cores/<template>/, e.g. 15_15_15, or results/<--
         transplant  the best known 16/15/15 core pairs (explored32.csv), as the
                     control F34 effectively used
       Each pair gets the same H random high halves (paired design). stage1.csv.
+      With --xfer S (e.g. --xfer 15,14,13), gen instead takes every known core
+      pair at 16/15/s for s in S (group "xfer", raced like native pairs). Each
+      gets the H random high halves plus its best known full multipliers as an
+      extra draw (F54: transplanted cores raced best at 16/15/12).
   python analysis/native_cores.py screen1  [--log2 22]
       Sampled bias of stage 1 (examples/screen_list).
   python analysis/native_cores.py stage2   [--top 300] [--draws 8] [--log2 22]
@@ -92,8 +96,37 @@ def known_pairs():
     return best
 
 
+def xfer_pairs(s2s):
+    """Best exact spec per sign-folded core pair over 16/15/s, s in s2s."""
+    best = {}
+    for r in read(ROOT / "results" / "explored32.csv"):
+        if (int(r["s0"]), int(r["s1"])) != (16, 15) or int(r["s2"]) not in s2s:
+            continue
+        m0, m1, b = int(r["m0"], 16), int(r["m1"], 16), float(r["bias"])
+        k = key(m0, m1)
+        if k not in best or b < best[k][0]:
+            best[k] = (b, m0, m1)
+    return best
+
+
+def gen_xfer(s2s, seed):
+    rng = random.Random(seed)
+    best = xfer_pairs(s2s)
+    highs = [(rng.getrandbits(16), rng.getrandbits(16)) for _ in range(H)]
+    rows = []
+    for k, (b, m0, m1) in sorted(best.items(), key=lambda kv: kv[1][0]):
+        for h, (h0, h1) in enumerate(highs):
+            rows.append(dict(spec=spec(h0 << 16 | m0 & M16, h1 << 16 | m1 & M16), pair=k, group="xfer", draw=h))
+        rows.append(dict(spec=spec(m0, m1), pair=k, group="xfer", draw="orig"))
+    D.mkdir(parents=True, exist_ok=True)
+    write(D / "stage1.csv", rows)
+    print(f"{len(best)} xfer pairs from 16/15/{s2s}, {len(rows)} specs -> {D / 'stage1.csv'}")
+
+
 def gen():
     n, seed = int(opt("--pairs", 20000)), int(opt("--seed", 1))
+    if opt("--xfer", None):
+        return gen_xfer({int(s) for s in opt("--xfer", None).split(",")}, seed)
     rng = random.Random(seed)
     odd16 = lambda: rng.getrandbits(16) | 1
     known = known_pairs()

@@ -2653,6 +2653,60 @@ continue: the best 16/15/15 cores, and the F53 cores that are good at small
 j, moved to s2 = 12. 17/15/12 was not run. At 17/15/13 and 17/15/14 the
 starts mostly migrated to s0 = 16 (F52).
 
+### F55. Transplant-seeded 16/15/12: `[16 30094ccb 15 2e90b597 12]` = 0.16325 at max |corr| 0.0131 replaces two frontier points, but the transplant screen finds no better starts (exact bias and BIC over 2^32; races are one run per seed)
+
+2026-11-29. Queue `analysis/queue_xfer12.sh`, results in `results/xfer12/`.
+F54's next step: seed 16/15/12 with known cores instead of random ones.
+- **Stage 1** (`native_cores.py gen --xfer 15,14,13,12`, seed 11) took every
+  sign-folded core pair in `explored32.csv` at 16/15/s for s ∈ {15, 14, 13,
+  12}: 5,357 pairs. Each pair got 2 random high halves plus its best known
+  full multipliers (draw `orig`), making 16,071 specs moved to s2 = 12.
+- **Pipeline.** From there it was F54's: 2^22 screen, stage 2 (top 300 × 8
+  fresh high halves), exact bias for 40 finalists, and exact BIC for those
+  plus the three F54 frontier points. Then 24 exact-BIC-constrained races (C =
+  each start's own worst |corr|, shifts free, `--clean-shifts`, seeds 1 and
+  2) and `exact --bic` of all 120 accepted or winning specs.
+- **Cost.** 39 min in all, sharing the GPU with another race queue: 126 moves
+  accepted after an exact check, 68 rejected.
+- **Extra check.** The 40 `orig` draws with the best stage-1 screen were also
+  scored with `exact --bic`. Stage 2 replaces every pair's high halves, so
+  these full specs never reach the finalists otherwise.
+
+Results:
+- **The transplant screen is no better than F54's native one.** The best
+  finalist scored 0.23331 (`[16 0f02d52b 15 c2b9c959 12]`), against 0.24536
+  in F54. The three F54 frontier points were the three lowest-bias starts.
+  The `orig` draws took the top five screen places, but they are F54's own
+  s2 = 12 specs: none of the 40 scores below 0.16994 exactly. A 16/15/15 mixer moved to s2 = 12 with its full multipliers
+  does not compete.
+- **Races from the F54 points moved two of them.**
+  - Seed 2 took `[16 20092ccb 15 2e90b597 12]` (0.16994 / 0.0183) to
+    **`[16 30094ccb 15 2e90b597 12]` = 0.16324632478768444**. Its worst cell
+    is 28 → (20, 29) at **0.0131**, rms ×1000 0.66, and it has no exact pair.
+    The m0 change (bits 13, 14, 28) cut the (8, 20) cell below the race's
+    C = 0.0183, so another cell is now worst.
+  - Seed 1 took `[16 f80cd553 15 9acb1ad9 12]` (0.21526 / 0.0084) to
+    **`[16 f83cd553 15 9acb1ad9 12]` = 0.21218368689902214** at the same
+    0.0084, with worst cell 5 → (8, 20).
+  - `[16 78302aad 15 86521593 12]` again did not move on either seed.
+- **Frontier.** `30094ccb` dominates both `20092ccb` (0.16994 / 0.0183) and
+  `78302aad` (0.19763 / 0.0132). After `[16 e3fd2ab3 15 89b22d37 13]`
+  (0.14911 / 0.0348) the next point is now 0.16325 / 0.0131: dividing max
+  |corr| by 2.7 costs +0.014 bias. The low end is `f83cd553` (0.21218 /
+  0.0084).
+- **Races from transplanted starts** lowered bias by 6–26% (best end
+  `[16 5bf332d3 15 1cb7a8cb 12]` 0.18975 / 0.0233), which is less than
+  F54's 10–40% from native starts. No transplant-started race reached the
+  frontier.
+- **No new sub-0.10704 mixers.** `collect_explored32.py` lists 175 new specs
+  from this run, all at 0.163 or above.
+
+**What it means.** At 16/15/12, picking cores (random, arithmetic or
+transplanted) finds starts near 0.23–0.25 at the 2^22 screen. The gains come
+from races on the few points that are already good, and two of the three F54
+points still moved under one more pair of seeds. More seeds on the current
+frontier points are likely to pay more than a new screen.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
