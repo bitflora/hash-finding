@@ -38,6 +38,8 @@ pub struct Gpu {
     /// [rounds-1], bits = 32 over all 2^32 inputs
     pair: Vec<CudaFunction>,
     sampled: Vec<[CudaFunction; 2]>,
+    /// [rounds-1], sampled at 64 bits
+    sampled64: Vec<CudaFunction>,
     /// [rounds-1][full as usize], exact BIC (bic.rs)
     bic: Vec<[CudaFunction; 2]>,
     prep: CudaFunction,
@@ -62,6 +64,18 @@ fn check(x: &Xmx) -> Result<(), String> {
 pub fn supports(x: &Xmx) -> bool {
     check(x).is_ok()
 }
+
+/// Whether `Gpu::sampled_batch` accepts this mixer: the widths of
+/// `supports`, plus 64 bits (1..=4 rounds).
+pub fn supports_sampled(x: &Xmx) -> bool {
+    supports(x) || (x.bits == 64 && (1..=4).contains(&x.rounds()))
+}
+
+/// Sample positions (summed over candidates) per 64-bit sampled launch:
+/// each input costs about 16x a 32-bit one, so launches stay short.
+const LAUNCH_INPUTS_64: u64 = 1 << 22;
+/// Input bits per thread in the 64-bit sampled kernel (JB64).
+const JB64: u32 = 4;
 
 /// [mask, s0..s4, m0..m3] as the kernels take them.
 fn params(x: &Xmx) -> [u32; 10] {
@@ -99,6 +113,7 @@ impl Gpu {
         let f = |name: String| module.load_function(&name).map_err(err("load function"));
         let mut exact = Vec::new();
         let mut sampled = Vec::new();
+        let mut sampled64 = Vec::new();
         let mut pair = Vec::new();
         let mut bic = Vec::new();
         for r in 1..=4 {
@@ -106,9 +121,10 @@ impl Gpu {
             exact.push([f(format!("exact_r{r}_mask"))?, f(format!("exact_r{r}_full"))?]);
             pair.push(f(format!("exact_pair_r{r}"))?);
             sampled.push([f(format!("sampled_r{r}_mask"))?, f(format!("sampled_r{r}_full"))?]);
+            sampled64.push(f(format!("sampled64_r{r}"))?);
         }
         let prep = f("sample_prep".into())?;
-        Ok(Gpu { stream: ctx.default_stream(), exact, pair, sampled, bic, prep, name })
+        Ok(Gpu { stream: ctx.default_stream(), exact, pair, sampled, sampled64, bic, prep, name })
     }
 
     pub fn name(&self) -> &str {
@@ -199,6 +215,9 @@ impl Gpu {
         assert_eq!(xs.len(), seeds.len());
         let Some(x0) = xs.first() else { return Ok(vec![]) };
         let (bits, rounds) = (x0.bits, x0.rounds());
+        if bits == 64 {
+            return self.sampled_batch64(xs, n, seeds);
+        }
         for x in xs {
             check(x)?;
             if x.bits != bits || x.rounds() != rounds {
@@ -245,6 +264,70 @@ impl Gpu {
             let mut b = s.launch_builder(f);
             b.arg(&bits).arg(&n).arg(&pos0).arg(&span).arg(&params_d).arg(&states).arg(&mut out);
             unsafe { b.launch(cfg) }.map_err(err("launch sampled"))?;
+            pos0 += span;
+        }
+        let bins = s.clone_dtoh(&out).map_err(err("copy"))?;
+        Ok(bins.chunks(nb).map(|c| Counts { bits, n, bins: c.to_vec() }).collect())
+    }
+}
+
+impl Gpu {
+    /// `sampled_batch` at 64 bits: mixer i gets exactly the counts of
+    /// `bias::sampled(f_i, 64, n, seeds[i])`. All mixers must share rounds.
+    fn sampled_batch64(&self, xs: &[Xmx], n: u64, seeds: &[u64]) -> Result<Vec<Counts>, String> {
+        let rounds = xs[0].rounds();
+        for x in xs {
+            if !supports_sampled(x) || x.bits != 64 || x.rounds() != rounds {
+                return Err("sampled_batch64 needs 64-bit mixers with equal rounds (1..=4)".into());
+            }
+        }
+        let nc = xs.len() as u64;
+        let bits = 64u32;
+        if n == 0 {
+            return Ok(xs.iter().map(|_| Counts::new(bits)).collect());
+        }
+        let nb = (bits * bits) as usize;
+        let mut sh: Vec<u32> = Vec::with_capacity(xs.len() * 5);
+        let mut ml: Vec<u64> = Vec::with_capacity(xs.len() * 4);
+        for x in xs {
+            let k = x.kernel();
+            sh.extend_from_slice(&k.s[..5]);
+            ml.extend_from_slice(&k.m[..4]);
+        }
+        let s = &self.stream;
+        let sh_d = s.clone_htod(&sh).map_err(err("copy"))?;
+        let ml_d = s.clone_htod(&ml).map_err(err("copy"))?;
+        let seeds_d = s.clone_htod(seeds).map_err(err("copy"))?;
+        let mut out = s.alloc_zeros::<u64>(nb * xs.len()).map_err(err("alloc"))?;
+        let span_max = ((LAUNCH_INPUTS_64 / nc) / SAMPLE_CHUNK).max(1) * SAMPLE_CHUNK;
+        let total = n.div_ceil(SAMPLE_CHUNK) * SAMPLE_CHUNK;
+        let span_max = span_max.min(total);
+        let mut states = s.alloc_zeros::<u64>((nc * span_max / PER_THREAD * 4) as usize).map_err(err("alloc"))?;
+        let f = &self.sampled64[rounds - 1];
+        let mut pos0 = 0u64;
+        while pos0 < n {
+            let span = span_max.min(total - pos0);
+            let chunks = span / SAMPLE_CHUNK;
+            let pb = 64u32.min(chunks as u32);
+            let cfg = LaunchConfig {
+                grid_dim: (chunks.div_ceil(pb as u64) as u32, nc as u32, 1),
+                block_dim: (pb, 1, 1),
+                shared_mem_bytes: 0,
+            };
+            let mut b = s.launch_builder(&self.prep);
+            b.arg(&seeds_d).arg(&n).arg(&pos0).arg(&span).arg(&mut states);
+            unsafe { b.launch(cfg) }.map_err(err("launch prep"))?;
+
+            let threads = span / PER_THREAD;
+            let block = BLOCK.min(threads as u32);
+            let cfg = LaunchConfig {
+                grid_dim: (threads.div_ceil(block as u64) as u32, bits / JB64, nc as u32),
+                block_dim: (block, 1, 1),
+                shared_mem_bytes: 0,
+            };
+            let mut b = s.launch_builder(f);
+            b.arg(&n).arg(&pos0).arg(&span).arg(&sh_d).arg(&ml_d).arg(&states).arg(&mut out);
+            unsafe { b.launch(cfg) }.map_err(err("launch sampled64"))?;
             pos0 += span;
         }
         let bins = s.clone_dtoh(&out).map_err(err("copy"))?;

@@ -583,3 +583,135 @@ BIC(1, false, bic_r1_mask)
 BIC(2, false, bic_r2_mask)
 BIC(3, false, bic_r3_mask)
 BIC(4, false, bic_r4_mask)
+
+// ---- sampled, 64-bit, batched over candidates ----------------------------------------
+//
+// The same inputs as sampled_* (states from sample_prep; input = next_u64(),
+// the full 64-bit word) and the same Harley-Seal counting with u64 lanes.
+// blockIdx.y picks JB64 input bits. shifts: [cand][5], mults: [cand][4];
+// out: [cand][64 * 64]. Counts equal bias::sampled's bit for bit (tests/gpu.rs).
+
+#define JB64 4
+
+template <int R>
+__device__ __forceinline__ u64 tail64(u64 x, const u32* s, const u64* m) {
+#pragma unroll
+    for (int i = 0; i < R; i++) {
+        if (i > 0) x ^= x >> s[i];
+        x *= m[i];
+    }
+    return x ^ (x >> s[R]);
+}
+
+#define CSA64(h, l, a, b, c)          \
+    {                                 \
+        u64 u_ = (a) ^ (b);           \
+        h = ((a) & (b)) | (u_ & (c)); \
+        l = u_ ^ (c);                 \
+    }
+
+template <int R>
+__device__ void sampled64_body(u64 n, u64 pos0, u64 span, const u32* shifts, const u64* mults, const u64* states,
+                               u64* out) {
+    const u32 cand = blockIdx.z;
+    const u32 s[5] = {shifts[cand * 5 + 0], shifts[cand * 5 + 1], shifts[cand * 5 + 2], shifts[cand * 5 + 3],
+                      shifts[cand * 5 + 4]};
+    const u64 m[4] = {mults[cand * 4 + 0], mults[cand * 4 + 1], mults[cand * 4 + 2], mults[cand * 4 + 3]};
+    const u32 jg = blockIdx.y;
+    __shared__ u32 acc[JB64 * 64];
+    for (u32 i = threadIdx.x; i < JB64 * 64; i += blockDim.x) acc[i] = 0;
+    __syncthreads();
+    const u64 tl = (u64)blockIdx.x * blockDim.x + threadIdx.x;
+    const u64 p0 = pos0 + tl * PER_THREAD;
+    if (tl * PER_THREAD < span && p0 < n) {
+        const u64* st = states + ((u64)cand * (span / PER_THREAD) + tl) * 4;
+        Xo rng{st[0], st[1], st[2], st[3]};
+        const u64 left = n - p0;
+        const u32 valid = left < PER_THREAD ? (u32)left : PER_THREAD;
+        u64 low[JB64][4];
+        u64 pl[JB64][P];
+#pragma unroll
+        for (int jj = 0; jj < JB64; jj++) {
+#pragma unroll
+            for (int q = 0; q < 4; q++) low[jj][q] = 0;
+#pragma unroll
+            for (int q = 0; q < P; q++) pl[jj][q] = 0;
+        }
+        const u32 s0 = s[0];
+        for (int b = 0; b < NB; b++) {
+            u64 ys[G], h0[G], vm[G];
+#pragma unroll
+            for (int g = 0; g < G; g++) {
+                u64 x = xo_next(rng);
+                vm[g] = (u32)(b * G + g) < valid ? ~0ull : 0ull;
+                u64 y = x ^ (x >> s0);
+                ys[g] = y;
+                h0[g] = tail64<R>(y, s, m);
+            }
+#pragma unroll
+            for (int jj = 0; jj < JB64; jj++) {
+                const u32 j = jg * JB64 + jj;
+                const u64 e = (1ull << j) ^ ((1ull << j) >> s0);
+                u64 d[G];
+#pragma unroll
+                for (int g = 0; g < G; g++) d[g] = (h0[g] ^ tail64<R>(ys[g] ^ e, s, m)) & vm[g];
+                u64 ones = low[jj][0], twos = low[jj][1], fours = low[jj][2], eights = low[jj][3];
+                u64 ta, tb, fa, fb, ea, eb, c;
+                CSA64(ta, ones, ones, d[0], d[1]);
+                CSA64(tb, ones, ones, d[2], d[3]);
+                CSA64(fa, twos, twos, ta, tb);
+                CSA64(ta, ones, ones, d[4], d[5]);
+                CSA64(tb, ones, ones, d[6], d[7]);
+                CSA64(fb, twos, twos, ta, tb);
+                CSA64(ea, fours, fours, fa, fb);
+                CSA64(ta, ones, ones, d[8], d[9]);
+                CSA64(tb, ones, ones, d[10], d[11]);
+                CSA64(fa, twos, twos, ta, tb);
+                CSA64(ta, ones, ones, d[12], d[13]);
+                CSA64(tb, ones, ones, d[14], d[15]);
+                CSA64(fb, twos, twos, ta, tb);
+                CSA64(eb, fours, fours, fa, fb);
+                CSA64(c, eights, eights, ea, eb);
+                low[jj][0] = ones;
+                low[jj][1] = twos;
+                low[jj][2] = fours;
+                low[jj][3] = eights;
+#pragma unroll
+                for (int q = 0; q < P; q++) {
+                    u64 tt = pl[jj][q] & c;
+                    pl[jj][q] ^= c;
+                    c = tt;
+                }
+            }
+        }
+#pragma unroll
+        for (int jj = 0; jj < JB64; jj++) {
+            for (u32 k = 0; k < 64; k++) {
+                u32 cnt = 0;
+#pragma unroll
+                for (int q = 0; q < 4; q++) cnt += (u32)((low[jj][q] >> k) & 1ull) << q;
+#pragma unroll
+                for (int q = 0; q < P; q++) cnt += (u32)((pl[jj][q] >> k) & 1ull) << (q + 4);
+                if (cnt) atomicAdd(&acc[jj * 64 + k], cnt);
+            }
+        }
+    }
+    __syncthreads();
+    u64* o = out + (u64)cand * 64 * 64;
+    for (u32 i = threadIdx.x; i < JB64 * 64; i += blockDim.x) {
+        const u32 j = jg * JB64 + i / 64, k = i % 64;
+        if (acc[i]) atomicAdd(&o[j * 64 + k], (u64)acc[i]);
+    }
+}
+
+#define SAMPLED64(R, NAME)                                                                          \
+    extern "C" __global__ void __launch_bounds__(256)                                               \
+        NAME(u64 n, u64 pos0, u64 span, const u32* shifts, const u64* mults, const u64* states,    \
+             u64* out) {                                                                            \
+        sampled64_body<R>(n, pos0, span, shifts, mults, states, out);                               \
+    }
+
+SAMPLED64(1, sampled64_r1)
+SAMPLED64(2, sampled64_r2)
+SAMPLED64(3, sampled64_r3)
+SAMPLED64(4, sampled64_r4)
