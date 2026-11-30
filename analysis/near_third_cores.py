@@ -26,10 +26,14 @@ EXE = ".exe" if os.name == "nt" else ""
 TARGET = ROOT / "harness" / os.environ.get("MIXLAB_TARGET", "target-core") / "release"
 MIXLAB = TARGET / f"mixlab{EXE}"
 SCREEN = TARGET / "examples" / f"screen_list{EXE}"
-D = ROOT / "results" / "near_third"
-CORES = ROOT / "results" / "core_scan" / "16_15_15_j2_below040.csv"
-CUT = 0.3334          # core pairs taken from the scan
-RACE_C = 0.3334       # --max-core-corr for the races
+# Other templates (F53 follow-up): TEMPLATE=16/14/15 CORE_CSV=... OUT=... CUT=... RACE_C=...
+# The elite high parts always come from the best 16/15/15 mixers.
+T = tuple(int(v) for v in os.environ.get("TEMPLATE", "16/15/15").split("/"))
+L0 = min(32, 32 - 2 * T[2] + 1 + T[1])  # m0 core bits of the lowest final-shift cell
+D = ROOT / "results" / os.environ.get("OUT", "near_third")
+CORES = ROOT / "results" / "core_scan" / os.environ.get("CORE_CSV", "16_15_15_j2_below040.csv")
+CUT = float(os.environ.get("CUT", 0.3334))        # core pairs taken from the scan
+RACE_C = float(os.environ.get("RACE_C", 0.3334))  # --max-core-corr for the races
 RANDOM, ELITE = 224, 32
 TOP_PER_CORE = 3
 N_RACE = int(os.environ.get("N_RACE", 24))  # 198 = every core pair (second pass)
@@ -38,7 +42,7 @@ IRONBORN = "[16 21f0aaad 15 735a2d97 15]"
 
 
 def spec(m0, m1):
-    return f"[16 {m0:08x} 15 {m1:08x} 15]"
+    return f"[{T[0]} {m0:08x} {T[1]} {m1:08x} {T[2]}]"
 
 
 def parse(s):
@@ -57,7 +61,7 @@ def elite():
     rows.sort(key=lambda r: float(r["bias"]))
     hi, seen = [], set()
     for r in rows:
-        h = (int(r["m0"], 16) >> 18, int(r["m1"], 16) >> 3)
+        h = (int(r["m0"], 16) >> L0, int(r["m1"], 16) >> 3)
         if h not in seen:
             seen.add(h)
             hi.append(h)
@@ -71,10 +75,10 @@ def gen():
     hi = elite()
     rows = []
     for a, b, mx in cores():
-        draws = [(rng.getrandbits(14), rng.getrandbits(29), "random") for _ in range(RANDOM)]
+        draws = [(rng.getrandbits(32 - L0), rng.getrandbits(29), "random") for _ in range(RANDOM)]
         draws += [(h0, h1, "elite") for h0, h1 in hi]
         for h0, h1, g in draws:
-            rows.append((spec((h0 << 18) | a, (h1 << 3) | b), f"{a:x}/{b:x}", g, mx))
+            rows.append((spec((h0 << L0) | a, (h1 << 3) | b), f"{a:x}/{b:x}", g, mx))
     D.mkdir(parents=True, exist_ok=True)
     with open(D / "stage1.csv", "w", newline="") as f:
         w = csv.writer(f)
@@ -98,7 +102,8 @@ def screened():
 def exact():
     by = screened()
     picks = sorted(s for v in by.values() for _, s in sorted(v)[:TOP_PER_CORE])
-    (D / "finalists.txt").write_text("\n".join(picks + [IRONBORN]) + "\n")
+    extra = [IRONBORN] if T == (16, 15, 15) else []
+    (D / "finalists.txt").write_text("\n".join(picks + extra) + "\n")
     subprocess.run([str(MIXLAB), "exact", "--bits", "32", "--list", str(D / "finalists.txt"),
                     "--out", str(D / "exact.csv")], check=True)
 
@@ -112,11 +117,11 @@ def starts():
     best = {}
     for s, b in ex.items():
         a, m = parse(s)
-        k = (a & 0x3FFFF, m & 7)
+        k = (a & ((1 << L0) - 1), m & 7)
         if k not in best or b < best[k][0]:
             best[k] = (b, s)
     top = sorted(best.values())[:N_RACE]
-    if IRONBORN not in [s for _, s in top]:
+    if T == (16, 15, 15) and IRONBORN not in [s for _, s in top]:
         top.append((ex.get(IRONBORN, 0.10704308166917044), IRONBORN))
     return top
 
@@ -142,7 +147,7 @@ def races():
                 f.write(f"{time.strftime('%F %T')} {name} start {s} ({bias:.5f}) -> {best} [{time.time() - t:.0f}s]\n")
 
 
-SPEC = re.compile(r"\[16 [0-9a-f]{8} 15 [0-9a-f]{8} 15\]")
+SPEC = re.compile(r"\[\d+ [0-9a-f]{8} \d+ [0-9a-f]{8} \d+\]")
 
 
 def race_specs():
