@@ -262,7 +262,8 @@ race and trace sampling, which batches all live candidates of a round into
 one set of launches and generates the same xoshiro256** inputs as
 `bias::sampled` on the GPU. This covers 8–32 bits and 64 bits (`sampled64_r*`,
 u64 lanes), 1–4 rounds; other mixers stay on the CPU. `mixlab sample --list`
-scores a batch of specs this way, all on the same inputs. Search's successive-halving sampling also stays on
+scores a batch of specs this way, all on the same inputs. `mixlab feed` streams
+a mixer's output (32 or 64 bits, RRC-style inputs) for PractRand. Search's successive-halving sampling also stays on
 the CPU, because it uses a different, unchunked input stream. The switch
 lives in `exact.rs`.
 

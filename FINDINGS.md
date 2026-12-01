@@ -3347,6 +3347,54 @@ seed), so F61's free arms are an equal-budget control.
   so its 8 high-half draws are F43's and F61's; one of them (0f02/c2b9) gave
   both F43's c0 start and F61's record start.
 
+### F60. PractRand and the F57 scorecard on the 64-bit frontier: ed28 and c94e pass four of five streams to 4 GiB; every 2-round mixer fails BRank on the bit-reversed counter at 1-2 MiB (PractRand to 4 GiB, one run per stream; scorecard at F57's pilot settings)
+
+2026-12-01. `results/practrand64/` (PractRand 0.96, `stdin64`, five
+streams), `results/scorecard64/` (`mixlab metrics --bits 64 --kctr 22
+--nrand p22 --ntwo p20 --nbic p20`). The PractRand stream is the new
+`mixlab feed` (`tests/feed.rs`; byte-identical to `practrand_feed.c` at 32
+bits), driven by `analysis/run_practrand.py --bits 64`.
+
+| Mixer | Bias | Ctr / Rot / Rev / Compl / Weyl: first FAIL (log2 bytes) | FAIL rows at 4 GiB | Scorecard |
+|---|---:|---|---:|---|
+| ed28 | 0.00065 | - / - / 20 / - / - | 19 | all ≈ 1; BIC rms z 1.40, worst 0.116 |
+| 23bc | 0.00070 | 25 / 25 / 20 / 25 / - | 29 | all ≈ 1; BIC worst 0.030 |
+| c94e | 0.00082 | - / - / 20 / - / - | 20 | all ≈ 1; BIC worst 0.023 |
+| fmix64's m at 32/28/27 | 0.00117 | 21 / 21 / 20 / 21 / - | 33 | all ≈ 1; BIC worst 0.016 |
+| Kagstrom's m at 32/30/30 | 0.00092 | - / - / 21 / - / - | 1 | all ≈ 1; BIC rms z 4.1, worst 0.49 |
+| SplitMix64 | 0.00158 | 26 / 26 / 20 / 26 / - | 19 | BIC rms z 13.4, worst 1.0 (forced) |
+| moremur | 0.0130 | - / 30 / 20 / - / - | 34 | rev counter 18.6 |
+| fmix64 | 0.0190 | 25 / 31 / 21 / 25 / - | 11 | rev 1.55, adj2 1.12, two-bit worst 5.4, BIC 0.96 |
+
+- **The bit-reversed counter breaks every two-round 64-bit mixer.** All
+  eight fail `BRank(12)` at 1-2 MiB, and all but Kagstrom's also fail
+  low-bit folded tests (`[Low1/64]`, `[Low4/64]` FPF, Gap-16, DC6, BCFN).
+  Over the first 2^29 outputs only the top 29 input bits vary, and two
+  rounds leave GF(2)-linear structure that the rank test finds. This
+  matches Evensen's RRC results for this shape. It does not rank the new
+  mixers against the published ones: SplitMix64 and moremur fail the
+  same way.
+- **On the other four streams the new frontier does better than the
+  published mixers.** ed28 and c94e have no FAIL to 4 GiB on counter,
+  rotated, complemented and Weyl. SplitMix64 fails BRank on three of those
+  streams from 64 MiB, fmix64 from 32 MiB (plus Gap-16), and moremur on
+  the rotated counter at 1 GiB. 23bc and fmix64's multipliers at 32/28/27
+  fail BRank on the plain-counter streams (from 32 MiB and 2 MiB), so the
+  BIC-lean frontier point is not the PractRand-best one.
+- **The scorecard sees none of this.** At F57's settings all five
+  frontier mixers are at noise (≈ 1) on counter, bit-reversed counter,
+  high counter, adj2, add, sac and two-bit flips. Only BIC separates them.
+  The scorecard's bit-reversed metric (avalanche of a reversed counter)
+  still catches moremur (18.6) but not the rank defect.
+- **Kagstrom's multipliers at 32/30/30** have the fewest FAIL rows (one
+  BRank on the reversed counter) despite a 0.49 BIC pair. PractRand at
+  4 GiB and BIC measure different things here.
+
+**Limits.** One PractRand run per stream to 4 GiB. FAIL counts are
+correlated rows, not independent tests. The reversed-counter result is a
+floor for the whole two-round family, so comparisons rest on the other four
+streams; longer runs (2^36+) are needed to order ed28 and c94e.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
