@@ -1,4 +1,4 @@
-# PractRand comparison of 64-bit mixers (FINDINGS F60)
+# PractRand comparison of 64-bit mixers (FINDINGS F63)
 
 PractRand 0.96, `stdin64`, standard core battery and foldings, run
 2026-12-01 from 1 MiB to 4 GiB. The stream is `mixlab feed --bits 64`

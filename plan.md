@@ -522,6 +522,8 @@ with `mixlab eval --exact`.
 - 2026-11-25: shift-forced exact pairs at 64 bits (FINDINGS F58): 12 of 14 Stafford mixers (incl. Mix13 = SplitMix64) and XXH64_avalanche are forced, confirmed by BIC; fmix64, Lea64, Mix02, Mix05 sit 1 bit inside the boundary with |corr| 0.25-0.96. Next: BIC worst |corr| vs slack on random multipliers.
 - 2026-11-29: `64bit` merged into main (64-bit findings renumbered F56-F58). GPU 64-bit sampling (`sampled64_r*`, ~2^32 inputs/s) and `mixlab sample --list`.
 - 2026-11-30: 64-bit two-round search (FINDINGS F59): races stall at the sampling floor; a transplant screen shows the template matters most (s0 32, s1 27-28, s2 27-28); random multipliers there reach bias 0.00065 (BIC 0.116) and 0.00070 (BIC 0.030) at 2^40, vs moremur 0.0130 and SplitMix64 0.00158. Next: PractRand and the F57 scorecard on the frontier; a BIC-aware objective.
+- 2026-12-01: PractRand (F63): every two-round 64-bit mixer fails BRank on the bit-reversed counter at 1-2 MiB; ed28/c94e are clean to 4 GiB on the other four streams, SplitMix64/fmix64 are not. The F57 scorecard is at noise for the whole frontier.
+- 2026-12-01: 64-bit cores (F64): the low 32 bits fix the bias floor and the worst BIC pair; core NAF weight predicts quality (rho -0.60). A designed-core search (NAF >= 13, +-3 mod 8) finds `[32 029da1728ce6d4b3 28 c6a870c3a6ac8a33 27]` = 0.000570 at 2^42, BIC 0.021, the new 64-bit best.
 
 ## 2026-11-24: new core search (F27)
 - Screened 516 previously unscored sign-folded low-16-bit core pairs plus
