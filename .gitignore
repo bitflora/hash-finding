@@ -30,3 +30,7 @@ results/basins_2026_11_30/screen1.csv
 results/basins_2026_11_30/stage1.csv
 results/rule_cores_2026_11_30/screen1.csv
 results/rule_cores_2026_11_30/stage1.csv
+results/core64/search/s1_p28.csv
+results/core64/search/d1_p28.csv
+results/core64/search/s1_specs.txt
+results/core64/search/d1_specs.txt

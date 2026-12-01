@@ -45,28 +45,38 @@ Avalanche bias: **0.019134091125396723**
 
 
 ## Current best two-round 64-bit hash
-`[32 ed28512f362b0ab5 28 7a62d6b836947145 28]`
+`[32 029da1728ce6d4b3 28 c6a870c3a6ac8a33 27]`
 
-`x ^= x >> 32; x *= 0xed28512f362b0ab5; x ^= x >> 28; x *= 0x7a62d6b836947145; x ^= x >> 28`.
+`x ^= x >> 32; x *= 0x029da1728ce6d4b3; x ^= x >> 28; x *= 0xc6a870c3a6ac8a33; x ^= x >> 27`.
 
-Avalanche bias: **0.000644** (sampled, 2^42 inputs: debiased mean square
-4.15e-13 ± 0.11e-13; 0.000652 at 2^40; FINDINGS F59)
+Avalanche bias: **0.000570** (sampled, 2^42 inputs: debiased mean square
+3.25e-13 ± 0.10e-13; 0.000556 at 2^40; FINDINGS F64)
 
-At 64 bits the bias can only be sampled. Every score here uses 2^40 random
-inputs, scored on the GPU (`mixlab sample --bits 64 --samples p40`), so the
-standard error is about 5% of the mean square. No mixer below has a
-shift-forced output pair (F58). Lower worst-pair correlation costs a little
-bias:
+Its worst output-bit pair has |corr| 0.021 (BIC at 2^20), it has no
+shift-forced pair (F58), and PractRand finds no FAIL to 4 GiB on the
+counter, rotated, complemented and Weyl streams. Like every two-round 64-bit
+mixer tested, it fails BRank on the bit-reversed counter at 1 MiB (F63).
+It came from a search over low 32-bit "cores", which at 64 bits fix both
+the bias floor and the worst BIC pair (F64).
+
+At 64 bits the bias can only be sampled. Scores here use 2^40 (or 2^42)
+random inputs on the GPU (`mixlab sample --bits 64 --samples p40`), a
+standard error of about 5% (2.5%) of the mean square.
 
 | Mixer | Bias (2^40) | Max \|corr\| (BIC 2^20) |
 |---|---:|---:|
-| `[32 ed28512f362b0ab5 28 7a62d6b836947145 28]` | 0.00065 | 0.116 |
-| `[32 23bc9bca8db54b53 28 fe375f5ae4b95717 27]` | 0.00070 (0.00072 at 2^42) | 0.030 |
-| `[32 c94eec5ca1662659 27 6fb88d3dc4d5c9db 27]` | 0.00082 | 0.023 |
+| `[32 029da1728ce6d4b3 28 c6a870c3a6ac8a33 27]` (best) | 0.00056 (0.00057 at 2^42) | 0.021 |
+| `[32 413251bf7e55a2a5 28 97bed43899454723 28]` | 0.00059 | 0.074 |
+| `[32 a03cd8427494b58d 28 6caaec433cba5365 27]` | 0.00062 (0.00067 at 2^42) | 0.027 |
+| `[32 ed28512f362b0ab5 28 7a62d6b836947145 28]` (F59) | 0.00065 (0.00064 at 2^42) | 0.116 |
+| `[32 23bc9bca8db54b53 28 fe375f5ae4b95717 27]` (F59) | 0.00070 (0.00072 at 2^42) | 0.030 |
+| `[32 c94eec5ca1662659 27 6fb88d3dc4d5c9db 27]` (F59) | 0.00082 | 0.023 |
 | `[32 ff51afd7ed558ccd 28 c4ceb9fe1a85ec53 27]` (fmix64's multipliers) | 0.00117 | 0.016 |
 | SplitMix64 / Stafford Mix13 `[30 bf58476d1ce4e5b9 27 94d049bb133111eb 31]` | 0.00158 | 1.0 (forced pair) |
 | moremur `[27 3c79ac492ba7b653 33 1c69b3f74ac4ae35 27]` | 0.0130 | 0.036 |
 | MurmurHash3 fmix64 `[33 ff51afd7ed558ccd 33 c4ceb9fe1a85ec53 33]` | 0.0190 | 0.96 |
+
+[PractRand results](results/practrand64/README.md).
 
 
 ## Current best 16-bit hash

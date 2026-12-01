@@ -3347,7 +3347,7 @@ seed), so F61's free arms are an equal-budget control.
   so its 8 high-half draws are F43's and F61's; one of them (0f02/c2b9) gave
   both F43's c0 start and F61's record start.
 
-### F60. PractRand and the F57 scorecard on the 64-bit frontier: ed28 and c94e pass four of five streams to 4 GiB; every 2-round mixer fails BRank on the bit-reversed counter at 1-2 MiB (PractRand to 4 GiB, one run per stream; scorecard at F57's pilot settings)
+### F63. PractRand and the F57 scorecard on the 64-bit frontier: ed28 and c94e pass four of five streams to 4 GiB; every 2-round mixer fails BRank on the bit-reversed counter at 1-2 MiB (PractRand to 4 GiB, one run per stream; scorecard at F57's pilot settings)
 
 2026-12-01. `results/practrand64/` (PractRand 0.96, `stdin64`, five
 streams), `results/scorecard64/` (`mixlab metrics --bits 64 --kctr 22
@@ -3394,6 +3394,101 @@ bits), driven by `analysis/run_practrand.py --bits 64`.
 correlated rows, not independent tests. The reversed-counter result is a
 floor for the whole two-round family, so comparisons rest on the other four
 streams; longer runs (2^36+) are needed to order ed28 and c94e.
+
+### F64. At 64 bits the low 32-bit core sets both the bias floor and the worst BIC pair; a core search on 32/28/27-28 (sampled bias to 2^40; BIC at 2^18-2^20)
+
+2026-12-01. `analysis/core64.py`, `results/core64/`.
+
+**Core controls (paired, as F16).** Seven cores (the low 32 bits of both
+multipliers) keep their shifts: ed28, 23bc, c94e, d079, 2274, fmix64's m
+at 32/28/27, moremur's m at 32/28/27. Seven random cores go on 32/28/27.
+Every core gets the **same** 16 random high-half pairs (224 specs, bias at
+2^35, BIC at 2^18).
+
+| core | ms median (16 highs) | min | max | BIC worst \|corr\| median (min-max) |
+|---|---:|---:|---:|---|
+| ed28 | 9.2e-13 | < 0 | 1.0e-11 | 0.116 (0.113-0.120) |
+| 23bc | 9.0e-13 | < 0 | 3.6e-12 | 0.031 (0.029-0.034) |
+| c94e | 9.2e-13 | 1.6e-13 | 6.8e-12 | 0.020 (0.018-0.043) |
+| d079 | 2.6e-12 | < 0 | 4.0e-11 | 0.031 (0.027-0.033) |
+| 2274 | 2.4e-12 | 7.6e-13 | 1.3e-10 | 0.024 (0.021-0.035) |
+| fmix64 m | 2.2e-12 | 3.9e-13 | 2.4e-11 | 0.018 (0.015-0.027) |
+| moremur m | 1.7e-10 | 1.5e-10 | 6.0e-10 | 0.036 (0.034-0.040) |
+| 7 random | 1.4e-11 to 2.4e-7 | 6.1e-12 to 2.35e-7 | | 0.031 to 0.480 |
+
+(sd of ms at 2^35 is about 6e-13 near zero.)
+
+- **Bias has a core floor.** A bad core cannot be rescued by its high
+  halves: moremur's core never goes below 1.5e-10 and random3's never below
+  2.35e-7. Good cores give medians around 1e-12 with any high half, 10-10^5x
+  below random cores. This is a much stronger core effect than at 32 bits
+  (F16, where a good core with random highs was 2-3x worse than its source).
+- **The worst BIC pair is fixed by the core.** Within a core the worst
+  |corr| varies by about ±0.005 over 16 high halves, about the BIC noise at
+  2^18; between random cores it ranges 0.03-0.48. The cell is always a
+  lowest final-shift pair (j, j + s2) with j ≥ 64 − 2·s2. By the
+  `corescan.rs` argument such a cell depends only on m0 mod 2^(j+1+s1) and
+  m1 mod 2^(j+1): at 32/28/27 the cell (10, 37) needs the low 39 bits of m0
+  and the low 11 of m1. The 32-bit core holds all of m1's and all but 7 of
+  m0's, and the data show those 7 bits barely move it.
+
+**What predicts a good core.** Stage 1 below scored 30,000 random cores
+(one random high half each, 2^28). Over all of them, Spearman ρ between
+ms and the NAF weight of the 32-bit core is −0.60 for m0 and −0.41 for m1.
+Plain popcount is ≈ 0, and the NAF weight of 3·m (F56's sparse multiples)
+is −0.03 to −0.08. m ≡ ±3 mod 8 passes the first cut 21% of the time
+against 14% for ±1 (F56 saw the same preference at 32 bits). Pass rate
+(ms < 1 sd at 2^28) by NAF weight of both core halves:
+
+| NAF(m0 core) \ NAF(m1 core) | ≤ 9 | 10-11 | 12-13 | 14-15 |
+|---|---:|---:|---:|---:|
+| ≤ 9 | 0% | 0% | 0% | 0% |
+| 10-11 | 0% | 3% | 9% | 11% |
+| 12-13 | 2% | 16% | 37% | 44% |
+| 14-15 | 11% | 44% | 66% | 70% |
+
+(A random odd 32-bit number has NAF weight about 10.7; the maximum is 16.)
+
+**Core search** (`results/core64/search/`). Two arms on 32/28/27 and
+32/28/28:
+- random cores: 30,000 (20,000 / 10,000), 16-20% pass stage 1;
+- designed cores: 20,000 (15,000 / 5,000) with NAF ≥ 13 in both halves and
+  both ≡ ±3 mod 8, 57-61% pass.
+
+Funnel, each pass with fresh high halves and fresh inputs: 2^28 (8,364
+cores below zero), 2^30 one high (top 300; 249 designed), 2^33 three highs
+plus core BIC at 2^18 (64 of 300 below 0.03), 2^34 with 16 highs for 21
+cores, the best two specs of the top 10 cores at 2^37, the top five at
+2^40, two at 2^42.
+
+| Mixer | core median ms (16 highs, 2^34) | Bias at 2^40 | 2^42 | BIC worst (2^20) |
+|---|---:|---:|---:|---:|
+| `[32 029da1728ce6d4b3 28 c6a870c3a6ac8a33 27]` | 1.0e-12 | **0.000556** (3.09e-13 ± 0.26e-13) | **0.000570** (3.25e-13 ± 0.10e-13) | 0.021 |
+| `[32 413251bf7e55a2a5 28 97bed43899454723 28]` | 1.5e-12 | 0.000589 (3.47e-13) | | 0.074 |
+| `[32 a03cd8427494b58d 28 6caaec433cba5365 27]` | 1.5e-12 | 0.000619 (3.83e-13) | 0.000665 (4.42e-13 ± 0.11e-13) | 0.027 |
+| `[32 632808376d49cd4d 28 fc596c1ac1753115 27]` | 5.9e-13 | 0.000726 (5.27e-13) | | 0.026 |
+| `[32 f6679ae67494b58d 28 55a6c5703cba5365 27]` | 1.5e-12 | 0.000784 (6.15e-13) | | 0.026 |
+| previous best ed28 (F59) | 9.2e-13 | 0.000652 (4.25e-13) | 0.000644 (4.15e-13 ± 0.11e-13) | 0.116 |
+
+- **New best, on both axes.** `029da172...` is 6 sd below ed28 at 2^42
+  with a fifth of its worst BIC pair. The 12 best cores at the 2^34 pass
+  all came from the designed arm (5 of the 21 there were random).
+- The core medians of the best new cores (0.6-1.5e-12) match the best
+  known ones (ed28, 23bc, c94e ≈ 0.9e-12 in the controls). The gain is
+  from searching many low-BIC cores and then many high halves for the
+  best of them: the core fixes the BIC pair, so the high-half search can
+  chase bias alone.
+- PractRand to 4 GiB (`results/core64/practrand/`): all three finalists are
+  clean on counter, rotated, complemented and Weyl streams and fail BRank
+  on the reversed counter from 1 MiB (18, 10 and 20 FAIL rows; ed28 19).
+  The F57 scorecard (`results/core64/scorecard.csv`) is at noise on every
+  metric; BIC rms z 1.02, 1.03, 1.28.
+
+**Limits.** Sampled bias; the 2^40/2^42 passes use fresh inputs but the
+finalists were picked from many, and they do regress: `a03cd842...` went
+from 3.83e-13 at 2^40 to 4.42e-13 at 2^42 (about 2 sd), behind ed28. Only
+`029da172...` is confirmed below ed28 at 2^42. The NAF effect is a correlation on one template family. Each core
+search arm is one seed. Core BIC was taken at 2^18 on one spec per core.
 
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
