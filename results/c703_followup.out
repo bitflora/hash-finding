@@ -1,0 +1,29 @@
+[2026-11-30 15:59:02] climb
+scored 1 configs  [0.4s]
+[2026-11-30 15:59:03] start [16 c7032ab3 15 c2b5cb29 15] 0.09765711528790133
+scored 153 configs  [24.2s]
+[2026-11-30 16:02:15] step 1: best neighbour [16 c7032ab3 15 62b5cb29 15] 0.09751265428246629 (153 exact)
+scored 274 configs  [43.3s]
+[2026-11-30 16:06:04] step 2: best neighbour [16 c7032ab3 15 6e35cb29 15] 0.09756743489097036 (274 exact)
+[2026-11-30 16:06:04] end [16 c7032ab3 15 62b5cb29 15] 0.09751265428246629
+[2026-11-30 16:06:04] top bytes of [16 c7032ab3 15 62b5cb29 15]
+scored 256 configs  [40.4s]
+scored 256 configs  [39.9s]
+base [16 c7032ab3 15 62b5cb29 15]  (m0 top byte c7) bias 0.09751265428246629
+base rank 1/256; below base: 0
+top 20:
+  c7  [16 c7032ab3 15 62b5cb29 15]  0.09751265428246629  (0 flips from base)
+  d9  [16 d9032ab3 15 62b5cb29 15]  0.10225066082688876  (4 flips from base)
+  b1  [16 b1032ab3 15 62b5cb29 15]  0.10254598957555552  (5 flips from base)
+  b7  [16 b7032ab3 15 62b5cb29 15]  0.10271920506107504  (3 flips from base)
+  37  [16 37032ab3 15 62b5cb29 15]  0.10324008536002732  (4 flips from base)
+base [16 c7032ab3 15 62b5cb29 15]  (m1 top byte 62) bias 0.09751265428246629
+base rank 5/256; below base: 4
+top 20:
+  3c  [16 c7032ab3 15 3cb5cb29 15]  0.09608329616085375  (5 flips from base)
+  bc  [16 c7032ab3 15 bcb5cb29 15]  0.09700344354259932  (6 flips from base)
+  7c  [16 c7032ab3 15 7cb5cb29 15]  0.09727106048655537  (4 flips from base)
+  fc  [16 c7032ab3 15 fcb5cb29 15]  0.0973106490658266  (5 flips from base)
+  62  [16 c7032ab3 15 62b5cb29 15]  0.09751265428246629  (0 flips from base)
+[2026-11-30 16:37:36] seed-2 races done
+[2026-11-30 16:37:36] queue done

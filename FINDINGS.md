@@ -3184,6 +3184,93 @@ only after a second round. A next run could race the moved ends again
 until a round moves nothing, from more F52/F54 map points per template.
 That would likely reach the same kind of local optima again.
 
+### F61. A basin search beats the record: `[16 c7032ab3 15 2e35cb29 15]` = 0.09601662154314489 (exact, GPU and CPU agree); no new basin, the winner is in F43's 2ab3/34d7 family (races are one run per seed)
+
+2026-11-30. `analysis/basin_search.py`, queues
+`analysis/queue_basins_20261130.sh`, `queue_c703_followup.sh` and
+`queue_c703_followup2.sh`. Results are in `results/basins_2026_11_30/`
+and `results/c703_followup/`.
+
+**Basin search (2 h).** This is F43's unseen-core sweep at 16/15/15 with a
+new seed and two race arms.
+- **Screen.** `native_cores.py gen --seed 13` built 100,000 random and
+  1,598 arithmetic core pairs absent from `explored32.csv`, plus 30
+  controls. Each had 2 high halves at 2^22 (19 min). Stage 2 took the top
+  1,000 pairs × 8 draws, then exact bias for the best extension of the top
+  300 plus 5 controls.
+- **Races.** Every start was raced twice, seed 1, `--fix-shifts`, F18
+  budget:
+  - **free:** F43's arm.
+  - **pinned:** `--fix-low-bits 12`, which keeps the start's low 12 bits of
+    both multipliers. The aim was to stop F43's drift back to known basins.
+- **Novelty.** Novelty is the bit distance of the folded low-16 core pair
+  from the 65 known core pairs with a 16/15/15 mixer below 0.115. Those
+  pairs were frozen before the run in `known_cores.csv`.
+- **Seed 2.** A second free race from every start (seed 2) followed.
+
+| arm | races | 1% | 10% | 50% | < 0.10704 | best winner ≥ 6 bits from a known core |
+|---|---:|---:|---:|---:|---:|---:|
+| free | 305 | 0.11036 | 0.12089 | 0.13902 | 1 | 0.10883 |
+| free, seed 2 | 305 | 0.11154 | 0.12242 | 0.13877 | 2 | 0.11154 |
+| pinned | 305 | 0.11599 | 0.13421 | 0.15442 | 2 | 0.11599 |
+
+- **Pinning does not find better new basins.** The pinned winners are worse
+  at every quantile. The best pinned winners below 0.10704 sit on known
+  cores (`02fccd35/0b5a3597` 0.10512, `230734cb/749a3597` 0.10594). The best
+  far-from-known winner of any arm is the free arm's
+  `[16 0dc3b335 15 12e9b459 15]` at 0.10883, 6 bits from a known pair.
+  Holding a random core's low bits keeps the race in a basin that is
+  usually poor, which agrees with F43 and F48.
+- **Most cores still drift.** 283 of 305 free races changed the low-16
+  core, as in F43.
+
+**The new best.** Free race `free_r069` started from the random,
+unseen-core `[16 0f022a53 15 c2b94b29 15]` (exact 0.2255, 4 bits from a
+known pair). In 19 iterations and 32 s it reached
+`[16 c7032ab3 15 c2b5cb29 15]` = 0.09766, below F30's record. Its last
+three moves were bit 5 of m0's core (`2ad3` → `2ab3`: 0.1210 → 0.1109),
+then m1 bit 18 (0.1032), then m1 bit 20 (0.0977).
+- **F45 follow-up.**
+  - An iterated radius-3 climb (`family_followup/climb.sh`) went to
+    `…62b5cb29` 0.09751 and then stopped.
+  - The exact m1 top-byte sweep found `3cb5cb29` at **0.09608**, 5 bits
+    away, which the climb's move set could not reach.
+  - A second climb found `2e35cb29` at **0.09601662154314489**. A further
+    climb and both top-byte sweeps found nothing better, so it is a radius-3
+    optimum and best in each top byte.
+  - Two copies of the cycle script ran at once by mistake. They used the
+    same seeds and wrote identical results.
+- **Exact checks.** 0.09601662154314489 on the GPU and on the CPU (`eval
+  --exact --cpu`). Exact BIC: worst cell 13 → (2, 17) at −0.627, rms ×1000
+  17.8, no exact pair. The old record's worst cell is 0.603 at rms 11.3, so
+  the new best is slightly more correlated.
+
+| | spec | exact bias | max \|corr\| |
+|---|---|---:|---:|
+| **new best** | `[16 c7032ab3 15 2e35cb29 15]` | **0.09601662154314489** | 0.6266 |
+| race end | `[16 c7032ab3 15 c2b5cb29 15]` | 0.09765711528790133 | 0.6266 |
+| F30 | `[16 4b0332d3 15 549a3597 15]` | 0.09873011186879989 | 0.6029 |
+
+**Where it sits.** The folded core pair 2ab3/34d7 is F43's
+`[16 1f00d54d 15 22b5cb29 15]` (0.10683): m0 `d54d` is the negation of
+`2ab3`, and m1 shares the low 20 bits `5cb29`. F60's race from that mixer
+(seeds 901-903) and F43's own race never left 0.10683. The new best's m0
+high half `c703` is next to the F29/F30 record's `cb03`/`4b03`, so the
+winner pairs an F30-like m0 top with an F43 core. **This is a new best in a
+known family, not a new basin.** It took one lucky race from a random start
+plus 3 local steps (about 45 min). That supports F43's "many short races
+from diverse starts": the 2ab3/34d7 family had been raced from its own
+winner with 4 seeds without getting below 0.1068.
+
+- **Sub-0.10704 mixers: 562 new.** `collect_explored32.py` now lists
+  41,482 specs, 11,983 more than at F60, mostly race incumbents and
+  radius-3 neighbours. 29 specs are below F30's 0.09873, all in the c703
+  family.
+- **Limits.** One race per start per seed. The climb uses racing verdicts
+  for the roughly 50,000 worse neighbours per step (F13 drop rate), and the
+  climb and top-byte results are exact. The joint top-byte sweep (F32) and
+  PractRand have not been run on the new best.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
