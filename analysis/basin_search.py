@@ -20,7 +20,7 @@ Usage (repository root):
   python analysis/basin_search.py races   [--workers 3] [--top 300] [--arms free,pinned] [--seed 1]
       seed 1 races are named <arm>_r<k>, other seeds <arm>_s<seed>_r<k>
   python analysis/basin_search.py summary
-State: results/basins_2026_11_30/ (resumable: a race with a 'best' line is skipped).
+State: results/<--dir>/, default basins_2026_11_30 (resumable: a race with a 'best' line is skipped).
 """
 import csv, os, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -29,13 +29,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EXE = ".exe" if os.name == "nt" else ""
 MIXLAB = Path(os.environ.get("MIXLAB", ROOT / "harness" / "target" / "racebin" / f"mixlab{EXE}"))
-D = ROOT / "results" / "basins_2026_11_30"
 M16 = 0xFFFF
 ARMS = {"free": [], "pinned": ["--fix-low-bits", "12"]}
 
 
 def opt(name, default):
     return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
+
+
+D = ROOT / "results" / opt("--dir", "basins_2026_11_30")
 
 
 def fold(c):

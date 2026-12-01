@@ -1,0 +1,46 @@
+7929 families at 16/15/15, 41 with best < 0.11, 16 basins (single linkage, folded core distance <= 4)
+
+basin best 0.09602 [16 c7032ab3 15 2e35cb29 15]  families 21, specs 7748, m0 high halves 21
+   2ab3/34d7 0.09602 [16 c7032ab3 15 2e35cb29 15] n=1661 m0 ±3 3*m0 w4, m1 ±1 5*m1 w5, scan 0.3336181640625
+   32d3/3597 0.09873 [16 4b0332d3 15 549a3597 15] n=2475 m0 ±3 5*m0 w3, m1 ±1 5*m1 w5, scan 0.3970947265625
+   2acb/35a7 0.10003 [16 21012acb 15 549635a7 15] n=1045 m0 ±3 3*m0 w4, m1 ±1 5*m1 w5, scan 0.3343505859375
+   32d3/34d9 0.10250 [16 df0332d3 15 9129cb27 15] n=732 m0 ±3 5*m0 w3, m1 ±1 5*m1 w4, scan 0.3970947265625
+   2ab3/3657 0.10394 [16 e63f2ab3 15 7291c9a9 15] n=505 m0 ±3 3*m0 w4, m1 ±1 5*m1 w5, scan 0.3336181640625
+   32cb/3597 0.10447 [16 02fccd35 15 b15a3597 15] n=54 m0 ±3 5*m0 w3, m1 ±1 5*m1 w5, scan 0.3968505859375
+   32cb/34d7 0.10477 [16 54fccd35 15 535a34d7 15] n=9 m0 ±3 5*m0 w3, m1 ±1 5*m1 w5, scan 0.3968505859375
+   32d3/34d7 0.10519 [16 e10332d3 15 84ca34d7 15] n=22 m0 ±3 5*m0 w3, m1 ±1 5*m1 w5, scan 0.3970947265625
+basin best 0.10018 [16 87c0cab5 15 62b9ad19 15]  families 1, specs 1056, m0 high halves 1
+   354b/52e7 0.10018 [16 87c0cab5 15 62b9ad19 15] n=1056 m0 ±3 3*m0 w4, m1 ±1 7*m1 w5, scan >0.40
+basin best 0.10053 [16 df0332d3 15 b159b597 15]  families 1, specs 40, m0 high halves 1
+   32d3/4a69 0.10053 [16 df0332d3 15 b159b597 15] n=40 m0 ±3 5*m0 w3, m1 ±1 7*m1 w4, scan 0.3970947265625
+basin best 0.10207 [16 9c013335 15 335a2d97 15]  families 3, specs 131, m0 high halves 3
+   3335/2d97 0.10207 [16 9c013335 15 335a2d97 15] n=108 m0 ±3 5*m0 w2, m1 ±1 7*m1 w4, scan >0.40
+   3535/34d7 0.10556 [16 8f013535 15 f35a34d7 15] n=7 m0 ±3 5*m0 w4, m1 ±1 5*m1 w5, scan >0.40
+   3535/2d97 0.10848 [16 9d033535 15 d35a2d97 15] n=16 m0 ±3 5*m0 w4, m1 ±1 7*m1 w4, scan >0.40
+basin best 0.10450 [16 4f0fb2d3 15 ad1a3597 15]  families 1, specs 78, m0 high halves 1
+   4d2d/3597 0.10450 [16 4f0fb2d3 15 ad1a3597 15] n=78 m0 ±3 5*m0 w4, m1 ±1 5*m1 w5, scan 0.397064208984375
+basin best 0.10532 [16 640f4cd3 15 d49a3597 15]  families 1, specs 7, m0 high halves 1
+   4cd3/3597 0.10532 [16 640f4cd3 15 d49a3597 15] n=7 m0 ±3 5*m0 w3, m1 ±1 5*m1 w5, scan 0.399810791015625
+basin best 0.10565 [16 6900d535 15 92b9b519 15]  families 1, specs 265, m0 high halves 1
+   2acb/4ae7 0.10565 [16 6900d535 15 92b9b519 15] n=265 m0 ±3 3*m0 w4, m1 ±1 7*m1 w5, scan 0.3343505859375
+basin best 0.10704 [16 21f0aaad 15 735a2d97 15]  families 1, specs 163, m0 high halves 1
+   5553/2d97 0.10704 [16 21f0aaad 15 735a2d97 15] n=163 m0 ±3 3*m0 w2, m1 ±1 7*m1 w4, scan 0.3333740234375
+basin best 0.10706 [16 c73f2acb 15 d672b635 15]  families 1, specs 8, m0 high halves 1
+   2acb/49cb 0.10706 [16 c73f2acb 15 d672b635 15] n=8 m0 ±3 3*m0 w4, m1 ±3 3*m1 w5, scan 0.3343505859375
+basin best 0.10756 [16 e0f0d2d3 15 b159b597 15]  families 2, specs 44, m0 high halves 1
+   2d2d/4a69 0.10756 [16 e0f0d2d3 15 b159b597 15] n=1 m0 ±3 5*m0 w4, m1 ±1 7*m1 w4, scan 0.3529052734375
+   4d2d/4a69 0.10909 [16 e0f0b2d3 15 b159b597 15] n=43 m0 ±3 5*m0 w4, m1 ±1 7*m1 w4, scan 0.397064208984375
+basin best 0.10769 [16 1782d553 15 d689b4a7 15]  families 2, specs 26, m0 high halves 2
+   2aad/4b59 0.10769 [16 1782d553 15 d689b4a7 15] n=15 m0 ±3 3*m0 w3, m1 ±1 7*m1 w4, scan 0.3333740234375
+   2ab5/4b1b 0.10863 [16 d83cd54b 15 e9c6b4e5 15] n=11 m0 ±3 3*m0 w3, m1 ±3 3*m1 w5, scan 0.3336181640625
+basin best 0.10843 [16 c7f35553 15 90a735a3 15]  families 1, specs 760, m0 high halves 1
+   5553/35a3 0.10843 [16 c7f35553 15 90a735a3 15] n=760 m0 ±3 3*m0 w2, m1 ±3 11*m1 w4, scan 0.333465576171875
+basin best 0.10883 [16 0dc3b335 15 12e9b459 15]  families 1, specs 10, m0 high halves 1
+   4ccb/4ba7 0.10883 [16 0dc3b335 15 12e9b459 15] n=10 m0 ±3 5*m0 w3, m1 ±1 7*m1 w5, scan >0.40
+basin best 0.10889 [16 8b40d54d 15 76b9cae7 15]  families 1, specs 10, m0 high halves 1
+   2ab3/3519 0.10889 [16 8b40d54d 15 76b9cae7 15] n=10 m0 ±3 3*m0 w4, m1 ±1 9*m1 w4, scan 0.3336181640625
+basin best 0.10945 [16 6940d2b5 15 70adcb47 15]  families 2, specs 787, m0 high halves 2
+   2d4b/34b9 0.10945 [16 6940d2b5 15 70adcb47 15] n=777 m0 ±3 3*m0 w4, m1 ±1 5*m1 w5, scan 0.3538818359375
+   2cd3/34b9 0.10970 [16 9500d32d 15 b0adcb47 15] n=10 m0 ±3 5*m0 w3, m1 ±1 5*m1 w5, scan 0.3502197265625
+basin best 0.10958 [16 a100aacb 15 d49635a7 15]  families 1, specs 14, m0 high halves 1
+   5535/35a7 0.10958 [16 a100aacb 15 d49635a7 15] n=14 m0 ±3 3*m0 w3, m1 ±1 5*m1 w5, scan 0.334320068359375

@@ -3271,6 +3271,82 @@ winner with 4 seeds without getting below 0.1068.
   climb and top-byte results are exact. The joint top-byte sweep (F32) and
   PractRand have not been run on the new best.
 
+### F62. A core atlas, and cores built by its rules: race winners from rule-built starts are better than F61's random-core winners at equal budget (3× as many below 0.115, 3.6× as many far-from-known), but no new record (races are one run per seed)
+
+2026-12-01. `analysis/core_atlas.py`, `analysis/rule_cores.py`, queues
+`analysis/queue_rule_cores_20261130.sh` and
+`analysis/queue_rule_cores_followup.sh`. Results are in
+`results/core_atlas/` and `results/rule_cores_2026_11_30/`.
+
+**Atlas (before this run).** A family is one sign-folded low-16 core pair
+(F12) of the exactly scored 16/15/15 mixers in `explored32.csv`; basins are
+single-linkage clusters at folded core distance ≤ 4.
+- 6,982 families, 29 with a mixer below 0.11, in 14 basins. One basin holds
+  13 of the 29, including the record (2ab3/34d7) and F30 (32d3/3597). The
+  rest are mostly single families with one lineage (354b/52e7 0.10018,
+  32d3/4a69 0.10053, 3335/2d97 0.10207, …).
+- **Features of good cores.** The least lineage-confounded sample is the
+  1,615 free race winners from random starts (F43, F61). Share of each class
+  in their best decile (bias < 0.12284):
+  - m0 ≡ ±3 (mod 8) 0.108, against 0.014 for ±1 (as F56).
+  - m1 ≡ ±1 (mod 8) 0.171, against 0.063 for ±3. F56 found random,
+    unraced mixers prefer ±3 for m1; race optima prefer ±1.
+  - m0's sparsest small multiple (signed NAF of k·m0 mod 2^16, odd k ≤ 15)
+    at k = 3: 0.117, k = 5: 0.090, any other k: 0 of 118.
+  - m1's sparsest small multiple at k = 5, 7, 9: 0.12–0.13; k = 3: 0.073;
+    k = 11: 0.052; k = 13: 0.011.
+  - F53 (2, 17) cell below 0.3345 (near 1/3): 0.262, against 0.051 when the
+    cell is above 0.40.
+  - Spearman of bias with m0's NAF weight −0.31, with m1's −0.11.
+  - Nearly every elite family's (2, 17) cell is ≈ 0.3336 or ≈ 0.397.
+
+**Rule-built cores.** `rule_cores.py --seed 21` drew 100,000 core pairs
+under these rules: m0's low 18 bits from F53's table below 0.40 with m0 ≡ ±3
+(713 m0 cores, 57 near 1/3), m1 random in the matching ±1 class with
+k ∈ {5, 7, 9}, and the folded pair at least 5 bits from all 29 elite
+families. The rest is F61's pipeline unchanged (2 high halves at 2^22,
+stage 2 top 1,000 × 8, exact top 300, then one free race per start per
+seed), so F61's free arms are an equal-budget control.
+
+| pool | races | 1% | 10% | 50% | < 0.12284 | < 0.115 | < 0.11 | < 0.115 and ≥ 5 bits from known |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| rule, seed 1 | 300 | 0.10834 | 0.11458 | 0.13095 | 82 | 34 | 10 | 13 |
+| rule, seed 2 | 300 | 0.11072 | 0.11702 | 0.13178 | 62 | 18 | 1 | 5 |
+| F61 random, seed 1 | 305 | 0.11036 | 0.12089 | 0.13902 | 35 | 7 | 3 | 2 |
+| F61 random, seed 2 | 305 | 0.11154 | 0.12242 | 0.13877 | 35 | 10 | 3 | 3 |
+
+- **The rules work out of sample.** They were read off F43/F61 winners and
+  tested on fresh starts. Rule starts give about 2× as many best-decile
+  winners and 3× as many below 0.115.
+- **Near 1/3 is not better than the rest of the table.** near3 starts
+  (140 races) and low40 starts (460) had the same median (0.1307, 0.1317)
+  and 10% quantile (0.1164, 0.1162).
+- **Cores still move.** 235 and 216 of 300 races changed the low-16 core.
+  43 and 36 winners ended within 3 bits of a known good core.
+- **Follow-up (F45 treatment, about 20 min).** Climbs alternated with m0/m1
+  top-byte sweeps on the 2 best winners and the 3 best far-from-known ones:
+
+| race winner | after follow-up | family | note |
+|---|---|---|---|
+| `[16 e1012acb 15 549635a7 15]` 0.10249 | `[16 21012acb 15 549635a7 15]` **0.10003** | 2acb/35a7 | 3rd best family; record's basin |
+| `[16 550332d3 15 9129cb27 15]` 0.10509 | `[16 df0332d3 15 9129cb27 15]` 0.10250 | 32d3/34d9 | F30's m0 core |
+| `[16 c7f35553 15 90a735a3 15]` 0.10843 | unchanged | 5553/35a3 | new basin; m1 ≡ ±3, k = 11 |
+| `[16 e60b32d3 15 cae9cd47 15]` 0.10927 | `[16 f00b32d3 15 cae9cd47 15]` 0.10886 | 32d3/32b9 | |
+| `[16 6940d2b5 15 70adcb47 15]` 0.10945 | unchanged | 2d4b/34b9 | new basin |
+
+- **Atlas after the run.** 7,929 families, 41 below 0.11, 16 basins. The
+  record's basin grew from 13 to 21 families. The far-from-known winners
+  stay above 0.108, so **the rules find good cores more often but have not
+  found a second basin near the record.** The two winners that improved
+  most fell back into F30's/the record's basin.
+- **Sub-0.10704 mixers: 265 new.** `collect_explored32.py` now lists
+  52,415 specs (1,679 below 0.10704).
+- **Limits.** One race per start per seed. The rules come from race winners
+  that the same race harness produced, so they partly describe where races
+  end, not only what is good. `native_cores.py stage2` used its default seed,
+  so its 8 high-half draws are F43's and F61's; one of them (0f02/c2b9) gave
+  both F43's c0 start and F61's record start.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
