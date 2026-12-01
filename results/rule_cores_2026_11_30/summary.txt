@@ -1,0 +1,34 @@
+
+free: 300 races, core moved 235, winners at distance <= 3 from a known core: 43
+  quantiles 1/5/10/25/50%: 0.10834 0.11148 0.11458 0.12210 0.13095
+  below 0.10704: 2, below 0.11: 10
+  0.10249 [16 e1012acb 15 549635a7 15] dist  0 (start 0.2307, dist 4)
+  0.10680 [16 1bfb2ab5 15 c89635a7 15] dist  2 (start 0.2182, dist 4)
+  0.10769 [16 1782d553 15 d689b4a7 15] dist  4 (start 0.168, dist 4)
+  0.10834 [16 73c12ab3 15 489635a7 15] dist  0 (start 0.2002, dist 6)
+  0.10843 [16 c7f35553 15 90a735a3 15] dist  5 (start 0.1954, dist 5)
+  0.10927 [16 e60b32d3 15 cae9cd47 15] dist  6 (start 0.2378, dist 4)
+  0.10945 [16 6940d2b5 15 70adcb47 15] dist  6 (start 0.184, dist 6)
+  0.10961 [16 94fccab5 15 b6ba34d7 15] dist  2 (start 0.1962, dist 5)
+  0.10970 [16 9500d32d 15 b0adcb47 15] dist  6 (start 0.1518, dist 9)
+  0.10985 [16 b302d535 15 8a35cb27 15] dist  3 (start 0.1484, dist 5)
+  0.11017 [16 b0ff2ab3 15 76ba3657 15] dist  0 (start 0.1537, dist 4)
+  0.11042 [16 ff032ab3 15 4235b4d7 15] dist  0 (start 0.1741, dist 6)
+
+free_s2: 300 races, core moved 216, winners at distance <= 3 from a known core: 36
+  quantiles 1/5/10/25/50%: 0.11072 0.11380 0.11702 0.12446 0.13178
+  below 0.10704: 1, below 0.11: 1
+  0.10509 [16 550332d3 15 9129cb27 15] dist  3 (start 0.2171, dist 6)
+  0.11007 [16 e4bf2ab5 15 b1b22d37 15] dist  4 (start 0.1626, dist 5)
+  0.11054 [16 6f02cd2d 15 b2e9b4a7 15] dist  3 (start 0.1725, dist 7)
+  0.11072 [16 0f02d533 15 b291c9a7 15] dist  3 (start 0.1911, dist 2)
+  0.11075 [16 d3f32b53 15 90b252c7 15] dist  5 (start 0.1864, dist 2)
+  0.11164 [16 68c0d6ab 15 62adcb47 15] dist  7 (start 0.1864, dist 7)
+  0.11193 [16 c40bd2ad 15 b2adcb47 15] dist  4 (start 0.1518, dist 9)
+  0.11196 [16 8c1ed4ab 15 72d1cb47 15] dist  6 (start 0.1938, dist 6)
+  0.11205 [16 4f02d54b 15 32b1cb27 15] dist  0 (start 0.1993, dist 2)
+  0.11283 [16 7a40cd4b 15 9b49d2e7 15] dist  4 (start 0.2019, dist 5)
+  0.11291 [16 88ff4acb 15 d3aa3297 15] dist  5 (start 0.218, dist 3)
+  0.11307 [16 dbbcd553 15 39ba3657 15] dist  3 (start 0.1977, dist 5)
+
+winners -> C:\Users\timja\code\hash-finding\results\rule_cores_2026_11_30\winners.csv

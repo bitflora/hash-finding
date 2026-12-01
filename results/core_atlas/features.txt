@@ -1,0 +1,46 @@
+1615 free race winners from random starts (F43 1005, F61 610); best decile = bias < 0.12284
+
+Spearman(bias, m0_kmult_w) = +0.138
+Spearman(bias, m1_kmult_w) = -0.079
+Spearman(bias, m0_naf) = -0.314
+Spearman(bias, m1_naf) = -0.112
+scan corr known (< 0.40) for 945 winners
+
+m0_mod8: value  n  share-in-best-decile
+     ±3  1468  0.108
+     ±1   147  0.014
+
+m1_mod8: value  n  share-in-best-decile
+     ±3  1064  0.063
+     ±1   551  0.171
+
+m0_k: value  n  share-in-best-decile
+      3   986  0.117
+      5   511  0.090
+      9    43  0.000
+     15    37  0.000
+      7    25  0.000
+     13     7  0.000
+     11     6  0.000
+
+m1_k: value  n  share-in-best-decile
+      5   584  0.128
+      7   334  0.120
+      3   247  0.073
+     11   210  0.052
+      9   131  0.122
+     13    89  0.011
+     15    20  0.000
+
+m0_kmult_w: weight  n  share-in-best-decile
+      1    27  0.000
+      2   120  0.117
+      3   460  0.128
+      4   859  0.098
+      5   149  0.027
+
+m1_kmult_w: weight  n  share-in-best-decile
+      2     2  0.000
+      3    67  0.030
+      4  1037  0.086
+      5   509  0.138
