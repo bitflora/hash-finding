@@ -1,15 +1,17 @@
 # Best Hashes
 
 ## Current best two-round 32-bit hash
-`[16 4b0332d3 15 549a3597 15]`
+`[16 c7032ab3 15 2e35cb29 15]`
 
-`x ^= x >> 16; x *= 0x4b0332d3; x ^= x >> 15; x *= 0x549a3597; x ^= x >> 15`.
+`x ^= x >> 16; x *= 0xc7032ab3; x ^= x >> 15; x *= 0x2e35cb29; x ^= x >> 15`.
 
-Avalanche bias: **0.09873011186879989**
+Avalanche bias: **0.09601662154314489**
+
+(FINDINGS F61; the previous best, `[16 4b0332d3 15 549a3597 15]` = 0.09873011186879989, is F30.)
 
 ### Low-correlation two-round 32-bit frontier
 
-The record's worst output-bit pair has exact single-bit correlation 0.603,
+The record's worst output-bit pair has exact single-bit correlation 0.627 (F30's: 0.603),
 and every two-round mixer below 0.10704 has at least 0.397 (FINDINGS F52).
 At 15/15/15, 16/15/15 and 17/15/15 no mixer can go below 0.33328: an
 exhaustive scan of every low-bit core shows the (2, 17) pair never does (F53).
@@ -19,7 +21,8 @@ over 2^32 inputs (`mixlab exact --bic`):
 
 | Mixer | Exact bias | Max \|corr\| |
 |---|---:|---:|
-| `[16 4b0332d3 15 549a3597 15]` (record) | 0.09873 | 0.6029 |
+| `[16 c7032ab3 15 2e35cb29 15]` (record) | 0.09602 | 0.6266 |
+| `[16 4b0332d3 15 549a3597 15]` (F30) | 0.09873 | 0.6029 |
 | `[16 9c013335 15 335a2d97 15]` | 0.10207 | 0.4000 |
 | `[16 21f0aaad 15 735a2d97 15]` (TheIronBorn) | 0.10704 | 0.3334 |
 | `[16 750732cb 15 42d72537 14]` | 0.12931 | 0.1389 |

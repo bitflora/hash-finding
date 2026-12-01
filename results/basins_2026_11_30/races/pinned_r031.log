@@ -1,0 +1,22 @@
+[     0s] 0,start,[16 681c2d6d 15 b8d35363 15],0.2078006075,sd=0.000e0
+[     2s] 1,improved,[16 681cad6d 15 b8d35363 15],0.1910845939,k=96 worse=55 rejected=0 unraced=40 median_n_drop=2^23.0 inputs=2^32.7 exact=1 cum_inputs=2^32.7 cum_exact=1 bic_skipped=0 core_skipped=0
+[     3s] 2,improved,[16 681cad6d 15 f8d75363 15],0.1797933531,k=96 worse=67 rejected=0 unraced=28 median_n_drop=2^24.0 inputs=2^32.6 exact=1 cum_inputs=2^33.7 cum_exact=2 bic_skipped=0 core_skipped=0
+[     4s] 3,improved,[16 601cad6d 15 f8d75363 15],0.1731710148,k=96 worse=84 rejected=0 unraced=11 median_n_drop=2^23.0 inputs=2^32.7 exact=1 cum_inputs=2^34.3 cum_exact=3 bic_skipped=0 core_skipped=0
+[     5s] 4,improved,[16 601cad6d 15 e8d75363 15],0.1716137447,k=96 worse=82 rejected=0 unraced=13 median_n_drop=2^24.0 inputs=2^32.9 exact=1 cum_inputs=2^34.7 cum_exact=4 bic_skipped=0 core_skipped=0
+[     7s] 5,improved,[16 601cad6d 15 ecd75363 15],0.1662888579,k=96 worse=85 rejected=0 unraced=10 median_n_drop=2^25.0 inputs=2^32.9 exact=1 cum_inputs=2^35.1 cum_exact=5 bic_skipped=0 core_skipped=0
+[     8s] 6,improved,[16 601cad6d 15 ccd75363 15],0.1626802515,k=96 worse=76 rejected=0 unraced=19 median_n_drop=2^24.0 inputs=2^33.1 exact=1 cum_inputs=2^35.4 cum_exact=6 bic_skipped=0 core_skipped=0
+[    11s] 7,iter,[16 601cad6d 15 ccd75363 15],0.1626802515,k=96 worse=82 rejected=14 unraced=0 median_n_drop=2^24.0 inputs=2^33.0 exact=14 cum_inputs=2^35.7 cum_exact=20 bic_skipped=0 core_skipped=0
+[    13s] 8,iter,[16 601cad6d 15 ccd75363 15],0.1626802515,k=96 worse=89 rejected=7 unraced=0 median_n_drop=2^24.0 inputs=2^32.5 exact=7 cum_inputs=2^35.8 cum_exact=27 bic_skipped=0 core_skipped=0
+[    16s] 9,iter,[16 601cad6d 15 ccd75363 15],0.1626802515,k=96 worse=87 rejected=9 unraced=0 median_n_drop=2^24.0 inputs=2^32.7 exact=9 cum_inputs=2^36.0 cum_exact=36 bic_skipped=0 core_skipped=0
+[    17s] 10,improved,[16 6090ad6d 15 ccd75363 15],0.1570422895,k=96 worse=92 rejected=0 unraced=3 median_n_drop=2^24.0 inputs=2^32.5 exact=1 cum_inputs=2^36.1 cum_exact=37 bic_skipped=0 core_skipped=0
+[    18s] 11,improved,[16 0090ad6d 15 ccd75363 15],0.1551272852,k=96 worse=87 rejected=0 unraced=8 median_n_drop=2^24.0 inputs=2^32.8 exact=1 cum_inputs=2^36.2 cum_exact=38 bic_skipped=0 core_skipped=0
+[    19s] 12,improved,[16 8090ad6d 15 ccd75363 15],0.1543438677,k=96 worse=87 rejected=1 unraced=7 median_n_drop=2^23.0 inputs=2^32.6 exact=2 cum_inputs=2^36.3 cum_exact=40 bic_skipped=0 core_skipped=0
+[    21s] 13,improved,[16 8090ad6d 15 8cd75363 15],0.1529714146,k=96 worse=85 rejected=0 unraced=10 median_n_drop=2^24.0 inputs=2^32.9 exact=1 cum_inputs=2^36.5 cum_exact=41 bic_skipped=0 core_skipped=0
+[    22s] 14,iter,[16 8090ad6d 15 8cd75363 15],0.1529714146,k=96 worse=90 rejected=6 unraced=0 median_n_drop=2^24.0 inputs=2^32.5 exact=6 cum_inputs=2^36.6 cum_exact=47 bic_skipped=0 core_skipped=0
+[    23s] 15,iter,[16 8090ad6d 15 8cd75363 15],0.1529714146,k=96 worse=94 rejected=2 unraced=0 median_n_drop=2^24.0 inputs=2^32.2 exact=2 cum_inputs=2^36.6 cum_exact=49 bic_skipped=0 core_skipped=0
+[    24s] 16,iter,[16 8090ad6d 15 8cd75363 15],0.1529714146,k=96 worse=96 rejected=0 unraced=0 median_n_drop=2^24.0 inputs=2^31.7 exact=0 cum_inputs=2^36.7 cum_exact=49 bic_skipped=0 core_skipped=0
+[    25s] 17,iter,[16 8090ad6d 15 8cd75363 15],0.1529714146,k=96 worse=93 rejected=3 unraced=0 median_n_drop=2^23.0 inputs=2^31.9 exact=3 cum_inputs=2^36.7 cum_exact=52 bic_skipped=0 core_skipped=0
+[    26s] 18,iter,[16 8090ad6d 15 8cd75363 15],0.1529714146,k=96 worse=92 rejected=4 unraced=0 median_n_drop=2^23.0 inputs=2^32.2 exact=4 cum_inputs=2^36.8 cum_exact=56 bic_skipped=0 core_skipped=0
+[    28s] 19,iter,[16 8090ad6d 15 8cd75363 15],0.1529714146,k=96 worse=90 rejected=6 unraced=0 median_n_drop=2^23.0 inputs=2^32.2 exact=6 cum_inputs=2^36.9 cum_exact=62 bic_skipped=0 core_skipped=0
+[    28s] 20,patience,[16 8090ad6d 15 8cd75363 15],0.1529714146,no improvement in 6 iterations
+best [16 8090ad6d 15 8cd75363 15]  score 0.1529714146
