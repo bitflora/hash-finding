@@ -1,0 +1,220 @@
+RNG_test.exe using PractRand version 0.96
+RNG = RNG_stdin64, seed = unknown
+test set = core, folding = standard (64 bit)
+
+rng=RNG_stdin64, seed=unknown
+length= 1 megabyte (2^20 bytes), time= 0.9 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BRank(12):score:256(10)           R=+169.3  p~=  1          FAIL !!!!!!!!  
+  [Low1/64]DC6-9x1Bytes-1           R= +12.9  p =  6.2e-6   suspicious       
+  [Low1/64]FPF/16:all               R= +11.6  p =  3.1e-7   very suspicious  
+  ...and 98 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 2 megabytes (2^21 bytes), time= 1.4 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BRank(12):score:384(11)           R=+316.4  p~=  1          FAIL !!!!!!!!  
+  [Low1/64]DC6-9x1Bytes-1           R=  +8.5  p =  3.9e-4   mildly suspicious
+  [Low1/64]FPF/16:(0,14-8)          R= +14.7  p =  1.3e-10  very suspicious  
+  [Low1/64]FPF/16:(1,14-8)          R= +13.5  p =  9.1e-10  very suspicious  
+  [Low1/64]FPF/16:(2,14-9)          R=  +9.3  p =  3.7e-6   unusual          
+  [Low1/64]FPF/16:all               R= +22.6  p =  8.4e-15    FAIL           
+  ...and 105 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 4 megabytes (2^22 bytes), time= 1.9 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BRank(12):score:512(12)           R=+717.0  p~=  1          FAIL !!!!!!!!  
+  [Low1/64]DC6-9x1Bytes-1           R= +20.9  p =  5.3e-10   VERY SUSPICIOUS 
+  [Low1/64]FPF/16:(0,14-7)          R= +39.5  p =  2.9e-31    FAIL !!!       
+  [Low1/64]FPF/16:(1,14-8)          R= +25.3  p =  3.0e-18    FAIL !         
+  [Low1/64]FPF/16:(2,14-8)          R=  +8.7  p =  2.8e-6   unusual          
+  [Low1/64]FPF/16:(3,14-9)          R= +10.1  p =  1.1e-6   unusual          
+  [Low1/64]FPF/16:all               R= +46.2  p =  1.4e-31    FAIL !!!       
+  ...and 117 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 8 megabytes (2^23 bytes), time= 2.2 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BRank(12):score:512(12)           R=+717.0  p~=  1          FAIL !!!!!!!!  
+  [Low1/64]FPF/16:(0,14-6)          R=  +7.8  p =  4.9e-6   unusual          
+  [Low1/64]FPF/16:all               R=  +7.3  p =  1.9e-5   mildly suspicious
+  ...and 132 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 16 megabytes (2^24 bytes), time= 2.6 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BRank(12):score:768(13)           R= +1242  p~=  1          FAIL !!!!!!!!  
+  [Low1/64]FPF/16:all               R=  +9.3  p =  2.3e-7   very suspicious  
+  ...and 145 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 32 megabytes (2^25 bytes), time= 3.1 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BRank(12):score:1024(14)          R= +2080  p~=  1          FAIL !!!!!!!!  
+  [Low1/64]Gap-16:B                 R=  +6.9  p =  1.9e-5   mildly suspicious
+  [Low1/64]FPF/16:(0,14-5)          R= +11.1  p =  5.0e-9   very suspicious  
+  [Low1/64]FPF/16:all               R= +14.4  p =  1.3e-11    FAIL           
+  ...and 155 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 64 megabytes (2^26 bytes), time= 3.7 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BRank(12):score:1280(15)          R= +2915  p~=  1          FAIL !!!!!!!!  
+  [Low4/64]BCFN(2+3,13-6U)          R= +12.1  p =  1.3e-4   unusual          
+  [Low4/64]BCFN(2+5,13-8U)          R= +14.5  p =  1.2e-4   unusual          
+  [Low1/64]Gap-16:B                 R= +10.4  p =  4.4e-8   very suspicious  
+  [Low1/64]Gap-16:C                 R= +12.9  p~=1-6.7e-5   mildly suspicious
+  [Low1/64]FPF/16:(0,14-4)          R= +16.1  p =  4.1e-13   VERY SUSPICIOUS 
+  [Low1/64]FPF/16:(2,14-5)          R= +12.2  p =  5.6e-10  very suspicious  
+  [Low1/64]FPF/16:(3,14-6)          R= +13.7  p =  1.5e-10  very suspicious  
+  [Low1/64]FPF/16:(4,14-7)          R=  +8.3  p =  1.9e-6   unusual          
+  [Low1/64]FPF/16:all               R= +26.3  p =  4.7e-22    FAIL !!        
+  ...and 162 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 128 megabytes (2^27 bytes), time= 4.4 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BRank(12):score:1536              R= +4035  p~=  1e-2970    FAIL !!!!!!!!  
+  [Low4/64]BCFN(2+5,13-7U)          R= +13.7  p =  9.8e-5   unusual          
+  [Low4/64]FPF/16:all               R=  +7.3  p =  2.9e-6   suspicious       
+  [Low1/64]Gap-16:B                 R=  +7.6  p =  9.8e-6   suspicious       
+  [Low1/64]Gap-16:C                 R= +11.8  p~=1-1.3e-4   unusual          
+  [Low1/64]FPF/16:(0,14-3)          R= +28.0  p =  2.9e-24    FAIL !!        
+  [Low1/64]FPF/16:(1,14-4)          R= +17.1  p =  6.3e-14    FAIL           
+  [Low1/64]FPF/16:(2,14-5)          R= +14.3  p =  9.6e-12   VERY SUSPICIOUS 
+  [Low1/64]FPF/16:(3,14-5)          R=  +9.2  p =  1.8e-7   mildly suspicious
+  [Low1/64]FPF/16:(4,14-6)          R=  +8.1  p =  3.3e-6   unusual          
+  [Low1/64]FPF/16:all               R= +37.6  p =  5.9e-33    FAIL !!!       
+  ...and 174 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 256 megabytes (2^28 bytes), time= 5.4 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BRank(12):score:1792              R= +5131  p~=  5e-4639    FAIL !!!!!!!!  
+  [Low4/64]FPF/16:(0,14-1)          R= +10.7  p =  3.3e-9   very suspicious  
+  [Low4/64]FPF/16:(1,14-2)          R=  +7.9  p =  1.1e-6   unusual          
+  [Low4/64]FPF/16:all               R= +14.8  p =  2.4e-13    FAIL           
+  [Low1/64]BCFN(2+0,13-6U)          R= +16.1  p =  6.1e-6   suspicious       
+  [Low1/64]BCFN(2+2,13-6U)          R= +11.5  p =  2.2e-4   unusual          
+  [Low1/64]DC6-9x1Bytes-1           R=  +8.1  p =  3.3e-4   mildly suspicious
+  [Low1/64]Gap-16:B                 R=  +7.7  p =  5.3e-6   suspicious       
+  [Low1/64]Gap-16:C                 R= +12.0  p~=1-1.2e-4   unusual          
+  [Low1/64]FPF/16:(0,14-2)          R= +33.3  p =  6.6e-29    FAIL !!        
+  [Low1/64]FPF/16:(1,14-3)          R= +22.1  p =  4.0e-19    FAIL !         
+  [Low1/64]FPF/16:(2,14-4)          R= +19.4  p =  8.7e-16    FAIL           
+  [Low1/64]FPF/16:(3,14-5)          R= +10.1  p =  2.9e-8   suspicious       
+  [Low1/64]FPF/16:(4,14-5)          R= +10.8  p =  7.6e-9   very suspicious  
+  [Low1/64]FPF/16:(9,14-9)          R= +10.4  p =  8.2e-7   unusual          
+  [Low1/64]FPF/16:all               R= +47.9  p =  9.1e-43    FAIL !!!       
+  [Low1/64]FPF/16:cross             R= +11.8  p =  2.2e-10   VERY SUSPICIOUS 
+  ...and 182 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 512 megabytes (2^29 bytes), time= 6.6 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BRank(12):score:2048              R= +6642  p~=  2e-6004    FAIL !!!!!!!!  
+  [Low4/64]FPF/16:(0,14-0)          R= +13.4  p =  6.5e-12   VERY SUSPICIOUS 
+  [Low4/64]FPF/16:(1,14-1)          R=  +9.8  p =  2.0e-8   suspicious       
+  [Low4/64]FPF/16:(2,14-2)          R=  +8.5  p =  3.3e-7   mildly suspicious
+  [Low4/64]FPF/16:all               R= +18.0  p =  2.3e-16    FAIL !         
+  [Low1/64]BCFN(2+0,13-5U)          R= +21.7  p =  1.0e-8   very suspicious  
+  [Low1/64]BCFN(2+2,13-6U)          R= +14.3  p =  2.5e-5   mildly suspicious
+  [Low1/64]DC6-9x1Bytes-1           R=  +8.4  p =  2.2e-4   mildly suspicious
+  [Low1/64]Gap-16:A                 R=  +6.1  p =  1.2e-4   unusual          
+  [Low1/64]Gap-16:B                 R=  +9.0  p =  2.6e-7   very suspicious  
+  [Low1/64]Gap-16:C                 R= +13.6  p~=1-4.0e-5   mildly suspicious
+  [Low1/64]FPF/16:(0,14-2)          R= +45.9  p =  6.5e-40    FAIL !!!       
+  [Low1/64]FPF/16:(1,14-2)          R= +26.6  p =  5.0e-23    FAIL !!        
+  [Low1/64]FPF/16:(2,14-3)          R= +23.2  p =  4.4e-20    FAIL !         
+  [Low1/64]FPF/16:(3,14-4)          R=  +8.8  p =  3.9e-7   mildly suspicious
+  [Low1/64]FPF/16:(4,14-5)          R=  +8.6  p =  5.1e-7   mildly suspicious
+  [Low1/64]FPF/16:all               R= +58.7  p =  1.1e-52    FAIL !!!!      
+  [Low1/64]FPF/16:cross             R= +15.3  p =  8.8e-13    FAIL           
+  ...and 195 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 1 gigabyte (2^30 bytes), time= 9.0 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  Gap-16:A                          R=  +5.4  p =  3.9e-4   unusual          
+  BRank(12):score:2560              R= +8362  p~=  3e-7559    FAIL !!!!!!!!  
+  [Low4/64]FPF/16:(0,14-0)          R=  +6.8  p =  6.1e-6   unusual          
+  [Low4/64]FPF/16:all               R= +10.0  p =  7.0e-9   very suspicious  
+  [Low1/64]BCFN(2+0,13-5U)          R= +29.1  p =  1.4e-11    FAIL           
+  [Low1/64]BCFN(2+1,13-5U)          R= +13.6  p =  1.6e-5   mildly suspicious
+  [Low1/64]BCFN(2+2,13-5U)          R= +31.0  p =  2.6e-12    FAIL           
+  [Low1/64]DC6-9x1Bytes-1           R= +11.8  p =  1.4e-6   very suspicious  
+  [Low1/64]Gap-16:A                 R=  +9.2  p =  7.8e-7   very suspicious  
+  [Low1/64]Gap-16:B                 R= +15.7  p =  6.1e-14    FAIL           
+  [Low1/64]Gap-16:C                 R= +19.0  p~=1-9.5e-7   very suspicious  
+  [Low1/64]FPF/16:(0,14-1)          R= +70.3  p =  4.8e-62    FAIL !!!!      
+  [Low1/64]FPF/16:(1,14-2)          R= +47.9  p =  1.2e-41    FAIL !!!       
+  [Low1/64]FPF/16:(2,14-2)          R= +46.4  p =  2.6e-40    FAIL !!!       
+  [Low1/64]FPF/16:(3,14-3)          R= +29.6  p =  1.0e-25    FAIL !!        
+  [Low1/64]FPF/16:(4,14-4)          R= +20.2  p =  1.8e-16    FAIL           
+  [Low1/64]FPF/16:(6,14-5)          R= +13.3  p =  6.9e-11   VERY SUSPICIOUS 
+  [Low1/64]FPF/16:(8,14-7)          R= +10.7  p =  2.4e-8   suspicious       
+  [Low1/64]FPF/16:(9,14-8)          R= +12.0  p =  1.0e-8   suspicious       
+  [Low1/64]FPF/16:all               R=+105.4  p =  2.1e-98    FAIL !!!!!     
+  [Low1/64]FPF/16:cross             R= +23.9  p =  2.8e-19    FAIL !         
+  ...and 206 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 2 gigabytes (2^31 bytes), time= 13.8 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BCFN(2+0,13-0U)                   R= +11.1  p =  1.7e-5   mildly suspicious
+  Gap-16:A                          R=  +9.5  p =  7.0e-7   very suspicious  
+  BRank(12):score:3584              R=+12789  p~=  5e-9017    FAIL !!!!!!!!  
+  [Low4/64]FPF/16:(0,14-0)          R= +15.6  p =  4.3e-14    FAIL           
+  [Low4/64]FPF/16:(1,14-0)          R=  +7.0  p =  4.0e-6   unusual          
+  [Low4/64]FPF/16:all               R= +14.6  p =  3.6e-13    FAIL           
+  [Low1/64]BCFN(2+0,13-4U)          R= +28.7  p =  1.8e-12    FAIL           
+  [Low1/64]BCFN(2+1,13-4U)          R= +16.4  p =  4.1e-7   very suspicious  
+  [Low1/64]BCFN(2+2,13-5U)          R= +48.4  p =  3.8e-19    FAIL !         
+  [Low1/64]Gap-16:A                 R=  +7.2  p =  1.8e-5   mildly suspicious
+  [Low1/64]Gap-16:B                 R= +11.0  p =  4.8e-9    VERY SUSPICIOUS 
+  [Low1/64]Gap-16:C                 R= +17.2  p~=1-3.3e-6   suspicious       
+  [Low1/64]FPF/16:(0,14-0)          R= +93.8  p =  5.1e-86    FAIL !!!!      
+  [Low1/64]FPF/16:(1,14-1)          R= +63.6  p =  4.2e-56    FAIL !!!!      
+  [Low1/64]FPF/16:(2,14-2)          R= +46.1  p =  4.2e-40    FAIL !!!       
+  [Low1/64]FPF/16:(3,14-2)          R= +30.5  p =  2.0e-26    FAIL !!        
+  [Low1/64]FPF/16:(4,14-3)          R= +21.6  p =  1.0e-18    FAIL !         
+  [Low1/64]FPF/16:(5,14-4)          R= +12.9  p =  1.8e-10  very suspicious  
+  [Low1/64]FPF/16:(6,14-5)          R= +13.4  p =  5.9e-11   VERY SUSPICIOUS 
+  [Low1/64]FPF/16:(8,14-6)          R=  +8.9  p =  7.0e-7   unusual          
+  [Low1/64]FPF/16:(9,14-7)          R= +10.8  p =  1.9e-8   suspicious       
+  [Low1/64]FPF/16:all               R=+128.5  p =  4.6e-120   FAIL !!!!!     
+  [Low1/64]FPF/16:cross             R= +14.0  p =  1.5e-11    FAIL           
+  ...and 219 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 4 gigabytes (2^32 bytes), time= 23.5 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BCFN(2+0,13-0U)                   R= +25.3  p =  4.6e-13    FAIL           
+  Gap-16:A                          R= +15.5  p =  1.0e-10   VERY SUSPICIOUS 
+  Gap-16:B                          R= +13.6  p =  1.6e-11    FAIL           
+  BRank(12):score:4096              R=+15568  p~= 0           FAIL !!!!!!!!  
+  [Low4/64]FPF/16:(0,14-0)          R= +30.7  p =  4.9e-28    FAIL !!        
+  [Low4/64]FPF/16:(1,14-0)          R= +17.2  p =  1.5e-15    FAIL           
+  [Low4/64]FPF/16:(2,14-0)          R=  +7.6  p =  1.2e-6   unusual          
+  [Low4/64]FPF/16:all               R= +28.0  p =  1.0e-25    FAIL !!        
+  [Low1/64]BCFN(2+0,13-3U)          R= +48.0  p =  1.6e-22    FAIL !!        
+  [Low1/64]BCFN(2+1,13-3U)          R= +29.9  p =  5.8e-14    FAIL           
+  [Low1/64]BCFN(2+2,13-4U)          R= +80.6  p =  3.5e-35    FAIL !!!       
+  [Low1/64]DC6-9x1Bytes-1           R= +11.5  p =  9.6e-7   very suspicious  
+  [Low1/64]Gap-16:A                 R=  +6.6  p =  3.8e-5   mildly suspicious
+  [Low1/64]Gap-16:B                 R= +11.6  p =  4.4e-10   VERY SUSPICIOUS 
+  [Low1/64]Gap-16:C                 R= +20.0  p~=1-4.6e-7   very suspicious  
+  [Low1/64]FPF/16:(0,14-0)          R=+135.0  p =  1.5e-124   FAIL !!!!!     
+  [Low1/64]FPF/16:(1,14-0)          R= +98.3  p =  1.4e-90    FAIL !!!!!     
+  [Low1/64]FPF/16:(2,14-1)          R= +74.8  p =  4.4e-66    FAIL !!!!      
+  [Low1/64]FPF/16:(3,14-2)          R= +47.5  p =  2.6e-41    FAIL !!!       
+  [Low1/64]FPF/16:(4,14-2)          R= +26.5  p =  5.6e-23    FAIL !!        
+  [Low1/64]FPF/16:(5,14-3)          R= +13.5  p =  1.4e-11   VERY SUSPICIOUS 
+  [Low1/64]FPF/16:(6,14-4)          R= +12.8  p =  2.0e-10  very suspicious  
+  [Low1/64]FPF/16:(7,14-5)          R= +10.6  p =  1.0e-8   suspicious       
+  [Low1/64]FPF/16:(8,14-5)          R=  +9.6  p =  7.6e-8   suspicious       
+  [Low1/64]FPF/16:all               R=+185.8  p =  6.6e-174   FAIL !!!!!!    
+  [Low1/64]FPF/16:cross             R= +18.6  p =  1.3e-16    FAIL !         
+  ...and 230 test result(s) without anomalies
+

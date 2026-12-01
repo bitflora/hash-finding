@@ -1,0 +1,69 @@
+RNG_test.exe using PractRand version 0.96
+RNG = RNG_stdin64, seed = unknown
+test set = core, folding = standard (64 bit)
+
+rng=RNG_stdin64, seed=unknown
+length= 1 megabyte (2^20 bytes), time= 0.7 seconds
+  no anomalies in 101 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 2 megabytes (2^21 bytes), time= 1.1 seconds
+  no anomalies in 111 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 4 megabytes (2^22 bytes), time= 1.4 seconds
+  no anomalies in 124 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 8 megabytes (2^23 bytes), time= 1.7 seconds
+  no anomalies in 135 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 16 megabytes (2^24 bytes), time= 2.0 seconds
+  no anomalies in 147 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 32 megabytes (2^25 bytes), time= 2.4 seconds
+  no anomalies in 159 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 64 megabytes (2^26 bytes), time= 2.9 seconds
+  no anomalies in 172 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 128 megabytes (2^27 bytes), time= 3.7 seconds
+  no anomalies in 185 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 256 megabytes (2^28 bytes), time= 4.6 seconds
+  no anomalies in 199 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 512 megabytes (2^29 bytes), time= 6.3 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  Gap-16:A                          R=  +9.2  p =  2.7e-7   very suspicious  
+  Gap-16:B                          R= +12.3  p =  9.4e-11   VERY SUSPICIOUS 
+  ...and 211 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 1 gigabyte (2^30 bytes), time= 9.4 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  Gap-16:A                          R= +18.0  p =  2.6e-15    FAIL !         
+  Gap-16:B                          R= +25.6  p =  8.6e-22    FAIL !!        
+  ...and 225 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 2 gigabytes (2^31 bytes), time= 15.1 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  Gap-16:A                          R= +26.7  p =  3.1e-19    FAIL !         
+  Gap-16:B                          R= +36.1  p =  8.8e-31    FAIL !!!       
+  ...and 240 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 4 gigabytes (2^32 bytes), time= 26.1 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  Gap-16:A                          R= +42.4  p =  3.5e-29    FAIL !!!       
+  Gap-16:B                          R= +56.6  p =  2.6e-48    FAIL !!!!      
+  [Low16/64]Gap-16:B                R=  +5.9  p =  5.6e-5   mildly suspicious
+  ...and 253 test result(s) without anomalies
+

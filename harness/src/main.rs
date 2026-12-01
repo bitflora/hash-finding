@@ -22,6 +22,9 @@ USAGE:
                                                               # --bic adds exact BIC: bic_rms (1000*rms corr), bic_max, worst cell, bic_exact_pairs
   mixlab exhaust --bits B --shifts S0/S1/S2 --max-score X [--m0 LO:HI] --out F.csv
                 # every 2-round [S0 m0 S1 m1 S2] at 9..=16 bits with exact bias <= X (fast16, pruned); CSV spec,bias
+  mixlab feed   --bits 32|64 --spec SPEC [--mode counter|rotate|reverse|complement|weyl] [--rot R] [--count N]
+                # binary stream mix(input(i)), i = 0, 1, ... for PractRand (stdin32 / stdin64), little-endian;
+                # RRC-style inputs after Evensen; runs until stdout closes or N words
   mixlab sample --bits B --list FILE [--samples p30] [--seed S] [--chunk 64] [--out F.csv]
                 # batch sampled bias (GPU at 8..32 and 64 bits), common inputs for every spec;
                 # CSV spec,score,ms,sd_ms,log2n (score = 1000*sqrt(max(0, debiased ms)))
@@ -337,6 +340,7 @@ fn main() {
         "exhaust" => exhaust_cmd(&a),
         "metrics" => metrics_cmd(&a),
         "sample" => sample_cmd(&a),
+        "feed" => feed_cmd(&a),
         "surrogate" => surrogate_cmd(&a),
         "forced" => forced_cmd(&a),
         "scale" => scale_cmd(&a),
@@ -440,6 +444,59 @@ fn read_spec_list(bits: u32, path: &str) -> Vec<Xmx> {
         cfgs.push(Xmx::parse(bits, t).unwrap_or_else(|e| die(&format!("{path}:{}: {e}", i + 1))));
     }
     cfgs
+}
+
+/// Input i of a PractRand feed stream (bits 32 or 64): the RRC-style input
+/// transforms of analysis/practrand_feed.c, generalised to 64 bits.
+pub fn feed_input(bits: u32, mode: &str, rot: u32, i: u64) -> u64 {
+    let m = mixlab::mixers::mask(bits);
+    let i = i & m;
+    match mode {
+        "counter" => i,
+        "rotate" if rot == 0 => i,
+        "rotate" => ((i << rot) | (i >> (bits - rot))) & m,
+        "reverse" => i.reverse_bits() >> (64 - bits),
+        "complement" => !i & m,
+        "weyl" if bits == 32 => i.wrapping_mul(0x9e3779b9) & m,
+        "weyl" => i.wrapping_mul(0x9e3779b97f4a7c15),
+        _ => die(&format!("unknown --mode {mode}")),
+    }
+}
+
+/// Binary mixer output stream for PractRand. Ends quietly when stdout closes.
+fn feed_cmd(a: &Args) {
+    let bits = a.num("bits", 64) as u32;
+    if bits != 32 && bits != 64 {
+        die("--bits must be 32 or 64");
+    }
+    let x = Xmx::parse(bits, a.get("spec").unwrap_or_else(|| die("need --spec"))).unwrap_or_else(|e| die(&e));
+    let mode = a.get("mode").unwrap_or("counter").to_string();
+    let rot = a.num("rot", 0) as u32;
+    if rot >= bits || (rot != 0 && mode != "rotate") {
+        die("--rot R needs --mode rotate and R < bits");
+    }
+    feed_input(bits, &mode, rot, 0); // validate the mode before streaming
+    let count = a.get("count").map(|v| parse_num(v).unwrap_or_else(|| die("bad --count")));
+    let mut out = std::io::stdout().lock();
+    const W: usize = 1 << 14;
+    let wb = (bits / 8) as usize;
+    let mut buf = vec![0u8; W * wb];
+    let mut i = 0u64;
+    with_mixer!(x, f => loop {
+        let n = count.map_or(W as u64, |c| (c - i).min(W as u64)) as usize;
+        if n == 0 {
+            break;
+        }
+        for k in 0..n {
+            let y = f(feed_input(bits, &mode, rot, i + k as u64));
+            buf[k * wb..(k + 1) * wb].copy_from_slice(&y.to_le_bytes()[..wb]);
+        }
+        i += n as u64;
+        if out.write_all(&buf[..n * wb]).is_err() {
+            break;
+        }
+    });
+    let _ = out.flush();
 }
 
 /// Batch sampled bias: every spec gets the same `--samples` inputs (seed

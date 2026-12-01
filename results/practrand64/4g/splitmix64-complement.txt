@@ -1,0 +1,72 @@
+RNG_test.exe using PractRand version 0.96
+RNG = RNG_stdin64, seed = unknown
+test set = core, folding = standard (64 bit)
+
+rng=RNG_stdin64, seed=unknown
+length= 1 megabyte (2^20 bytes), time= 2.3 seconds
+  no anomalies in 101 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 2 megabytes (2^21 bytes), time= 3.4 seconds
+  no anomalies in 111 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 4 megabytes (2^22 bytes), time= 4.2 seconds
+  no anomalies in 124 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 8 megabytes (2^23 bytes), time= 4.6 seconds
+  no anomalies in 135 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 16 megabytes (2^24 bytes), time= 5.2 seconds
+  no anomalies in 147 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 32 megabytes (2^25 bytes), time= 6.0 seconds
+  no anomalies in 159 test result(s)
+
+rng=RNG_stdin64, seed=unknown
+length= 64 megabytes (2^26 bytes), time= 7.1 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BRank(12):score:1280(15)          R=+218.2  p~=  1          FAIL !!!!!!!!  
+  ...and 171 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 128 megabytes (2^27 bytes), time= 8.1 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BRank(12):score:1536              R=+211.1  p~=  4.4e-156   FAIL !!!!!     
+  ...and 184 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 256 megabytes (2^28 bytes), time= 9.5 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BRank(12):score:1792              R=+204.9  p~=  1.9e-185   FAIL !!!!!!    
+  ...and 198 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 512 megabytes (2^29 bytes), time= 11.4 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BRank(12):score:2048              R=+199.6  p~=  1.3e-180   FAIL !!!!!!    
+  [Low16/64]BCFN(2+3,13-3U)         R=  -8.1  p =1-1.2e-4   unusual          
+  [Low1/64]mod3n(5):(1,9-4)         R=  +9.1  p =  1.5e-4   unusual          
+  ...and 210 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 1 gigabyte (2^30 bytes), time= 14.2 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BRank(12):score:2560              R=+493.2  p~=  5.4e-446   FAIL !!!!!!!   
+  ...and 226 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 2 gigabytes (2^31 bytes), time= 19.2 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BRank(12):score:3584              R=+468.8  p~=  2.6e-331   FAIL !!!!!!!   
+  ...and 241 test result(s) without anomalies
+
+rng=RNG_stdin64, seed=unknown
+length= 4 gigabytes (2^32 bytes), time= 28.1 seconds
+  Test Name                         Raw       Processed     Evaluation       
+  BRank(12):score:4096              R=+457.9  p~=  1.3e-323   FAIL !!!!!!    
+  ...and 255 test result(s) without anomalies
+
