@@ -1,0 +1,2 @@
+base [16 a99f35a5 15 d2b9cae7 15]
+byte m1 bits 24-31

@@ -8,7 +8,8 @@
 Avalanche bias: **0.09601662154314489**
 
 (FINDINGS F61; the previous best, `[16 4b0332d3 15 549a3597 15]` = 0.09873011186879989, is F30.
-The second best known is `[16 bf0332d3 15 b159b597 15]` = 0.09850600728469938, F65.)
+The second best known is `[16 d3fcccd3 15 d159b597 15]` = 0.09714037910919636, F66;
+the third is `[16 bf0332d3 15 b159b597 15]` = 0.09850600728469938, F65.)
 
 ### Low-correlation two-round 32-bit frontier
 
@@ -24,6 +25,7 @@ over 2^32 inputs (`mixlab exact --bic`):
 | Mixer | Exact bias | Max \|corr\| |
 |---|---:|---:|
 | `[16 c7032ab3 15 2e35cb29 15]` (record) | 0.09602 | 0.6266 |
+| `[16 d3fcccd3 15 d159b597 15]` (F66) | 0.09714 | 0.6002 |
 | `[16 bf0332d3 15 b159b597 15]` (F65) | 0.09851 | 0.6029 |
 | `[16 4b0332d3 15 549a3597 15]` (F30) | 0.09873 | 0.6029 |
 | `[16 9c013335 15 335a2d97 15]` | 0.10207 | 0.4000 |
@@ -38,7 +40,8 @@ over 2^32 inputs (`mixlab exact --bic`):
 | `[16 f83cd553 15 9acb1ad9 12]` | 0.21218 | 0.0084 |
 
 (F60 moved the s2 = 13 and s2 = 12 points by racing the race ends again.
-F65's bf03 ties F30's worst pair to 7 digits, 0.60294 for both.)
+F65's bf03 ties F30's worst pair to 7 digits, 0.60294 for both;
+F66's d3fc is below both at lower bias.)
 
 
 ## Current best three-round 32-bit hash

@@ -43,3 +43,9 @@ results/rule_cores_2026_12_02a/followup/**/step*_k[0-9].csv
 results/rule_cores_2026_12_02a/followup/**/step*_k[0-9].race.txt
 results/d52d_seeds_2026_12_02/**/step*_k[0-9].csv
 results/d52d_seeds_2026_12_02/**/step*_k[0-9].race.txt
+results/rule_cores_2026_12_02b/screen1.csv
+results/rule_cores_2026_12_02b/stage1.csv
+results/rule_cores_2026_12_02b/followup/**/step*_k[0-9].csv
+results/rule_cores_2026_12_02b/followup/**/step*_k[0-9].race.txt
+results/core_templates_d52d_cb47/followup_17_15_15/**/step*_k[0-9].csv
+results/core_templates_d52d_cb47/followup_17_15_15/**/step*_k[0-9].race.txt
