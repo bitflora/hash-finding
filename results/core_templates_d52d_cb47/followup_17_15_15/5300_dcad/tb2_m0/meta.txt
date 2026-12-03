@@ -1,0 +1,2 @@
+base [17 ea20cd2d 15 bcadcb47 15]
+byte m0 bits 24-31

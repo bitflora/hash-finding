@@ -1,0 +1,8 @@
+[17 07c0d52d 15 dcadcb47 15]
+[17 6f40d52d 15 dcadcb47 15]
+[17 e7c0d32d 15 9cadcb47 15]
+[17 e7c0d52d 15 3cadcb47 15]
+[17 e7c0d52d 15 58adcb47 15]
+[17 e7c0d52d 15 7cadcb47 15]
+[17 e7c0d52d 15 d8adcb47 15]
+[17 efc0d52b 15 dcadcb47 15]

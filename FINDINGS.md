@@ -3604,7 +3604,107 @@ F43's and F61's best starts. Everything else matched F62.
   replicate changes two things at once (stage-2 seed and exclusion list).
   The 07:00 cut left 3 of the 20 seed-22 picks unpolished, the seed-23
   replicate was not run, and the d52d/cb47 core has not been tried at other
-  shift templates.
+  shift templates. (All three are done in F66.)
+
+### F66. `[16 d3fcccd3 15 d159b597 15]` = 0.09714 is the second best known (new core ccd3/b597, worst pair 0.6002); the seed-23 replicate matches seed 22; d52d/cb47 is a 16/15/15-only basin (exact bias and BIC over 2^32; races are one run per seed)
+
+2026-12-03. The three items F65 left open. Queue `analysis/queue_20261203.sh`
+(F65's overnight queue without the deadline, in lanes a/b/c), logs
+`results/queue_2026_12_03_{a,b,c}.log`.
+
+**A. Rest of the seed-22 follow-up (25 min).** The 4 picks F65's cut left (one
+mid-cycle) all improved, none below 0.10704: best
+`[16 3500ccd3 15 94d1b2b7 15]` 0.10874 (from 0.11780). Over all 20 seed-22
+picks, 17 improved.
+
+**B. Seed-23 replicate of F62** (`rule_cores.py --seed 23`, stage-2 seed 3,
+otherwise as F65 B; 1.8 h), `results/rule_cores_2026_12_02b/`.
+
+| pool | exact starts best / 10% / 50% | races | 1% | 10% | 50% | < 0.115 | < 0.10704 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| seed 23, race seed 1 | 0.158 / 0.186 / 0.225 | 300 | 0.11169 | 0.12104 | 0.13485 | 14 | 1 |
+| seed 23, race seed 2 | | 300 | 0.11199 | 0.12168 | 0.13622 | 10 | 0 |
+| seed 22, race seed 1 (F65) | 0.176 / 0.212 / 0.265 | 300 | 0.11308 | 0.12156 | 0.13555 | 6 | 1 |
+| seed 22, race seed 2 (F65) | | 300 | 0.11054 | 0.12221 | 0.13641 | 9 | 1 |
+| F62 (seed 21), race seed 1 | 0.143 / 0.173 / 0.205 | 300 | 0.10834 | 0.11458 | 0.13095 | 34 | 2 |
+
+- Seed 23 lands with seed 22 and F61's random-core control, not with F62.
+  This supports F65's reading that F62's 3× count below 0.115 was mostly its
+  stage-2 draws and smaller exclusion list.
+
+**C. Follow-up on the 20 best seed-23 winners (4.9 h, alongside D).** 18 of 20
+improved, and 5 ends are below 0.10704 (1 start was).
+- **`[16 dfbccd4b 15 5159b597 15]` (0.11213, the 10th best winner) →
+  `[16 d3fcccd3 15 d159b597 15]` = 0.09714037910919636** (GPU and CPU agree,
+  `eval --exact --cpu`). The first climb reached `effcccd3` 0.10008 and the
+  m0 top-byte sweep 0.09714. A second cycle found nothing better, so it is a
+  radius-3 optimum and best in each top byte.
+  - Second best known 2-round 32-bit mixer, after the record (0.09602), ahead
+    of F65's bf03 (0.09851) and F30 (0.09873). Three of its top-byte
+    neighbours also beat bf03: m1 top bytes 51, 71, 91 give 0.09771,
+    0.09792, 0.09845.
+  - The core ccd3/b597 is new. m1's core b597 is F65's bf03 core and the
+    low byte d3 of m0 matches F30's 32d3, but bits 9-15 of m0 differ
+    (ccd3 ^ 32d3 = fe00).
+  - Exact BIC: worst cell 0 → (2, 17) at −0.6002, rms ×1000 10.8. That is
+    below bf03's and F30's 0.6029 at lower bias, so it replaces bf03 on the
+    README's frontier.
+- Other ends: `[16 5870b553 15 3561b457 15]` 0.10538 (0.4166),
+  `[16 f23f2ab3 15 6993b5cb 15]` 0.10568 (0.6665),
+  `[16 95c0b553 15 50b64ba7 15]` 0.10606 (0.4166),
+  `[16 d4fc3335 15 d62e32d7 15]` 0.10622 (0.4000). None is on the frontier:
+  `9c013335` (0.10207 at 0.4000) beats all of them.
+- A session crash killed one climb (pick `accb_d327_080c`) mid-step. The
+  polish loop went on with an empty spec and marked the pick done; it was
+  reset and rerun (0.11608 → 0.11272). The queue now stops a pick when a
+  climb or sweep leaves no result.
+
+**D. d52d/cb47 at other shift templates** (`analysis/core_templates.py`,
+`results/core_templates_d52d_cb47/`).
+- **Screen (10 min).** The 8 best known 16/15/15 family mixers plus 8 random
+  high halves of the core, on all 412 clean templates (no forced pair,
+  `mixlab forced`) with s0 12-20, s1 11-19, s2 10-16: 6,592 exact scores.
+  Best per template: 16/15/15 0.10243, 17/15/15 0.12444, 15/15/15 0.17197,
+  16/15/13 0.17409, 15/15/13 0.20543, then 0.236 or worse. Every s1 ≠ 15
+  template starts at 0.237 or worse, as in F34.
+- **Races.** Best 2 specs of the 12 best templates other than 16/15/15,
+  `--fix-shifts`, seeds 1 and 2 (48 races).
+
+  | template | best winner | exact bias | max \|corr\| |
+  |---|---|---:|---:|
+  | 17/15/15 | `[17 5b00d52d 15 3cadcb47 15]` | 0.12187 | 0.3346 |
+  | 15/15/15 | `[15 1844ccad 15 4cadcb47 15]` | 0.13275 | 0.4010 |
+  | 16/16/15 | `[16 4386552d 16 c5ade947 15]` | 0.14433 | 0.3327 |
+  | 15/16/15 | `[15 e809cd2d 16 28adcb47 15]` | 0.15074 | 0.2966 |
+  | 18/15/13 | `[18 6002d52d 15 74a5cb67 13]` | 0.15658 | 0.0483 |
+  | 16/15/13 | `[16 7102d52d 15 6cadcb47 13]` | 0.15821 | 0.0637 |
+
+  Off 17/15/15 most races left the core (d52d → ccad, d4ad, 552d; cb47 →
+  cb67). None is on the frontier: the s2 = 13 ends lose to `efbf2ab3`
+  (0.13414 at 0.0347), the others to `750732cb` (0.12931 at 0.1389).
+- **Follow-up at 17/15/15 (2 h).** The 4 race winners polished with
+  `FIX_SHIFTS=1` (a new switch in `gen_radius2_cands.py`: no shift moves, so
+  the climb cannot walk back to s0 = 16). Each improved by 0.005-0.011:
+  `[17 efc0d52b 15 8cadcb47 15]` 0.11171 (0.6654),
+  `[17 5de0d52b 15 8cadcb47 15]` 0.11311 (0.6654),
+  `[17 ea20cd2d 15 bcadcb47 15]` 0.11592 (0.3971),
+  `[17 a7a0d52d 15 58adcb47 15]` 0.11764 (0.3346). The two best left d52d for
+  d52b and doubled their worst pair. The one that kept d52d keeps the
+  −0.3346 floor pair at 0.11764, above 16/15/15's 0.10243.
+- So d52d/cb47 is a 16/15/15 basin. Its nearest template, 17/15/15, settles
+  0.009-0.015 higher after racing and polishing.
+
+**Takeaways.**
+- The polish again did the work. 0.09714 came from the 10th best seed-23
+  winner, as 0.09851 (F65) came from the 6th best seed-22 winner. Both new
+  second-bests are b597 m1 cores with a …d3 m0 core.
+- **Sub-0.10704 mixers: 379 new.** `collect_explored32.py` now lists 155,994
+  exact specs (3,145 below 0.10704), up from 110,402 (2,766). This includes
+  the 6,592 template-screen scores (11,284 new specs off 16/15/15).
+- **Limits.** One race per start per seed, one follow-up per winner. The
+  template screen moves one core and 16 high halves; a native core search at
+  17/15/15 was not run. ccd3/b597 has had one polish only: no seed races
+  from family members and no core atlas entry yet.
 
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
