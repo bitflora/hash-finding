@@ -3490,6 +3490,122 @@ from 3.83e-13 at 2^40 to 4.42e-13 at 2^42 (about 2 sd), behind ed28. Only
 `029da172...` is confirmed below ed28 at 2^42. The NAF effect is a correlation on one template family. Each core
 search arm is one seed. Core BIC was taken at 2^18 on one spec per core.
 
+### F65. Polishing race winners pays more than racing more starts: `[16 bf0332d3 15 b159b597 15]` = 0.09851 (second best known, below F30), and a new basin d52d/cb47 at 0.10243 with worst-pair |corr| 0.3346; a replicate of F62's rule cores loses most of their edge (exact bias and BIC over 2^32; races are one run per seed)
+
+2026-12-02/03, overnight. `analysis/queue_overnight_20261202.sh`,
+`analysis/queue_d52d_seeds.sh`, `analysis/pick_followup.py`. Results are in
+`results/rule_cores_2026_11_30/followup2/`, `results/rule_cores_2026_12_02a/`,
+`results/d52d_seeds_2026_12_02/` and `results/overnight_2026_12_02_bic.csv`.
+The climb step files (candidate lists and race verdicts) are packed in each
+directory's `bulk_climb_steps.tar.zst`.
+
+**A. F45 follow-up on 30 more F62 winners (3.3 h).** F62 ran the follow-up on
+5 winners: alternating radius-3 climbs and m0/m1 top-byte sweeps, at most 4
+cycles. This run took the 30 best distinct F62 winners not already polished,
+at least 8 of them ≥ 5 bits from known cores (`pick_followup.py`).
+- 20 of 30 improved. The median gain among those was about 0.004, and the
+  largest was 0.0103 (0.11235 → 0.10201). 10 of the 30 ends are below 0.10704,
+  against 1 of the 30 starts.
+- Best ends: `[16 e63f2ab3 15 748a3657 15]` 0.10183 (from 0.11017),
+  `[16 9e3f2d4b 15 549635a7 15]` 0.10201, `[16 f8832ab3 15 de35b4d7 15]`
+  0.10213, `[16 1300d52d 15 3cadcb47 15]` 0.10243, and
+  `[16 24ff2ab3 15 51b22d37 15]` 0.10367. All but 1300 are in the
+  record's/F30's basin (2ab3, 2d4b and 2ab5 m0 cores).
+- **New basin d52d/cb47.** The far-from-known F62 winner
+  `[16 9500d32d 15 b0adcb47 15]` (0.10970, 6 bits from every known good core)
+  polished to `[16 1300d52d 15 3cadcb47 15]` = **0.10242948788799176**
+  (GPU and CPU agree).
+
+**More seeds for d52d/cb47 (45 min, run alongside).** Unconstrained races
+(`race_list.py`, F60 settings, base seed 921) went from three family members
+on distinct low-16 cores, 8 seeds each. The three best distinct race ends were
+then polished.
+
+| start | 8 race ends | after polish |
+|---|---|---|
+| `[16 1300d52d 15 3cadcb47 15]` 0.10243 | all 8 stay at 0.10243 | unchanged |
+| `[16 9500d32d 15 b0adcb47 15]` 0.10970 | 7 × `…bcadcb47` 0.10621, 1 × 0.10780 | → 1300d52d/3cadcb47 |
+| `[16 0f02532d 15 c2b9cb47 15]` (F62 start, 0.15181) | 0.11388 to 0.13516 | `1b03532d/b8adcb47` → 1300d52d/3cadcb47 |
+
+All three polish paths end at the same mixer, so 0.10243 is the floor of this
+basin as far as these moves reach. Its exact BIC is the useful part: the worst
+cell is (2, 17) at **−0.3346**, at F53's 1/3 floor. This is a new point on
+the README's low-correlation frontier, 0.0046 below TheIronBorn's 0.10704 at
+nearly the same worst pair (0.3346 against 0.3334) and 0.065 lower in |corr| than `9c013335`
+(0.10207 at 0.4000). It is also the first known mixer below 0.10704 with
+worst pair under F52's 0.397. In the F62 atlas sense the core is novel: the m1 core cb47
+also appears in several seed-22 winners below (275f2b2b/8d2dcb47 0.10569,
+47032b2b/6d4dcb47, 641f2d2d/d6d1cb47).
+
+**B. Replicate of F62 with new seeds (2.2 h).** `rule_cores.py --seed 22`
+excluded all 41 atlas families below 0.11 (F62: 29). Stage 2 used `--seed 2`,
+because F62 had reused the default stage-2 high-half draws, which also gave
+F43's and F61's best starts. Everything else matched F62.
+
+| pool | exact starts best / 10% / 50% | races | 1% | 10% | 50% | < 0.115 | < 0.10704 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| seed 22, race seed 1 | 0.176 / 0.212 / 0.265 | 300 | 0.11308 | 0.12156 | 0.13555 | 6 | 1 |
+| seed 22, race seed 2 | | 300 | 0.11054 | 0.12221 | 0.13641 | 9 | 1 |
+| F62 (seed 21), race seed 1 | 0.143 / 0.173 / 0.205 | 300 | 0.10834 | 0.11458 | 0.13095 | 34 | 2 |
+| F61 random cores, race seed 1 | | 305 | 0.11036 | 0.12089 | 0.13902 | 7 | 1 |
+
+- **F62's advantage mostly does not replicate.** With fresh high halves and
+  12 more families excluded, rule-built starts race to winners close to
+  F61's random-core control. F62's 3× count below 0.115 is at least partly
+  due to its stage-2 high-half draws and its smaller exclusion list, not the
+  core rules alone. This run cannot separate the two causes.
+- The starts are worse too (median 0.265 against 0.205), so most of the
+  difference is already there before racing.
+
+**C. Follow-up on 20 seed-22 winners (3.7 h, cut at 07:00 after 17).** 13 of
+17 improved.
+- **`[16 9f032ad3 15 b759b597 15]` (0.11247) → `[16 bf0332d3 15 b159b597 15]`
+  = 0.09850600728469938** in one climb (GPU and CPU agree). A second cycle
+  found nothing better, so it is a radius-3 optimum and best in each top
+  byte.
+  - It is the second best known 2-round 32-bit mixer, after the record
+    (0.09602), and below F30 (0.09873).
+  - It is in F30's family: m0 has F30's core 32d3, and m1's low 16 bits
+    b597 differ from F30's 3597 in bit 15.
+  - Its exact worst BIC cell is (2, 17) at 0.60294, the same as F30's to
+    7 digits, with rms ×1000 10.8 against F30's 11.3.
+  - So it replaces F30 on the frontier at equal |corr|.
+- Others: `[16 cd074d35 15 cba8ca5d 15]` 0.10224 (from 0.11308; worst cell
+  0.5007 at input bit 15), `[16 0fbcd2b3 15 42ca34d7 15]` 0.10400,
+  `[16 2840d553 15 be51b537 15]` 0.10462.
+
+**Exact BIC of the notable ends** (`mixlab exact --bic`):
+
+| Mixer | Exact bias | worst cell | rms ×1000 |
+|---|---:|---|---:|
+| `[16 bf0332d3 15 b159b597 15]` | 0.09851 | (2, 17) 0.6029 | 10.8 |
+| `[16 e63f2ab3 15 748a3657 15]` | 0.10183 | (2, 17) 0.6664 | 9.1 |
+| `[16 9e3f2d4b 15 549635a7 15]` | 0.10201 | (2, 17) 0.6461 | 11.0 |
+| `[16 f8832ab3 15 de35b4d7 15]` | 0.10213 | (2, 17) 0.6664 | 9.1 |
+| `[16 cd074d35 15 cba8ca5d 15]` | 0.10224 | (2, 17) 0.5007 | 15.9 |
+| `[16 1300d52d 15 3cadcb47 15]` | 0.10243 | (2, 17) −0.3346 | 8.6 |
+| `[16 2840d553 15 be51b537 15]` | 0.10462 | (2, 17) −0.6666 | 8.8 |
+
+**Takeaways.**
+- Both records since F61 came from short races plus this follow-up. Tonight
+  the follow-up again did most of the work: 33 of 47 polishes improved, by up
+  to 0.0140 (seed-22's 9f03 → bf03). A race winner's bias says little about
+  where it ends after polishing: 0.09851 came from the 6th best seed-22
+  winner, and 0.10243 from the 10th best F62 winner.
+- So, at the current budget, polishing more race winners is the best use of
+  time, ahead of running more starts. Even the best rule-built starts barely
+  beat random cores once their high-half draws are fresh.
+
+- **Sub-0.10704 mixers: 1,087 new.** `collect_explored32.py` now lists
+  110,402 exact specs (2,766 below 0.10704), up from 52,415 (1,679). Most
+  are scored climb neighbours.
+- **Limits.** One race per start per seed, and one follow-up per winner. The
+  climb uses racing verdicts for the worse neighbours (F13 drop rate). The
+  replicate changes two things at once (stage-2 seed and exclusion list).
+  The 07:00 cut left 3 of the 20 seed-22 picks unpolished, the seed-23
+  replicate was not run, and the d52d/cb47 core has not been tried at other
+  shift templates.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the

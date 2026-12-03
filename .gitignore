@@ -34,3 +34,12 @@ results/core64/search/s1_p28.csv
 results/core64/search/d1_p28.csv
 results/core64/search/s1_specs.txt
 results/core64/search/d1_specs.txt
+results/rule_cores_2026_12_02a/screen1.csv
+results/rule_cores_2026_12_02a/stage1.csv
+# climb step candidates and race verdicts: packed in each dir's bulk_climb_steps.tar.zst
+results/rule_cores_2026_11_30/followup2/**/step*_k[0-9].csv
+results/rule_cores_2026_11_30/followup2/**/step*_k[0-9].race.txt
+results/rule_cores_2026_12_02a/followup/**/step*_k[0-9].csv
+results/rule_cores_2026_12_02a/followup/**/step*_k[0-9].race.txt
+results/d52d_seeds_2026_12_02/**/step*_k[0-9].csv
+results/d52d_seeds_2026_12_02/**/step*_k[0-9].race.txt

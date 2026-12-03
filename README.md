@@ -7,23 +7,27 @@
 
 Avalanche bias: **0.09601662154314489**
 
-(FINDINGS F61; the previous best, `[16 4b0332d3 15 549a3597 15]` = 0.09873011186879989, is F30.)
+(FINDINGS F61; the previous best, `[16 4b0332d3 15 549a3597 15]` = 0.09873011186879989, is F30.
+The second best known is `[16 bf0332d3 15 b159b597 15]` = 0.09850600728469938, F65.)
 
 ### Low-correlation two-round 32-bit frontier
 
 The record's worst output-bit pair has exact single-bit correlation 0.627 (F30's: 0.603),
-and every two-round mixer below 0.10704 has at least 0.397 (FINDINGS F52).
 At 15/15/15, 16/15/15 and 17/15/15 no mixer can go below 0.33328: an
 exhaustive scan of every low-bit core shows the (2, 17) pair never does (F53).
-Races from all 198 cores near that floor did not beat TheIronBorn's 0.10704.
+Races from all 198 cores near that floor did not beat TheIronBorn's 0.10704,
+but a polished race winner from a new core (d52d/cb47, F65) reaches 0.10243
+at 0.3346, essentially on that floor.
 These are the best known exact biases at lower worst-pair |corr|, all exact
 over 2^32 inputs (`mixlab exact --bic`):
 
 | Mixer | Exact bias | Max \|corr\| |
 |---|---:|---:|
 | `[16 c7032ab3 15 2e35cb29 15]` (record) | 0.09602 | 0.6266 |
+| `[16 bf0332d3 15 b159b597 15]` (F65) | 0.09851 | 0.6029 |
 | `[16 4b0332d3 15 549a3597 15]` (F30) | 0.09873 | 0.6029 |
 | `[16 9c013335 15 335a2d97 15]` | 0.10207 | 0.4000 |
+| `[16 1300d52d 15 3cadcb47 15]` (F65) | 0.10243 | 0.3346 |
 | `[16 21f0aaad 15 735a2d97 15]` (TheIronBorn) | 0.10704 | 0.3334 |
 | `[16 750732cb 15 42d72537 14]` | 0.12931 | 0.1389 |
 | `[16 760f3553 15 26521a93 14]` | 0.12990 | 0.0816 |
@@ -33,7 +37,8 @@ over 2^32 inputs (`mixlab exact --bic`):
 | `[16 7470aaad 15 3e521593 12]` | 0.20469 | 0.0124 |
 | `[16 f83cd553 15 9acb1ad9 12]` | 0.21218 | 0.0084 |
 
-(F60 moved the s2 = 13 and s2 = 12 points by racing the race ends again.)
+(F60 moved the s2 = 13 and s2 = 12 points by racing the race ends again.
+F65's bf03 ties F30's worst pair to 7 digits, 0.60294 for both.)
 
 
 ## Current best three-round 32-bit hash

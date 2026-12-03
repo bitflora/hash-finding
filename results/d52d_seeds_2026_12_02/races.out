@@ -1,0 +1,52 @@
+exact [16 1300d52d 15 3cadcb47 15] 0.10243
+exact [16 9500d32d 15 b0adcb47 15] 0.10970
+exact [16 0f02532d 15 c2b9cb47 15] 0.15181
+race [16 1300d52d 15 3cadcb47 15] seed#0 (exact 0.10243)
+best [16 1300d52d 15 3cadcb47 15]  score 0.1024294879
+race [16 1300d52d 15 3cadcb47 15] seed#1 (exact 0.10243)
+best [16 1300d52d 15 3cadcb47 15]  score 0.1024294879
+race [16 1300d52d 15 3cadcb47 15] seed#2 (exact 0.10243)
+best [16 1300d52d 15 3cadcb47 15]  score 0.1024294879
+race [16 1300d52d 15 3cadcb47 15] seed#3 (exact 0.10243)
+best [16 1300d52d 15 3cadcb47 15]  score 0.1024294879
+race [16 1300d52d 15 3cadcb47 15] seed#4 (exact 0.10243)
+best [16 1300d52d 15 3cadcb47 15]  score 0.1024294879
+race [16 1300d52d 15 3cadcb47 15] seed#5 (exact 0.10243)
+best [16 1300d52d 15 3cadcb47 15]  score 0.1024294879
+race [16 1300d52d 15 3cadcb47 15] seed#6 (exact 0.10243)
+best [16 1300d52d 15 3cadcb47 15]  score 0.1024294879
+race [16 1300d52d 15 3cadcb47 15] seed#7 (exact 0.10243)
+best [16 1300d52d 15 3cadcb47 15]  score 0.1024294879
+race [16 9500d32d 15 b0adcb47 15] seed#0 (exact 0.10970)
+best [16 9500d32d 15 bcadcb47 15]  score 0.1062099962
+race [16 9500d32d 15 b0adcb47 15] seed#1 (exact 0.10970)
+best [16 9500d32d 15 bcadcb47 15]  score 0.1062099962
+race [16 9500d32d 15 b0adcb47 15] seed#2 (exact 0.10970)
+best [16 9500d32d 15 bcadcb47 15]  score 0.1062099962
+race [16 9500d32d 15 b0adcb47 15] seed#3 (exact 0.10970)
+best [16 9500d32d 15 bcadcb47 15]  score 0.1062099962
+race [16 9500d32d 15 b0adcb47 15] seed#4 (exact 0.10970)
+best [16 9500d32d 15 bcadcb47 15]  score 0.1062099962
+race [16 9500d32d 15 b0adcb47 15] seed#5 (exact 0.10970)
+best [16 9500d32d 15 bcadcb47 15]  score 0.1062099962
+race [16 9500d32d 15 b0adcb47 15] seed#6 (exact 0.10970)
+best [16 9500d32d 15 bcadcb47 15]  score 0.1062099962
+race [16 9500d32d 15 b0adcb47 15] seed#7 (exact 0.10970)
+best [16 9500d32d 15 d8adcb47 15]  score 0.1077953100
+race [16 0f02532d 15 c2b9cb47 15] seed#0 (exact 0.15181)
+best [16 5500d32d 15 d6d1cb47 15]  score 0.1153436663
+race [16 0f02532d 15 c2b9cb47 15] seed#1 (exact 0.15181)
+best [16 1b03532d 15 b8adcb47 15]  score 0.1138829199
+race [16 0f02532d 15 c2b9cb47 15] seed#2 (exact 0.15181)
+best [16 1b03532d 15 b8adcb47 15]  score 0.1138829199
+race [16 0f02532d 15 c2b9cb47 15] seed#3 (exact 0.15181)
+best [16 1b02532d 15 d2b9cb47 15]  score 0.1351588941
+race [16 0f02532d 15 c2b9cb47 15] seed#4 (exact 0.15181)
+best [16 c502532d 15 d2b9cb47 15]  score 0.1339946905
+race [16 0f02532d 15 c2b9cb47 15] seed#5 (exact 0.15181)
+best [16 c502532d 15 8ab9cb47 15]  score 0.1340998221
+race [16 0f02532d 15 c2b9cb47 15] seed#6 (exact 0.15181)
+best [16 1d00d32d 15 d6d1cb47 15]  score 0.1153329470
+race [16 0f02532d 15 c2b9cb47 15] seed#7 (exact 0.15181)
+best [16 4b00d32d 15 d6d1cb47 15]  score 0.1099767063
+done
