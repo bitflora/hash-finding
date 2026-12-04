@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16/15/15 Constant Map</title>
+<style>
+:root {
+  --paper: #f3f0e8;
+  --card: #fbfaf6;
+  --ink: #1b1a17;
+  --ink-2: #56534c;
+  --muted: #8a857a;
+  --rule: #ded8cb;
+  --rule-soft: #e9e4d9;
+  --accent: #1e5f8a;
+  --green: #1a9850;
+  --red: #d73027;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 520px at 12% -8%, #fbf8ef 0%, transparent 68%),
+    var(--paper);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button, select, input { font: inherit; color: inherit; }
+button, select {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 6px 9px;
+}
+button { cursor: pointer; }
+button:hover, select:hover { border-color: #b9b2a3; }
+button:active { transform: translateY(1px); }
+button.quiet { background: transparent; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 34px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+header { display: flex; flex-direction: column; gap: 7px; }
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+h1 {
+  margin: 0;
+  font-size: clamp(27px, 4vw, 38px);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.lede { margin: 0; max-width: 78ch; color: var(--ink-2); }
+.lede code, .mono { font-family: var(--mono); font-size: 0.88em; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: end;
+  padding: 12px 14px;
+  background: rgba(251, 250, 246, 0.72);
+  border: 1px solid var(--rule-soft);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+}
+.ctl { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ctl > span, .legend-title {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.check { display: inline-flex; align-items: center; gap: 7px; padding: 6px 2px; cursor: pointer; user-select: none; }
+.check input { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
+.spread { display: flex; align-items: center; gap: 8px; }
+.spread input { width: 118px; accent-color: var(--accent); }
+.spread output { font-family: var(--mono); font-size: 12px; color: var(--ink-2); min-width: 34px; text-align: right; }
+.view-buttons { display: flex; gap: 7px; }
+
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 16px;
+  align-items: start;
+}
+.plot-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  min-height: 420px;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.7) inset, 0 10px 34px rgba(54, 47, 34, 0.06);
+}
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#plot { touch-action: none; cursor: grab; }
+#plot.dragging { cursor: grabbing; }
+#overlay { pointer-events: none; }
+.plot-hint {
+  position: absolute;
+  left: 14px;
+  bottom: 9px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  pointer-events: none;
+  letter-spacing: 0.01em;
+}
+.tip {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  max-width: 310px;
+  padding: 8px 10px;
+  background: rgba(251, 250, 246, 0.97);
+  border: 1px solid #cfc8ba;
+  border-radius: 8px;
+  box-shadow: 0 8px 26px rgba(38, 32, 22, 0.14);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.tip[hidden] { display: none; }
+.tip .spec { font-family: var(--mono); font-size: 11.5px; }
+.tip .big { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tip .k { color: var(--muted); }
+
+.sidebar { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 14px 15px;
+}
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; }
+.stat b { display: block; font-size: 22px; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.stat span { display: block; color: var(--muted); font-size: 11.5px; margin-top: 1px; }
+
+.legend-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 9px; }
+.legend-head span { font-size: 11px; color: var(--muted); }
+.legend-scale { display: grid; grid-template-columns: 16px 1fr; gap: 8px; align-items: stretch; height: 136px; }
+.legend-bar {
+  border-radius: 4px;
+  border: 1px solid rgba(27, 26, 23, 0.10);
+  background: linear-gradient(to top, #1a9850 0%, #91cf60 30%, #fee08b 55%, #fc8d59 78%, #d73027 100%);
+}
+.legend-ticks { display: flex; flex-direction: column; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); }
+.legend-ticks span { display: flex; justify-content: space-between; gap: 8px; }
+.legend-ticks em { font-style: normal; color: var(--muted); }
+.legend-note { margin: 10px 0 0; color: var(--muted); font-size: 11.5px; }
+
+.selection { min-height: 86px; }
+.selection .spec { font-family: var(--mono); font-size: 11.5px; overflow-wrap: anywhere; }
+.selection .bias { font-size: 25px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.selection .meta { color: var(--muted); font-size: 11.5px; }
+.selection .empty { color: var(--muted); font-size: 12.5px; }
+.copy-row { display: flex; gap: 7px; margin-top: 9px; }
+.copy-row button { font-size: 12px; padding: 4px 8px; }
+
+.toplist { display: flex; flex-direction: column; gap: 1px; margin-top: 7px; }
+.toprow {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  gap: 7px;
+  align-items: baseline;
+  padding: 5px 3px;
+  border: 0;
+  border-bottom: 1px solid var(--rule-soft);
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.toprow:last-child { border-bottom: 0; }
+.toprow:hover { background: #f4f1e8; }
+.toprow .rank { color: var(--muted); font-family: var(--mono); font-size: 10.5px; }
+.toprow .spec { font-family: var(--mono); font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toprow .b { font-family: var(--mono); font-size: 11px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px 28px;
+  padding: 4px 2px 0;
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+.notes h2 {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.notes p { margin: 0; }
+.notes code { font-family: var(--mono); font-size: 0.9em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 880px) {
+  .wrap { padding: 24px 14px 44px; }
+  .board { grid-template-columns: 1fr; }
+  .sidebar { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .sidebar .panel:first-child { grid-column: 1 / -1; }
+  .plot-card { min-height: 0; }
+}
+@media (max-width: 560px) {
+  .sidebar { grid-template-columns: 1fr; }
+  .controls { gap: 9px 12px; }
+  .spread input { width: 86px; }
+  .plot-hint { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="eyebrow">2-round 32-bit mixer atlas · exact bias</div>
+    <h1>Every known <span class="mono">[16 x 15 y 15]</span> constant</h1>
+    <p class="lede">Each point is a low-bit <em>core</em> of the two 32-bit multipliers, <span class="mono">x&nbsp;mod&nbsp;2¹⁶</span> and <span class="mono">y&nbsp;mod&nbsp;2¹⁶</span>. Colour is the best exact avalanche bias among every exactly scored mixer with that core. Each core paints a soft area, so neighbouring regions blend and unexplored paper stays blank.</p>
+  </header>
+
+  <section class="controls" aria-label="View controls">
+    <label class="ctl"><span>Axes</span>
+      <select id="axes">
+        <option value="16">low 16 bits</option>
+        <option value="12">low 12 bits</option>
+        <option value="8">low 8 bits</option>
+      </select>
+    </label>
+    <label class="ctl"><span>Bias colours</span>
+      <select id="range">
+        <option value="0.09,0.20" selected>0.09 – 0.20 (0.9 – 2.0 ×10)</option>
+        <option value="0.09,0.15">0.09 – 0.15</option>
+        <option value="0.09,0.30">0.09 – 0.30</option>
+        <option value="0.09,1.00">0.09 – 1.00</option>
+        <option value="0.09,2.00">0.09 – 2.00</option>
+        <option value="0.90,2.00">0.90 – 2.00</option>
+      </select>
+    </label>
+    <div class="ctl"><span>Fold</span>
+      <label class="check"><input id="fold" type="checkbox" checked> ±m together</label>
+    </div>
+    <label class="ctl"><span>Blob size</span>
+      <span class="spread"><input id="spread" type="range" min="2" max="24" step="1" value="9"><output id="spread-out">9%</output></span>
+    </label>
+    <div class="ctl"><span>Extent</span>
+      <div class="view-buttons">
+        <button id="fit" type="button">Fit data</button>
+        <button id="full" type="button" class="quiet">Full range</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="board">
+    <div class="plot-card" id="plot-card">
+      <canvas id="plot" aria-label="Bias map of 16/15/15 multiplier cores"></canvas>
+      <canvas id="overlay" aria-hidden="true"></canvas>
+      <div class="plot-hint">drag to pan · wheel to zoom · double-click to fit</div>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="panel">
+        <div class="stats">
+          <div class="stat"><b id="n-rows">—</b><span>exact mixers</span></div>
+          <div class="stat"><b id="n-cores">—</b><span>cores mapped</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="legend-head"><span class="legend-title">Exact bias</span><span>lower = greener</span></div>
+        <div class="legend-scale">
+          <div class="legend-bar" aria-hidden="true"></div>
+          <div class="legend-ticks" id="legend-ticks"></div>
+        </div>
+        <p class="legend-note">Best exact score over all 2³² inputs. Values beyond the ramp clamp to its end colours.</p>
+      </div>
+
+      <div class="panel selection" id="selection">
+        <div class="empty">Hover a coloured region for its best known mixer. Click a region or a list entry to pin it.</div>
+      </div>
+
+      <div class="panel">
+        <div class="legend-head"><span class="legend-title">Best regions</span><span>click to locate</span></div>
+        <div class="toplist" id="toplist"></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="notes">
+    <div>
+      <h2>What is drawn</h2>
+      <p>All exactly scored mixers in <code>results/explored32.csv</code> with shifts <code>[16 m0 15 m1 15]</code>. A core is the pair <code>(m0 &amp; 0xffff, m1 &amp; 0xffff)</code>; mixers that share one are pooled and the best bias wins. Hover shows the spec, score and how many exact mixers share the core.</p>
+    </div>
+    <div>
+      <h2>How to read it</h2>
+      <p>Position is only the low 16 bits; the high halves are deliberately collapsed because the low-bit core carries most of a two-round mixer's quality. The coloured blobs are a soft field, not measurements between known points. White paper means no known core nearby.</p>
+    </div>
+    <div>
+      <h2>Reference points</h2>
+      <p id="refs">The current best and TheIronBorn's published mixer are marked on the map. Regenerate the data with <code>python analysis/make_constellation32.py</code>, then serve <code>viz/</code> over HTTP.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const TAU = Math.PI * 2;
+  const BEST = { spec: "[16 c7032ab3 15 2e35cb29 15]", bias: 0.09601662154314489, label: "current best" };
+  const REF = { spec: "[16 21f0aaad 15 735a2d97 15]", bias: 0.107043081669, label: "TheIronBorn" };
+
+  const PALETTE = [
+    [0.00, [26, 152, 80]],
+    [0.30, [145, 207, 96]],
+    [0.55, [254, 224, 139]],
+    [0.78, [252, 141, 89]],
+    [1.00, [215, 48, 39]],
+  ];
+
+  const state = {
+    bits: 16,
+    fold: true,
+    domain: [0.09, 0.20],
+    spread: 9,
+    view: null,
+    extent: "fit",
+    selected: null,
+    hovered: null,
+  };
+
+  let raw = [];
+  let points = [];          // aggregated by projected position, ascending best
+  let drawOrder = [];       // same points, descending bias (worst first)
+  let byBias = [];
+  let geometry = null;
+  let fieldScale = 1;
+  let drag = null;
+  let frame = 0;
+  let hoverFrame = 0;
+  let sprites = [];
+  const spriteCache = new Map();
+
+  const plot = $("#plot");
+  const overlay = $("#overlay");
+  const plotCard = $("#plot-card");
+  const tip = $("#tip");
+  const pctx = plot.getContext("2d");
+  const octx = overlay.getContext("2d");
+  const field = document.createElement("canvas");
+  const fctx = field.getContext("2d");
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const maskFor = (bits) => (1 << bits) - 1;
+  const foldedMax = (bits) => (1 << (bits - 1));
+
+  function fmtBias(v) {
+    if (v < 0.1) return v.toFixed(6);
+    if (v < 1) return v.toFixed(5);
+    return v.toFixed(3);
+  }
+
+  function hexCore(v, bits) {
+    return "0x" + (v & maskFor(bits)).toString(16).toUpperCase().padStart(bits / 4, "0");
+  }
+
+  function parseSpec(spec) {
+    const m = spec.match(/^\[(\d+) ([0-9a-f]+) (\d+) ([0-9a-f]+) (\d+)\]$/i);
+    if (!m) return null;
+    return { m0: parseInt(m[2], 16), m1: parseInt(m[4], 16) };
+  }
+
+  function project(m0, m1) {
+    const mask = maskFor(state.bits);
+    let x = m0 & mask;
+    let y = m1 & mask;
+    if (state.fold) {
+      x = Math.min(x, (-x) & mask);
+      y = Math.min(y, (-y) & mask);
+    }
+    return [x, y];
+  }
+
+  function projectSpec(spec) {
+    const p = parseSpec(spec);
+    return p ? project(p.m0, p.m1) : null;
+  }
+
+  // --- colour -------------------------------------------------------------
+
+  function paletteAt(t) {
+    t = clamp(t, 0, 1);
+    for (let i = 1; i < PALETTE.length; i++) {
+      const [t1, c1] = PALETTE[i];
+      if (t <= t1) {
+        const [t0, c0] = PALETTE[i - 1];
+        const f = (t - t0) / (t1 - t0 || 1);
+        return [
+          Math.round(c0[0] + (c1[0] - c0[0]) * f),
+          Math.round(c0[1] + (c1[1] - c0[1]) * f),
+          Math.round(c0[2] + (c1[2] - c0[2]) * f),
+        ];
+      }
+    }
+    return PALETTE[PALETTE.length - 1][1];
+  }
+
+  function colourForBias(bias) {
+    const [lo, hi] = state.domain;
+    return paletteAt((bias - lo) / (hi - lo));
+  }
+
+  function buildSprites() {
+    sprites = [];
+    spriteCache.clear();
+    const steps = 64;
+    for (let i = 0; i < steps; i++) {
+      const [r, g, b] = paletteAt(i / (steps - 1));
+      const c = document.createElement("canvas");
+      c.width = c.height = 144;
+      const g2 = c.getContext("2d");
+      const grad = g2.createRadialGradient(72, 72, 0, 72, 72, 72);
+      grad.addColorStop(0.00, `rgba(${r},${g},${b},0.62)`);
+      grad.addColorStop(0.18, `rgba(${r},${g},${b},0.48)`);
+      grad.addColorStop(0.46, `rgba(${r},${g},${b},0.23)`);
+      grad.addColorStop(0.74, `rgba(${r},${g},${b},0.06)`);
+      grad.addColorStop(1.00, `rgba(${r},${g},${b},0)`);
+      g2.fillStyle = grad;
+      g2.fillRect(0, 0, 144, 144);
+      sprites.push(c);
+      spriteCache.set((r << 16) | (g << 8) | b, c);
+    }
+  }
+
+  function spriteForBias(bias) {
+    const [lo, hi] = state.domain;
+    const t = clamp((bias - lo) / (hi - lo), 0, 1);
+    return sprites[Math.round(t * (sprites.length - 1))];
+  }
+
+  function updateLegend() {
+    const [lo, hi] = state.domain;
+    const mid = Math.exp((Math.log(lo) + Math.log(hi)) / 2);
+    const vals = [hi, (hi + mid) / 2, mid, (lo + mid) / 2, lo];
+    const label = (v) => v >= 1 ? v.toFixed(2) : v.toFixed(3);
+    $("#legend-ticks").innerHTML = vals.map((v, i) =>
+      `<span><b>${label(v)}</b>${i === 0 ? "<em>red</em>" : i === 4 ? "<em>green</em>" : ""}</span>`
+    ).join("");
+  }
+
+  // --- data ---------------------------------------------------------------
+
+  function aggregate() {
+    const bucket = new Map();
+    for (const row of raw) {
+      const [m0, m1, best, median, count, spec] = row;
+      const [x, y] = project(m0, m1);
+      const key = x * 131072 + y;
+      const cur = bucket.get(key);
+      if (!cur) {
+        bucket.set(key, { x, y, bias: best, median, count, spec, core0: x, core1: y });
+      } else {
+        cur.count += count;
+        if (best < cur.bias) {
+          cur.bias = best;
+          cur.spec = spec;
+          cur.median = median;
+        }
+      }
+    }
+    points = [...bucket.values()].sort((a, b) => a.bias - b.bias);
+    drawOrder = points.slice().sort((a, b) => b.bias - a.bias);
+    byBias = points;
+    $("#n-cores").textContent = points.length.toLocaleString();
+    $("#n-rows").textContent = raw.reduce((s, p) => s + p[4], 0).toLocaleString();
+    renderTopList();
+  }
+
+  function quantile(sorted, q) {
+    if (!sorted.length) return 0;
+    const pos = clamp(q, 0, 1) * (sorted.length - 1);
+    const lo = Math.floor(pos), hi = Math.ceil(pos);
+    return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+  }
+
+  function fitView() {
+    if (!points.length) {
+      const top = foldedMax(state.bits);
+      state.view = { x0: 0, x1: top, y0: 0, y1: top };
+      return;
+    }
+    const xs = points.map(p => p.x).sort((a, b) => a - b);
+    const ys = points.map(p => p.y).sort((a, b) => a - b);
+    const fullTop = state.fold ? foldedMax(state.bits) : maskFor(state.bits);
+    let x0 = quantile(xs, 0.005), x1 = quantile(xs, 0.995);
+    let y0 = quantile(ys, 0.005), y1 = quantile(ys, 0.995);
+    if (x1 - x0 < 16) { x0 -= 8; x1 += 8; }
+    if (y1 - y0 < 16) { y0 -= 8; y1 += 8; }
+    const px = Math.max(16, (x1 - x0) * 0.06);
+    const py = Math.max(16, (y1 - y0) * 0.06);
+    x0 -= px; x1 += px; y0 -= py; y1 += py;
+    state.view = {
+      x0: clamp(x0, 0, fullTop), x1: clamp(x1, 0, fullTop),
+      y0: clamp(y0, 0, fullTop), y1: clamp(y1, 0, fullTop),
+    };
+    if (state.view.x1 <= state.view.x0) state.view.x1 = Math.min(fullTop, state.view.x0 + 32);
+    if (state.view.y1 <= state.view.y0) state.view.y1 = Math.min(fullTop, state.view.y0 + 32);
+    state.extent = "fit";
+  }
+
+  function fullView() {
+    const top = state.fold ? foldedMax(state.bits) : maskFor(state.bits);
+    state.view = { x0: 0, x1: top, y0: 0, y1: top };
+    state.extent = "full";
+  }
+
+  // --- layout and drawing -------------------------------------------------
+
+  function sizeCanvas(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, plotCard.clientWidth);
+    const h = Math.max(1, plotCard.clientHeight);
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    canvas.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, dpr };
+  }
+
+  function makeGeometry(w, h) {
+    const m = { l: 55, r: 18, t: 18, b: 42 };
+    const pw = Math.max(20, w - m.l - m.r);
+    const ph = Math.max(20, h - m.t - m.b);
+    const v = state.view;
+    return {
+      w, h, m, pw, ph, v,
+      sx: (x) => m.l + ((x - v.x0) / (v.x1 - v.x0)) * pw,
+      sy: (y) => m.t + (1 - (y - v.y0) / (v.y1 - v.y0)) * ph,
+      ix: (px) => v.x0 + ((px - m.l) / pw) * (v.x1 - v.x0),
+      iy: (py) => v.y0 + (1 - (py - m.t) / ph) * (v.y1 - v.y0),
+    };
+  }
+
+  function niceStep(span, target) {
+    const rawStep = span / Math.max(1, target);
+    const p = Math.pow(10, Math.floor(Math.log10(rawStep)));
+    const n = rawStep / p;
+    const mult = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;
+    return mult * p;
+  }
+
+  function tickLabel(v, bits) {
+    return "0x" + Math.round(v).toString(16).toUpperCase().padStart(bits / 4, "0");
+  }
+
+  function drawGrid(geo, c) {
+    const { m, pw, ph, v } = geo;
+    c.save();
+    c.strokeStyle = "rgba(27,26,23,0.075)";
+    c.lineWidth = 1;
+    c.font = "10.5px " + getComputedStyle(document.body).getPropertyValue("--mono");
+    c.fillStyle = "rgba(86,83,76,0.9)";
+    c.textAlign = "center";
+    c.textBaseline = "top";
+
+    const xs = niceStep(v.x1 - v.x0, 6);
+    const ys = niceStep(v.y1 - v.y0, 6);
+    const xStart = Math.ceil(v.x0 / xs) * xs;
+    for (let x = xStart; x <= v.x1 + xs * 0.001; x += xs) {
+      const X = geo.sx(x);
+      if (X < m.l - 1 || X > m.l + pw + 1) continue;
+      c.beginPath(); c.moveTo(X, m.t); c.lineTo(X, m.t + ph); c.stroke();
+      c.fillText(tickLabel(x, state.bits), X, m.t + ph + 9);
+    }
+    c.textAlign = "right";
+    c.textBaseline = "middle";
+    const yStart = Math.ceil(v.y0 / ys) * ys;
+    for (let y = yStart; y <= v.y1 + ys * 0.001; y += ys) {
+      const Y = geo.sy(y);
+      if (Y < m.t - 1 || Y > m.t + ph + 1) continue;
+      c.beginPath(); c.moveTo(m.l, Y); c.lineTo(m.l + pw, Y); c.stroke();
+      c.fillText(tickLabel(y, state.bits), m.l - 8, Y);
+    }
+
+    c.strokeStyle = "rgba(27,26,23,0.18)";
+    c.strokeRect(m.l, m.t, pw, ph);
+
+    c.fillStyle = "rgba(86,83,76,0.95)";
+    c.font = "11px " + getComputedStyle(document.body).getPropertyValue("--sans");
+    c.textAlign = "center";
+    c.textBaseline = "bottom";
+    c.fillText(`low ${state.bits} bits of m0${state.fold ? "   ·   ±m folded" : ""}`, m.l + pw / 2, m.t + ph + 33);
+    c.save();
+    c.translate(13, m.t + ph / 2);
+    c.rotate(-Math.PI / 2);
+    c.textAlign = "center";
+    c.textBaseline = "top";
+    c.fillText(`low ${state.bits} bits of m1`, 0, 0);
+    c.restore();
+    c.restore();
+  }
+
+  function drawField(geo) {
+    const quality = clamp(980 / Math.max(geo.pw, geo.ph), 0.55, 1);
+    const fw = Math.max(80, Math.round(geo.pw * quality));
+    const fh = Math.max(80, Math.round(geo.ph * quality));
+    if (field.width !== fw || field.height !== fh) {
+      field.width = fw;
+      field.height = fh;
+    }
+    fctx.setTransform(1, 0, 0, 1, 0, 0);
+    fctx.clearRect(0, 0, fw, fh);
+    fctx.globalCompositeOperation = "source-over";
+
+    const sx = (x) => ((x - geo.v.x0) / (geo.v.x1 - geo.v.x0)) * fw;
+    const sy = (y) => (1 - (y - geo.v.y0) / (geo.v.y1 - geo.v.y0)) * fh;
+    const r = Math.max(3, Math.min(fw, fh) * state.spread / 100);
+    const [lo, hi] = state.domain;
+
+    for (const p of drawOrder) {
+      const X = sx(p.x);
+      const Y = sy(p.y);
+      if (X < -r || X > fw + r || Y < -r || Y > fh + r) continue;
+      const sprite = spriteForBias(p.bias);
+      // Bad scores still mark their region, but fade much further toward paper
+      // than good ones, so the green cores carry the shape of the map.
+      const q = clamp((hi - p.bias) / (hi - lo), 0, 1);
+      fctx.globalAlpha = 0.16 + 0.84 * Math.pow(q, 0.7);
+      fctx.drawImage(sprite, X - r, Y - r, r * 2, r * 2);
+    }
+    fctx.globalAlpha = 1;
+    return { fw, fh, quality, r };
+  }
+
+  function draw() {
+    if (!state.view) return;
+    const { w, h, dpr } = sizeCanvas(plot);
+    geometry = makeGeometry(w, h);
+    pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pctx.clearRect(0, 0, w, h);
+    pctx.fillStyle = "#fbfaf6";
+    pctx.fillRect(0, 0, w, h);
+
+    drawField(geometry);
+    pctx.save();
+    pctx.beginPath();
+    pctx.rect(geometry.m.l, geometry.m.t, geometry.pw, geometry.ph);
+    pctx.clip();
+    pctx.drawImage(field, geometry.m.l, geometry.m.t, geometry.pw, geometry.ph);
+    pctx.restore();
+
+    drawGrid(geometry, pctx);
+    drawOverlay();
+  }
+
+  function scheduleDraw() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      draw();
+    });
+  }
+
+  // --- overlay: markers, selection, hover --------------------------------
+
+  function markerFor(spec) {
+    const q = projectSpec(spec);
+    if (!q) return null;
+    const [p0, p1] = [q[0], q[1]];
+    // Spec's projected point is the core itself; find its best score if present.
+    const key = p0 * 131072 + p1;
+    const hit = points.find(p => p.x * 131072 + p.y === key);
+    return { x: p0, y: p1, spec, bias: hit ? hit.bias : null };
+  }
+
+  function drawMarker(c, geo, mx, my, label, kind) {
+    if (mx < geo.m.l - 2 || mx > geo.m.l + geo.pw + 2 || my < geo.m.t - 2 || my > geo.m.t + geo.ph + 2) return;
+    c.save();
+    c.lineWidth = 1.2;
+    c.strokeStyle = kind === "selected" ? "#1b1a17" : "rgba(27,26,23,0.75)";
+    c.fillStyle = "#fbfaf6";
+    c.beginPath(); c.arc(mx, my, kind === "selected" ? 7 : 5.5, 0, TAU); c.fill(); c.stroke();
+    if (kind === "selected") {
+      c.setLineDash([2, 3]);
+      c.beginPath(); c.arc(mx, my, 13, 0, TAU); c.stroke();
+      c.setLineDash([]);
+    }
+    if (label) {
+      c.font = "10.5px " + getComputedStyle(document.body).getPropertyValue("--mono");
+      const tw = c.measureText(label).width;
+      let lx = mx + 11, ly = my - 9;
+      if (lx + tw + 8 > geo.w - 6) lx = mx - tw - 15;
+      if (ly < 12) ly = my + 15;
+      c.fillStyle = "rgba(251,250,246,0.86)";
+      c.fillRect(lx - 4, ly - 10, tw + 8, 15);
+      c.fillStyle = "rgba(27,26,23,0.82)";
+      c.textAlign = "left";
+      c.textBaseline = "middle";
+      c.fillText(label, lx, ly - 2);
+    }
+    c.restore();
+  }
+
+  function drawOverlay() {
+    if (!geometry) return;
+    const { w, h, dpr } = sizeCanvas(overlay);
+    octx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    octx.clearRect(0, 0, w, h);
+    geometry.w = w; geometry.h = h; geometry.dpr = dpr;
+
+    const best = markerFor(BEST.spec);
+    const ref = markerFor(REF.spec);
+    if (best) drawMarker(octx, geometry, geometry.sx(best.x), geometry.sy(best.y), "best", "marker");
+    if (ref) drawMarker(octx, geometry, geometry.sx(ref.x), geometry.sy(ref.y), "TheIronBorn", "marker");
+
+    if (state.selected) {
+      const mx = geometry.sx(state.selected.x);
+      const my = geometry.sy(state.selected.y);
+      drawMarker(octx, geometry, mx, my, null, "selected");
+    }
+    if (state.hovered && state.hovered !== state.selected) {
+      const mx = geometry.sx(state.hovered.x);
+      const my = geometry.sy(state.hovered.y);
+      octx.save();
+      octx.lineWidth = 1.1;
+      octx.strokeStyle = "rgba(27,26,23,0.55)";
+      octx.beginPath(); octx.arc(mx, my, 9, 0, TAU); octx.stroke();
+      octx.restore();
+    }
+  }
+
+  function scheduleOverlay() {
+    if (hoverFrame) return;
+    hoverFrame = requestAnimationFrame(() => {
+      hoverFrame = 0;
+      drawOverlay();
+    });
+  }
+
+  // --- selection and tooltip ---------------------------------------------
+
+  function selectionHTML(p) {
+    const core0 = p.x, core1 = p.y;
+    const rawBits = state.bits;
+    return `
+      <div class="bias">${fmtBias(p.bias)}</div>
+      <div class="spec">${p.spec}</div>
+      <div class="meta">core ${hexCore(core0, rawBits)} / ${hexCore(core1, rawBits)}
+        · ${p.count.toLocaleString()} exact mixer${p.count === 1 ? "" : "s"}</div>
+      <div class="copy-row"><button type="button" id="copy-spec">Copy spec</button></div>
+    `;
+  }
+
+  function renderSelection() {
+    const box = $("#selection");
+    if (!state.selected) {
+      box.innerHTML = '<div class="empty">Hover a coloured region for its best known mixer. Click a region or a list entry to pin it.</div>';
+      return;
+    }
+    box.innerHTML = selectionHTML(state.selected);
+    const btn = $("#copy-spec");
+    if (btn) {
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(state.selected.spec);
+          btn.textContent = "Copied";
+          setTimeout(() => { btn.textContent = "Copy spec"; }, 1200);
+        } catch {
+          btn.textContent = state.selected.spec;
+        }
+      });
+    }
+  }
+
+  function selectPoint(p, center = false) {
+    state.selected = p;
+    renderSelection();
+    if (center) {
+      const v = state.view;
+      const sx = Math.max(64, (v.x1 - v.x0) / 2.8);
+      const sy = Math.max(64, (v.y1 - v.y0) / 2.8);
+      state.view = {
+        x0: p.x - sx / 2, x1: p.x + sx / 2,
+        y0: p.y - sy / 2, y1: p.y + sy / 2,
+      };
+      state.extent = "custom";
+      scheduleDraw();
+    } else {
+      scheduleOverlay();
+    }
+  }
+
+  function showTip(p, clientX, clientY) {
+    const rect = plotCard.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    tip.hidden = false;
+    tip.innerHTML = `
+      <div class="spec">${p.spec}</div>
+      <div><span class="big">${fmtBias(p.bias)}</span> <span class="k">exact bias</span></div>
+      <div class="k">core ${hexCore(p.x, state.bits)} / ${hexCore(p.y, state.bits)}
+        · ${p.count.toLocaleString()} mixer${p.count === 1 ? "" : "s"}</div>`;
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    const left = clamp(x + 15, 8, rect.width - tw - 8);
+    const top = clamp(y + 15, 8, rect.height - th - 8);
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+  }
+
+  function hideTip() {
+    tip.hidden = true;
+  }
+
+  // --- hit testing --------------------------------------------------------
+
+  function nearestPoint(clientX, clientY, maxPx = 26) {
+    if (!geometry) return null;
+    const rect = overlay.getBoundingClientRect();
+    const px = clientX - rect.left;
+    const py = clientY - rect.top;
+    if (px < geometry.m.l || px > geometry.m.l + geometry.pw || py < geometry.m.t || py > geometry.m.t + geometry.ph) return null;
+    let best = null, bestD = maxPx * maxPx;
+    for (const p of points) {
+      const dx = geometry.sx(p.x) - px;
+      const dy = geometry.sy(p.y) - py;
+      const d = dx * dx + dy * dy;
+      if (d < bestD) { bestD = d; best = p; }
+    }
+    return best;
+  }
+
+  // --- controls -----------------------------------------------------------
+
+  function renderTopList() {
+    const top = byBias.slice(0, 8);
+    $("#toplist").innerHTML = top.map((p, i) => `
+      <button class="toprow" type="button" data-i="${i}" title="${p.spec}">
+        <span class="rank">${String(i + 1).padStart(2, "0")}</span>
+        <span class="spec">${p.spec.replace(/^\[|\]$/g, "")}</span>
+        <span class="b">${fmtBias(p.bias)}</span>
+      </button>`).join("");
+    for (const btn of $("#toplist").querySelectorAll(".toprow")) {
+      btn.addEventListener("click", () => {
+        const p = top[Number(btn.dataset.i)];
+        if (p) selectPoint(p, true);
+      });
+    }
+  }
+
+  function setViewFromControls() {
+    if (state.extent === "full") fullView();
+    else fitView();
+  }
+
+  function refreshAll(resetView = false) {
+    aggregate();
+    if (resetView || !state.view) setViewFromControls();
+    state.selected = null;
+    state.hovered = null;
+    hideTip();
+    renderSelection();
+    scheduleDraw();
+  }
+
+  function initControls() {
+    $("#axes").addEventListener("change", (e) => {
+      state.bits = Number(e.target.value);
+      refreshAll(true);
+    });
+    $("#fold").addEventListener("change", (e) => {
+      state.fold = e.target.checked;
+      refreshAll(true);
+    });
+    $("#range").addEventListener("change", (e) => {
+      state.domain = e.target.value.split(",").map(Number);
+      updateLegend();
+      scheduleDraw();
+    });
+    $("#spread").addEventListener("input", (e) => {
+      state.spread = Number(e.target.value);
+      $("#spread-out").textContent = state.spread + "%";
+      scheduleDraw();
+    });
+    $("#fit").addEventListener("click", () => { fitView(); scheduleDraw(); });
+    $("#full").addEventListener("click", () => { fullView(); scheduleDraw(); });
+
+    plot.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      const rect = plot.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      if (px < geometry.m.l || px > geometry.m.l + geometry.pw || py < geometry.m.t || py > geometry.m.t + geometry.ph) return;
+      drag = { x: e.clientX, y: e.clientY, view: { ...state.view }, moved: false };
+      plot.setPointerCapture(e.pointerId);
+      plot.classList.add("dragging");
+    });
+
+    plot.addEventListener("pointermove", (e) => {
+      if (drag) {
+        const dx = e.clientX - drag.x;
+        const dy = e.clientY - drag.y;
+        if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+        const w = geometry.pw, h = geometry.ph;
+        const vx = (state.view.x1 - state.view.x0) / w;
+        const vy = (state.view.y1 - state.view.y0) / h;
+        state.view = {
+          x0: drag.view.x0 - dx * vx,
+          x1: drag.view.x1 - dx * vx,
+          y0: drag.view.y0 + dy * vy,
+          y1: drag.view.y1 + dy * vy,
+        };
+        state.extent = "custom";
+        hideTip();
+        scheduleDraw();
+        return;
+      }
+
+      const hit = nearestPoint(e.clientX, e.clientY, 24);
+      if (hit) {
+        state.hovered = hit;
+        showTip(hit, e.clientX, e.clientY);
+      } else {
+        state.hovered = null;
+        hideTip();
+      }
+      scheduleOverlay();
+    });
+
+    function endDrag(e) {
+      if (!drag) return;
+      const moved = drag.moved;
+      drag = null;
+      plot.classList.remove("dragging");
+      try { plot.releasePointerCapture(e.pointerId); } catch {}
+      if (!moved) {
+        const hit = nearestPoint(e.clientX, e.clientY, 24);
+        if (hit) selectPoint(hit, false);
+        else { state.selected = null; renderSelection(); scheduleOverlay(); }
+      }
+    }
+    plot.addEventListener("pointerup", endDrag);
+    plot.addEventListener("pointercancel", (e) => {
+      drag = null;
+      plot.classList.remove("dragging");
+      try { plot.releasePointerCapture(e.pointerId); } catch {}
+    });
+    plot.addEventListener("pointerleave", () => {
+      if (!drag) { state.hovered = null; hideTip(); scheduleOverlay(); }
+    });
+    plot.addEventListener("dblclick", () => { fitView(); scheduleDraw(); });
+
+    plot.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const rect = plot.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      if (px < geometry.m.l || px > geometry.m.l + geometry.pw || py < geometry.m.t || py > geometry.m.t + geometry.ph) return;
+      const mx = geometry.ix(px);
+      const my = geometry.iy(py);
+      const factor = Math.exp(e.deltaY * 0.0012);
+      const v = state.view;
+      let x0 = mx - (mx - v.x0) * factor;
+      let x1 = mx + (v.x1 - mx) * factor;
+      let y0 = my - (my - v.y0) * factor;
+      let y1 = my + (v.y1 - my) * factor;
+      const top = state.fold ? foldedMax(state.bits) : maskFor(state.bits);
+      x0 = clamp(x0, 0, top); x1 = clamp(x1, 0, top);
+      y0 = clamp(y0, 0, top); y1 = clamp(y1, 0, top);
+      if (x1 - x0 < 24 || y1 - y0 < 24) return;
+      state.view = { x0, x1, y0, y1 };
+      state.extent = "custom";
+      hideTip();
+      scheduleDraw();
+    }, { passive: false });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        state.selected = null;
+        renderSelection();
+        scheduleOverlay();
+      }
+    });
+  }
+
+  async function init() {
+    buildSprites();
+    updateLegend();
+    initControls();
+
+    try {
+      const res = await fetch("constellation32.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error(String(res.status));
+      const data = await res.json();
+      raw = data.points;
+      if (data.best) {
+        BEST.spec = data.best.spec;
+        BEST.bias = data.best.bias;
+      }
+      $("#n-rows").textContent = data.rows.toLocaleString();
+      $("#refs").innerHTML = `Current best <code>${BEST.spec}</code> = <b>${BEST.bias.toFixed(6)}</b>. TheIronBorn's published <code>${REF.spec}</code> = <b>${REF.bias.toFixed(6)}</b>. Data: <code>${data.source}</code>, ${data.rows.toLocaleString()} exact mixers.`;
+      refreshAll(true);
+    } catch (err) {
+      $("#refs").textContent = "Could not load constellation32.json. Serve viz/ over HTTP (for example: python -m http.server) and reload.";
+      console.error(err);
+    }
+
+    const ro = new ResizeObserver(() => scheduleDraw());
+    ro.observe(plotCard);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

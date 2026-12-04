@@ -138,7 +138,9 @@ avalanche bias, with additional statistical yardsticks.
 - [PractRand comparison](results/practrand32/README.md) — structured-counter tests
   of the leading 32-bit mixers and published references
 - `viz/` — `explorer.html`, an interactive browser for the explored 32-bit
-  mixers (`explored32.json`)
+  mixers (`explored32.json`), and `constellation32.html`, a soft map of every
+  exact `[16 x 15 y 15]` low-16-bit core coloured by its best bias
+  (`constellation32.json`, built by `analysis/make_constellation32.py`)
 
 ## Three-round 32-bit research
 
