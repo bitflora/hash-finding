@@ -1,0 +1,197 @@
+[2026-12-05 00:39:09] distant polish start
+[2026-12-05 00:39:10] results/distant_cores_2026_12_04/b/followup_free/332d_acd7_120f cycle 1 climb from [16 120f332d 15 f4d1acd7 15]
+[2026-12-05 01:05:08] results/distant_cores_2026_12_04/b/followup_free/332d_acd7_120f cycle 1: climb end [16 720f332d 15 44d1acd7 15] 0.11391951966074508, best top byte [16 720f332d 15 44d1acd7 15],0.11391951966074508
+[2026-12-05 01:05:08] results/distant_cores_2026_12_04/b/followup_free/332d_acd7_120f cycle 2 climb from [16 720f332d 15 44d1acd7 15]
+[2026-12-05 01:15:02] results/distant_cores_2026_12_04/b/followup_free/332d_acd7_120f cycle 2: climb end [16 720f332d 15 44d1acd7 15] 0.11391951966074508, best top byte [16 720f332d 15 44d1acd7 15],0.11391951966074508
+[2026-12-05 01:15:02] results/distant_cores_2026_12_04/b/followup_free/332d_acd7_120f done at [16 720f332d 15 44d1acd7 15]
+[2026-12-05 01:15:02] results/distant_cores_2026_12_04/b/followup_free/b355_b519_8c90 cycle 1 climb from [16 8c90b355 15 11c9b519 15]
+[2026-12-05 01:16:06] distant polish start
+[2026-12-05 01:16:07] results/distant_cores_2026_12_04/c/followup_free/2ab5_4965_57c1 cycle 1 climb from [16 57c12ab5 15 92794965 15]
+[2026-12-05 01:20:19] results/distant_cores_2026_12_04/c/followup_free/2ab5_4965_57c1 cycle 1: climb end [16 57c12ab5 15 92794965 15] 0.11192891131987934, best top byte [16 57c12ab5 15 92794965 15],0.11192891131987934
+[2026-12-05 01:20:20] results/distant_cores_2026_12_04/c/followup_free/2ab5_4965_57c1 done at [16 57c12ab5 15 92794965 15]
+[2026-12-05 01:20:20] results/distant_cores_2026_12_04/c/followup_free/2d35_4b47_1303 cycle 1 climb from [16 13032d35 15 16d14b47 15]
+[2026-12-05 01:52:44] results/distant_cores_2026_12_04/c/followup_free/2d35_4b47_1303 cycle 1: climb end [16 55033535 15 ecd14b47 15] 0.1060511706573062, best top byte [16 55033535 15 ecd14b47 15],0.1060511706573062
+[2026-12-05 01:52:45] results/distant_cores_2026_12_04/c/followup_free/2d35_4b47_1303 cycle 2 climb from [16 55033535 15 ecd14b47 15]
+[2026-12-05 01:59:22] results/distant_cores_2026_12_04/c/followup_free/2d35_4b47_1303 cycle 2: climb end [16 55033535 15 ecd14b47 15] 0.1060511706573062, best top byte [16 55033535 15 ecd14b47 15],0.1060511706573062
+[2026-12-05 01:59:22] results/distant_cores_2026_12_04/c/followup_free/2d35_4b47_1303 done at [16 55033535 15 ecd14b47 15]
+[2026-12-05 01:59:23] results/distant_cores_2026_12_04/c/followup_free/aaab_4b47_601c cycle 1 climb from [16 601caaab 15 ecae4b47 15]
+[2026-12-05 02:19:51] results/distant_cores_2026_12_04/c/followup_free/aaab_4b47_601c cycle 1: climb end [16 a93eaaab 15 ecae4b47 15] 0.11017068076106215, best top byte [16 a93eaaab 15 ecae4b47 15],0.11017068076106215
+[2026-12-05 02:19:51] results/distant_cores_2026_12_04/c/followup_free/aaab_4b47_601c cycle 2 climb from [16 a93eaaab 15 ecae4b47 15]
+[2026-12-05 02:30:50] results/distant_cores_2026_12_04/c/followup_free/aaab_4b47_601c cycle 2: climb end [16 a93eaaab 15 ecae4b47 15] 0.11017068076106215, best top byte [16 a93eaaab 15 ecae4b47 15],0.11017068076106215
+[2026-12-05 02:30:50] results/distant_cores_2026_12_04/c/followup_free/aaab_4b47_601c done at [16 a93eaaab 15 ecae4b47 15]
+[2026-12-05 02:30:51] results/distant_cores_2026_12_04/c/followup_free/aaa5_58d7_2183 cycle 1 climb from [16 2183aaa5 15 f1c958d7 15]
+[2026-12-05 02:37:58] results/distant_cores_2026_12_04/c/followup_free/aaa5_58d7_2183 cycle 1: climb end [16 2183aaa5 15 f1c958d7 15] 0.11628101704398544, best top byte [16 2183aaa5 15 f1c958d7 15],0.11628101704398544
+[2026-12-05 02:37:58] results/distant_cores_2026_12_04/c/followup_free/aaa5_58d7_2183 done at [16 2183aaa5 15 f1c958d7 15]
+[2026-12-05 02:37:59] results/distant_cores_2026_12_04/c/followup_free/3553_4697_4fc3 cycle 1 climb from [16 4fc33553 15 4ed94697 15]
+[2026-12-05 02:49:26] distant polish start
+[2026-12-05 02:49:26] results/distant_cores_2026_12_04/c3/followup_free/5553_4965_5f03 cycle 1 climb from [16 5f035553 15 cc694965 15]
+[2026-12-05 02:52:04] results/distant_cores_2026_12_04/c/followup_free/3553_4697_4fc3 cycle 1: climb end [16 1fc33553 15 aed94697 15] 0.1100688189281111, best top byte [16 1fc33553 15 aed94697 15],0.1100688189281111
+[2026-12-05 02:52:04] results/distant_cores_2026_12_04/c/followup_free/3553_4697_4fc3 cycle 2 climb from [16 1fc33553 15 aed94697 15]
+[2026-12-05 02:54:06] results/distant_cores_2026_12_04/c3/followup_free/5553_4965_5f03 cycle 1: climb end [16 5f035553 15 cc694965 15] 0.11079941163192199, best top byte [16 5f035553 15 cc694965 15],0.11079941163192199
+[2026-12-05 02:54:06] results/distant_cores_2026_12_04/c3/followup_free/5553_4965_5f03 done at [16 5f035553 15 cc694965 15]
+[2026-12-05 02:54:06] results/distant_cores_2026_12_04/c3/followup_free/2aa5_4b25_a601 cycle 1 climb from [16 a6012aa5 15 e9c94b25 15]
+[2026-12-05 02:55:37] results/distant_cores_2026_12_04/c/followup_free/3553_4697_4fc3 cycle 2: climb end [16 1fc33553 15 aed94697 15] 0.1100688189281111, best top byte [16 1fc33553 15 aed94697 15],0.1100688189281111
+[2026-12-05 02:55:38] results/distant_cores_2026_12_04/c/followup_free/3553_4697_4fc3 done at [16 1fc33553 15 aed94697 15]
+[2026-12-05 02:55:38] results/distant_cores_2026_12_04/c/followup_free/2acb_c9cb_e607 cycle 1 climb from [16 e6072acb 15 4e76c9cb 15]
+[2026-12-05 03:01:41] results/distant_cores_2026_12_04/c3/followup_free/2aa5_4b25_a601 cycle 1: climb end [16 b2032aa5 15 e9c94b25 15] 0.1132106345058279, best top byte [16 b2032aa5 15 e9c94b25 15],0.1132106345058279
+[2026-12-05 03:01:41] results/distant_cores_2026_12_04/c3/followup_free/2aa5_4b25_a601 cycle 2 climb from [16 b2032aa5 15 e9c94b25 15]
+[2026-12-05 03:06:16] results/distant_cores_2026_12_04/c3/followup_free/2aa5_4b25_a601 cycle 2: climb end [16 b2032aa5 15 e9c94b25 15] 0.1132106345058279, best top byte [16 b2032aa5 15 e9c94b25 15],0.1132106345058279
+[2026-12-05 03:06:16] results/distant_cores_2026_12_04/c3/followup_free/2aa5_4b25_a601 done at [16 b2032aa5 15 e9c94b25 15]
+[2026-12-05 03:06:16] results/distant_cores_2026_12_04/c3/followup_free/4d2d_cb47_1503 cycle 1 climb from [16 15034d2d 15 48d1cb47 15]
+[2026-12-05 03:09:11] results/distant_cores_2026_12_04/c/followup_free/2acb_c9cb_e607 cycle 1: climb end [16 e6072acb 15 3576c9cb 15] 0.11262596130081497, best top byte [16 e6072acb 15 3576c9cb 15],0.11262596130081497
+[2026-12-05 03:09:12] results/distant_cores_2026_12_04/c/followup_free/2acb_c9cb_e607 cycle 2 climb from [16 e6072acb 15 3576c9cb 15]
+[2026-12-05 03:22:05] results/distant_cores_2026_12_04/c/followup_free/2acb_c9cb_e607 cycle 2: climb end [16 e6072acb 15 3576c9cb 15] 0.11262596130081497, best top byte [16 e6072acb 15 3576c9cb 15],0.11262596130081497
+[2026-12-05 03:22:05] results/distant_cores_2026_12_04/c/followup_free/2acb_c9cb_e607 done at [16 e6072acb 15 3576c9cb 15]
+[2026-12-05 03:22:07] results/distant_cores_2026_12_04/c/followup_pin16/aaab_4b47_5d7e cycle 1 climb from [16 5d7eaaab 15 b50e4b47 15]
+[2026-12-05 03:37:33] results/distant_cores_2026_12_04/c/followup_pin16/aaab_4b47_5d7e cycle 1: climb end [16 5d7eaaab 15 990e4b47 15] 0.11194553683798139, best top byte [16 5d7eaaab 15 990e4b47 15],0.11194553683798139
+[2026-12-05 03:37:34] results/distant_cores_2026_12_04/c/followup_pin16/aaab_4b47_5d7e cycle 2 climb from [16 5d7eaaab 15 990e4b47 15]
+[2026-12-05 03:41:34] results/distant_cores_2026_12_04/c3/followup_free/4d2d_cb47_1503 cycle 1: climb end [16 7c034d2d 15 d6d1cb47 15] 0.11150144863998362, best top byte [16 7c034d2d 15 d6d1cb47 15],0.11150144863998362
+[2026-12-05 03:41:34] results/distant_cores_2026_12_04/c3/followup_free/4d2d_cb47_1503 cycle 2 climb from [16 7c034d2d 15 d6d1cb47 15]
+[2026-12-05 03:46:53] results/distant_cores_2026_12_04/c/followup_pin16/aaab_4b47_5d7e cycle 2: climb end [16 5d7eaaab 15 990e4b47 15] 0.11194553683798139, best top byte [16 5d7eaaab 15 990e4b47 15],0.11194553683798139
+[2026-12-05 03:46:54] results/distant_cores_2026_12_04/c/followup_pin16/aaab_4b47_5d7e done at [16 5d7eaaab 15 990e4b47 15]
+[2026-12-05 03:46:55] results/distant_cores_2026_12_04/c/followup_pin16/aaad_58d7_4303 cycle 1 climb from [16 4303aaad 15 21c958d7 15]
+[2026-12-05 03:52:46] results/distant_cores_2026_12_04/c/followup_pin16/aaad_58d7_4303 cycle 1: climb end [16 4303aaad 15 21c958d7 15] 0.11969755072825047, best top byte [16 4303aaad 15 21c958d7 15],0.11969755072825047
+[2026-12-05 03:52:47] results/distant_cores_2026_12_04/c/followup_pin16/aaad_58d7_4303 done at [16 4303aaad 15 21c958d7 15]
+[2026-12-05 03:52:47] results/distant_cores_2026_12_04/c/followup_pin16/2d4d_4e57_79bf cycle 1 climb from [16 79bf2d4d 15 92a64e57 15]
+[2026-12-05 03:52:58] results/distant_cores_2026_12_04/c3/followup_free/4d2d_cb47_1503 cycle 2: climb end [16 7c034d2d 15 d6d1cb47 15] 0.11150144863998362, best top byte [16 7c034d2d 15 d6d1cb47 15],0.11150144863998362
+[2026-12-05 03:52:58] results/distant_cores_2026_12_04/c3/followup_free/4d2d_cb47_1503 done at [16 7c034d2d 15 d6d1cb47 15]
+[2026-12-05 03:52:59] results/distant_cores_2026_12_04/c3/followup_free/c953_4ae7_880e cycle 1 climb from [16 880ec953 15 dd464ae7 15]
+[2026-12-05 03:55:53] distant polish start
+[2026-12-05 03:55:54] results/distant_cores_2026_12_04/d/followup_free/32d3_4ba7_4ffd cycle 1 climb from [16 4ffd32d3 15 93164ba7 15]
+[2026-12-05 03:56:03] results/distant_cores_2026_12_04/d/followup_pin16/32d3_4b27_0dfb cycle 1 climb from [16 0dfb32d3 15 28d64b27 15]
+[2026-12-05 03:57:35] results/distant_cores_2026_12_04/c/followup_pin16/2d4d_4e57_79bf cycle 1: climb end [16 79bf2d4d 15 92a64e57 15] 0.12122918660881964, best top byte [16 8dbf2d4d 15 92a64e57 15],0.1188850789328413
+[2026-12-05 03:57:35] results/distant_cores_2026_12_04/c/followup_pin16/2d4d_4e57_79bf cycle 2 climb from [16 8dbf2d4d 15 92a64e57 15]
+[2026-12-05 04:02:04] results/distant_cores_2026_12_04/c/followup_pin16/2d4d_4e57_79bf cycle 2: climb end [16 8dbf2d4d 15 92a64e57 15] 0.1188850789328413, best top byte [16 8dbf2d4d 15 92a64e57 15],0.1188850789328413
+[2026-12-05 04:02:05] results/distant_cores_2026_12_04/c/followup_pin16/2d4d_4e57_79bf done at [16 8dbf2d4d 15 92a64e57 15]
+[2026-12-05 04:02:05] distant polish done
+[2026-12-05 04:02:10] results/distant_cores_2026_12_04/d/followup_pin16/32d3_4b27_0dfb cycle 1: climb end [16 0dfb32d3 15 28d64b27 15] 0.10857911362286334, best top byte [16 d4fb32d3 15 28d64b27 15],0.10834975654132008
+[2026-12-05 04:02:10] results/distant_cores_2026_12_04/d/followup_pin16/32d3_4b27_0dfb cycle 2 climb from [16 d4fb32d3 15 28d64b27 15]
+[2026-12-05 04:02:13] distant polish start
+[2026-12-05 04:02:14] results/distant_cores_2026_12_04/c2/followup_free/2ab5_52c7_49bf cycle 1 climb from [16 49bf2ab5 15 64f252c7 15]
+[2026-12-05 04:07:58] results/distant_cores_2026_12_04/d/followup_pin16/32d3_4b27_0dfb cycle 2: climb end [16 d4fb32d3 15 28d64b27 15] 0.10834975654132008, best top byte [16 d4fb32d3 15 28d64b27 15],0.10834975654132008
+[2026-12-05 04:07:59] results/distant_cores_2026_12_04/d/followup_pin16/32d3_4b27_0dfb done at [16 d4fb32d3 15 28d64b27 15]
+[2026-12-05 04:07:59] results/distant_cores_2026_12_04/d/followup_pin16/aaab_4b47_5d7e cycle 1 climb from [16 5d7eaaab 15 b50e4b47 15]
+[2026-12-05 04:08:12] results/distant_cores_2026_12_04/d/followup_unpinned/32d3_4b27_d4fb cycle 1 climb from [16 d4fb32d3 15 28d64b27 15]
+[2026-12-05 04:09:37] results/distant_cores_2026_12_04/c2/followup_free/2ab5_52c7_49bf cycle 1: climb end [16 49bf2ab5 15 64f252c7 15] 0.11094592422629658, best top byte [16 49bf2ab5 15 94f252c7 15],0.11032869890210584
+[2026-12-05 04:09:37] results/distant_cores_2026_12_04/c2/followup_free/2ab5_52c7_49bf cycle 2 climb from [16 49bf2ab5 15 94f252c7 15]
+[2026-12-05 04:11:40] results/distant_cores_2026_12_04/c3/followup_free/c953_4ae7_880e cycle 1: climb end [16 880ec953 15 fd464ae7 15] 0.11517190592858095, best top byte [16 880ec953 15 fd464ae7 15],0.11517190592858095
+[2026-12-05 04:11:40] results/distant_cores_2026_12_04/c3/followup_free/c953_4ae7_880e cycle 2 climb from [16 880ec953 15 fd464ae7 15]
+[2026-12-05 04:15:28] results/distant_cores_2026_12_04/d/followup_free/32d3_4ba7_4ffd cycle 1: climb end [16 d9fd32d3 15 93164ba7 15] 0.10654701279571652, best top byte [16 d9fd32d3 15 ed164ba7 15],0.1047067960347305
+[2026-12-05 04:15:28] results/distant_cores_2026_12_04/d/followup_free/32d3_4ba7_4ffd cycle 2 climb from [16 d9fd32d3 15 ed164ba7 15]
+[2026-12-05 04:17:51] results/distant_cores_2026_12_04/d/followup_unpinned/32d3_4b27_d4fb cycle 1: climb end [16 d4fb32d3 15 28d64b27 15] 0.10834975654132008, best top byte [16 d4fb32d3 15 28d64b27 15],0.10834975654132008
+[2026-12-05 04:17:51] results/distant_cores_2026_12_04/d/followup_unpinned/32d3_4b27_d4fb done at [16 d4fb32d3 15 28d64b27 15]
+[2026-12-05 04:18:02] results/distant_cores_2026_12_04/c2/followup_free/2ab5_52c7_49bf cycle 2: climb end [16 49bf2ab5 15 94f252c7 15] 0.11032869890210584, best top byte [16 49bf2ab5 15 94f252c7 15],0.11032869890210584
+[2026-12-05 04:18:02] results/distant_cores_2026_12_04/c2/followup_free/2ab5_52c7_49bf done at [16 49bf2ab5 15 94f252c7 15]
+[2026-12-05 04:18:02] results/distant_cores_2026_12_04/c2/followup_free/2cd3_4b27_4e05 cycle 1 climb from [16 4e052cd3 15 6cd64b27 15]
+[2026-12-05 04:23:10] results/distant_cores_2026_12_04/c3/followup_free/c953_4ae7_880e cycle 2: climb end [16 880ec953 15 fd464ae7 15] 0.11517190592858095, best top byte [16 880ec953 15 fd464ae7 15],0.11517190592858095
+[2026-12-05 04:23:11] results/distant_cores_2026_12_04/c3/followup_free/c953_4ae7_880e done at [16 880ec953 15 fd464ae7 15]
+[2026-12-05 04:23:11] results/distant_cores_2026_12_04/c3/followup_free/d4b3_4697_1f40 cycle 1 climb from [16 1f40d4b3 15 c5d94697 15]
+[2026-12-05 04:23:38] results/distant_cores_2026_12_04/d/followup_pin16/aaab_4b47_5d7e cycle 1: climb end [16 5d7eaaab 15 990e4b47 15] 0.11194553683798139, best top byte [16 5d7eaaab 15 990e4b47 15],0.11194553683798139
+[2026-12-05 04:23:39] results/distant_cores_2026_12_04/d/followup_pin16/aaab_4b47_5d7e cycle 2 climb from [16 5d7eaaab 15 990e4b47 15]
+[2026-12-05 04:25:50] results/distant_cores_2026_12_04/d/followup_free/32d3_4ba7_4ffd cycle 2: climb end [16 d9fd32d3 15 ed164ba7 15] 0.1047067960347305, best top byte [16 d9fd32d3 15 ed164ba7 15],0.1047067960347305
+[2026-12-05 04:25:50] results/distant_cores_2026_12_04/d/followup_free/32d3_4ba7_4ffd done at [16 d9fd32d3 15 ed164ba7 15]
+[2026-12-05 04:25:51] results/distant_cores_2026_12_04/d/followup_free/d54b_4697_9f40 cycle 1 climb from [16 9f40d54b 15 66d94697 15]
+[2026-12-05 04:37:34] results/distant_cores_2026_12_04/d/followup_pin16/aaab_4b47_5d7e cycle 2: climb end [16 5d7eaaab 15 990e4b47 15] 0.11194553683798139, best top byte [16 5d7eaaab 15 990e4b47 15],0.11194553683798139
+[2026-12-05 04:37:34] results/distant_cores_2026_12_04/d/followup_pin16/aaab_4b47_5d7e done at [16 5d7eaaab 15 990e4b47 15]
+[2026-12-05 04:37:35] results/distant_cores_2026_12_04/d/followup_pin16/556b_4697_9203 cycle 1 climb from [16 9203556b 15 32d94697 15]
+[2026-12-05 04:52:40] results/distant_cores_2026_12_04/d/followup_pin16/556b_4697_9203 cycle 1: climb end [16 9203556b 15 e6d94697 15] 0.11484972673675518, best top byte [16 9203556b 15 e6d94697 15],0.11484972673675518
+[2026-12-05 04:52:41] results/distant_cores_2026_12_04/d/followup_pin16/556b_4697_9203 cycle 2 climb from [16 9203556b 15 e6d94697 15]
+[2026-12-05 04:55:52] results/distant_cores_2026_12_04/c2/followup_free/2cd3_4b27_4e05 cycle 1: climb end [16 0e032cd3 15 ecd64b27 15] 0.10948875572888264, best top byte [16 0e032cd3 15 ecd64b27 15],0.10948875572888264
+[2026-12-05 04:55:53] results/distant_cores_2026_12_04/c2/followup_free/2cd3_4b27_4e05 cycle 2 climb from [16 0e032cd3 15 ecd64b27 15]
+[2026-12-05 05:00:38] results/distant_cores_2026_12_04/d/followup_pin16/556b_4697_9203 cycle 2: climb end [16 9203556b 15 e6d94697 15] 0.11484972673675518, best top byte [16 9203556b 15 e6d94697 15],0.11484972673675518
+[2026-12-05 05:00:38] results/distant_cores_2026_12_04/d/followup_pin16/556b_4697_9203 done at [16 9203556b 15 e6d94697 15]
+[2026-12-05 05:01:01] results/distant_cores_2026_12_04/d/followup_free/d54b_4697_9f40 cycle 1: climb end [16 57c0d54b 15 66d94697 15] 0.1059592948420066, best top byte [16 57c0d54b 15 66d94697 15],0.1059592948420066
+[2026-12-05 05:01:02] results/distant_cores_2026_12_04/d/followup_free/d54b_4697_9f40 cycle 2 climb from [16 57c0d54b 15 66d94697 15]
+[2026-12-05 05:10:16] results/distant_cores_2026_12_04/c3/followup_free/d4b3_4697_1f40 cycle 1: climb end [16 0b02d533 15 459a4697 15] 0.10757956116956104, best top byte [16 0b02d533 15 459a4697 15],0.10757956116956104
+[2026-12-05 05:10:16] results/distant_cores_2026_12_04/c3/followup_free/d4b3_4697_1f40 cycle 2 climb from [16 0b02d533 15 459a4697 15]
+[2026-12-05 05:10:33] results/distant_cores_2026_12_04/c2/followup_free/2cd3_4b27_4e05 cycle 2: climb end [16 0e032cd3 15 ecd64b27 15] 0.10948875572888264, best top byte [16 0e032cd3 15 ecd64b27 15],0.10948875572888264
+[2026-12-05 05:10:33] results/distant_cores_2026_12_04/c2/followup_free/2cd3_4b27_4e05 done at [16 0e032cd3 15 ecd64b27 15]
+[2026-12-05 05:10:34] results/distant_cores_2026_12_04/c2/followup_free/2cd5_4ae7_1ff3 cycle 1 climb from [16 1ff32cd5 15 e33a4ae7 15]
+[2026-12-05 05:15:10] results/distant_cores_2026_12_04/d/followup_free/d54b_4697_9f40 cycle 2: climb end [16 57c0d54b 15 66d94697 15] 0.1059592948420066, best top byte [16 57c0d54b 15 66d94697 15],0.1059592948420066
+[2026-12-05 05:15:10] results/distant_cores_2026_12_04/d/followup_free/d54b_4697_9f40 done at [16 57c0d54b 15 66d94697 15]
+[2026-12-05 05:15:11] results/distant_cores_2026_12_04/d/followup_free/aaab_4b47_601c cycle 1 climb from [16 601caaab 15 ecae4b47 15]
+[2026-12-05 05:21:48] results/distant_cores_2026_12_04/d2/followup_free/3335_ca5d_5507 cycle 1 climb from [16 55073335 15 37a8ca5d 15]
+[2026-12-05 05:22:33] results/distant_cores_2026_12_04/c3/followup_free/d4b3_4697_1f40 cycle 2: climb end [16 0b02d533 15 459a4697 15] 0.10757956116956104, best top byte [16 0b02d533 15 459a4697 15],0.10757956116956104
+[2026-12-05 05:22:33] results/distant_cores_2026_12_04/c3/followup_free/d4b3_4697_1f40 done at [16 0b02d533 15 459a4697 15]
+[2026-12-05 05:22:34] results/distant_cores_2026_12_04/c3/followup_free/5535_d947_68f7 cycle 1 climb from [16 68f75535 15 d651d947 15]
+[2026-12-05 05:23:07] results/distant_cores_2026_12_04/c2/followup_free/2cd5_4ae7_1ff3 cycle 1: climb end [16 1ff32cd5 15 e33a4ae7 15] 0.11201892503886135, best top byte [16 1ff32cd5 15 e33a4ae7 15],0.11201892503886135
+[2026-12-05 05:23:07] results/distant_cores_2026_12_04/c2/followup_free/2cd5_4ae7_1ff3 done at [16 1ff32cd5 15 e33a4ae7 15]
+[2026-12-05 05:23:07] results/distant_cores_2026_12_04/c2/followup_free/54d3_4697_ef03 cycle 1 climb from [16 ef0354d3 15 19d94697 15]
+[2026-12-05 05:31:01] results/distant_cores_2026_12_04/c2/followup_free/54d3_4697_ef03 cycle 1: climb end [16 ef0354d3 15 19d94697 15] 0.11210071478121753, best top byte [16 ef0354d3 15 19d94697 15],0.11210071478121753
+[2026-12-05 05:31:01] results/distant_cores_2026_12_04/c2/followup_free/54d3_4697_ef03 done at [16 ef0354d3 15 19d94697 15]
+[2026-12-05 05:31:02] results/distant_cores_2026_12_04/c2/followup_free/ccd3_b965_6cfe cycle 1 climb from [16 6cfeccd3 15 8e58b965 15]
+[2026-12-05 05:40:07] results/distant_cores_2026_12_04/d/followup_free/aaab_4b47_601c cycle 1: climb end [16 a93eaaab 15 ecae4b47 15] 0.11017068076106215, best top byte [16 a93eaaab 15 ecae4b47 15],0.11017068076106215
+[2026-12-05 05:40:07] results/distant_cores_2026_12_04/d/followup_free/aaab_4b47_601c cycle 2 climb from [16 a93eaaab 15 ecae4b47 15]
+[2026-12-05 05:40:22] results/distant_cores_2026_12_04/c3/followup_free/5535_d947_68f7 cycle 1: climb end [16 67f75535 15 d651d947 15] 0.11191234967501298, best top byte [16 67f75535 15 d651d947 15],0.11191234967501298
+[2026-12-05 05:40:22] results/distant_cores_2026_12_04/c3/followup_free/5535_d947_68f7 cycle 2 climb from [16 67f75535 15 d651d947 15]
+[2026-12-05 05:46:32] results/distant_cores_2026_12_04/d2/followup_free/3335_ca5d_5507 cycle 1: climb end [16 21073335 15 6ba8ca5d 15] 0.10331271108946605, best top byte [16 21073335 15 6ba8ca5d 15],0.10331271108946605
+[2026-12-05 05:46:32] results/distant_cores_2026_12_04/d2/followup_free/3335_ca5d_5507 cycle 2 climb from [16 21073335 15 6ba8ca5d 15]
+[2026-12-05 05:48:10] results/distant_cores_2026_12_04/c2/followup_free/ccd3_b965_6cfe cycle 1: climb end [16 07fcccd3 15 4e58b965 15] 0.10246432026533131, best top byte [16 07fcccd3 15 4e58b965 15],0.10246432026533131
+[2026-12-05 05:48:10] results/distant_cores_2026_12_04/c2/followup_free/ccd3_b965_6cfe cycle 2 climb from [16 07fcccd3 15 4e58b965 15]
+[2026-12-05 05:48:20] results/distant_cores_2026_12_04/c3/followup_free/5535_d947_68f7 cycle 2: climb end [16 67f75535 15 d651d947 15] 0.11191234967501298, best top byte [16 67f75535 15 d651d947 15],0.11191234967501298
+[2026-12-05 05:48:21] results/distant_cores_2026_12_04/c3/followup_free/5535_d947_68f7 done at [16 67f75535 15 d651d947 15]
+[2026-12-05 05:48:22] results/distant_cores_2026_12_04/c3/followup_pin16/5335_49af_d3cc cycle 1 climb from [16 d3cc5335 15 b9cd49af 15]
+[2026-12-05 05:49:34] results/distant_cores_2026_12_04/d/followup_free/aaab_4b47_601c cycle 2: climb end [16 a93eaaab 15 ecae4b47 15] 0.11017068076106215, best top byte [16 a93eaaab 15 ecae4b47 15],0.11017068076106215
+[2026-12-05 05:49:35] results/distant_cores_2026_12_04/d/followup_free/aaab_4b47_601c done at [16 a93eaaab 15 ecae4b47 15]
+[2026-12-05 05:49:35] results/distant_cores_2026_12_04/d/followup_free/aaa5_58d7_2183 cycle 1 climb from [16 2183aaa5 15 f1c958d7 15]
+[2026-12-05 05:54:06] results/distant_cores_2026_12_04/d2/followup_free/3335_ca5d_5507 cycle 2: climb end [16 21073335 15 6ba8ca5d 15] 0.10331271108946605, best top byte [16 21073335 15 6ba8ca5d 15],0.10331271108946605
+[2026-12-05 05:54:06] results/distant_cores_2026_12_04/d2/followup_free/3335_ca5d_5507 done at [16 21073335 15 6ba8ca5d 15]
+[2026-12-05 05:54:12] results/distant_cores_2026_12_04/c2/followup_free/ccd3_b965_6cfe cycle 2: climb end [16 07fcccd3 15 4e58b965 15] 0.10246432026533131, best top byte [16 07fcccd3 15 4e58b965 15],0.10246432026533131
+[2026-12-05 05:54:12] results/distant_cores_2026_12_04/c2/followup_free/ccd3_b965_6cfe done at [16 07fcccd3 15 4e58b965 15]
+[2026-12-05 05:54:13] results/distant_cores_2026_12_04/c2/followup_free/2aad_5317_4c0f cycle 1 climb from [16 4c0f2aad 15 3ada5317 15]
+[2026-12-05 05:55:19] results/distant_cores_2026_12_04/d/followup_free/aaa5_58d7_2183 cycle 1: climb end [16 2183aaa5 15 f1c958d7 15] 0.11628101704398544, best top byte [16 2183aaa5 15 f1c958d7 15],0.11628101704398544
+[2026-12-05 05:55:19] results/distant_cores_2026_12_04/d/followup_free/aaa5_58d7_2183 done at [16 2183aaa5 15 f1c958d7 15]
+[2026-12-05 05:55:20] results/distant_cores_2026_12_04/d/followup_free/2aad_5317_4c0f cycle 1 climb from [16 4c0f2aad 15 3ada5317 15]
+[2026-12-05 05:55:20] results/distant_cores_2026_12_04/c3/followup_pin16/5335_49af_d3cc cycle 1: climb end [16 cfcc5335 15 b9cd49af 15] 0.11644559176091793, best top byte [16 cfcc5335 15 b9cd49af 15],0.11644559176091793
+[2026-12-05 05:55:20] results/distant_cores_2026_12_04/c3/followup_pin16/5335_49af_d3cc cycle 2 climb from [16 cfcc5335 15 b9cd49af 15]
+[2026-12-05 05:59:38] results/distant_cores_2026_12_04/c3/followup_pin16/5335_49af_d3cc cycle 2: climb end [16 cfcc5335 15 b9cd49af 15] 0.11644559176091793, best top byte [16 cfcc5335 15 b9cd49af 15],0.11644559176091793
+[2026-12-05 05:59:38] results/distant_cores_2026_12_04/c3/followup_pin16/5335_49af_d3cc done at [16 cfcc5335 15 b9cd49af 15]
+[2026-12-05 05:59:38] results/distant_cores_2026_12_04/c3/followup_pin16/d655_4d47_35bb cycle 1 climb from [16 35bbd655 15 dd2e4d47 15]
+[2026-12-05 06:04:01] results/distant_cores_2026_12_04/c3/followup_pin16/d655_4d47_35bb cycle 1: climb end [16 35bbd655 15 dd2e4d47 15] 0.12194126868098629, best top byte [16 35bbd655 15 dd2e4d47 15],0.12194126868098629
+[2026-12-05 06:04:02] results/distant_cores_2026_12_04/c3/followup_pin16/d655_4d47_35bb done at [16 35bbd655 15 dd2e4d47 15]
+[2026-12-05 06:04:02] results/distant_cores_2026_12_04/c3/followup_pin16/5553_1ab7_57c1 cycle 1 climb from [16 57c15553 15 56521ab7 15]
+[2026-12-05 06:11:27] results/distant_cores_2026_12_04/c3/followup_pin16/5553_1ab7_57c1 cycle 1: climb end [16 67c45553 15 56521ab7 15] 0.1221035174642071, best top byte [16 b0c45553 15 56521ab7 15],0.12208743592247455
+[2026-12-05 06:11:27] results/distant_cores_2026_12_04/c3/followup_pin16/5553_1ab7_57c1 cycle 2 climb from [16 b0c45553 15 56521ab7 15]
+[2026-12-05 06:13:40] results/distant_cores_2026_12_04/c2/followup_free/2aad_5317_4c0f cycle 1: climb end [16 a38f2aad 15 3ada5317 15] 0.11135634295326859, best top byte [16 a38f2aad 15 3ada5317 15],0.11135634295326859
+[2026-12-05 06:13:40] results/distant_cores_2026_12_04/c2/followup_free/2aad_5317_4c0f cycle 2 climb from [16 a38f2aad 15 3ada5317 15]
+[2026-12-05 06:14:24] results/distant_cores_2026_12_04/d/followup_free/2aad_5317_4c0f cycle 1: climb end [16 a38f2aad 15 3ada5317 15] 0.11135634295326859, best top byte [16 a38f2aad 15 3ada5317 15],0.11135634295326859
+[2026-12-05 06:14:24] results/distant_cores_2026_12_04/d/followup_free/2aad_5317_4c0f cycle 2 climb from [16 a38f2aad 15 3ada5317 15]
+[2026-12-05 06:15:53] results/distant_cores_2026_12_04/c3/followup_pin16/5553_1ab7_57c1 cycle 2: climb end [16 90f45553 15 56521ab7 15] 0.12015394805473731, best top byte [16 90f45553 15 56521ab7 15],0.12015394805473731
+[2026-12-05 06:15:53] results/distant_cores_2026_12_04/c3/followup_pin16/5553_1ab7_57c1 cycle 3 climb from [16 90f45553 15 56521ab7 15]
+[2026-12-05 06:19:00] results/distant_cores_2026_12_04/c3/followup_pin16/5553_1ab7_57c1 cycle 3: climb end [16 90f45553 15 56521ab7 15] 0.12015394805473731, best top byte [16 90f45553 15 56521ab7 15],0.12015394805473731
+[2026-12-05 06:19:01] results/distant_cores_2026_12_04/c3/followup_pin16/5553_1ab7_57c1 done at [16 90f45553 15 56521ab7 15]
+[2026-12-05 06:19:01] distant polish done
+[2026-12-05 06:19:05] results/distant_cores_2026_12_04/c2/followup_free/2aad_5317_4c0f cycle 2: climb end [16 a38f2aad 15 3ada5317 15] 0.11135634295326859, best top byte [16 a38f2aad 15 3ada5317 15],0.11135634295326859
+[2026-12-05 06:19:06] results/distant_cores_2026_12_04/c2/followup_free/2aad_5317_4c0f done at [16 a38f2aad 15 3ada5317 15]
+[2026-12-05 06:19:06] results/distant_cores_2026_12_04/c2/followup_pin16/ab55_c597_e09c cycle 1 climb from [16 e09cab55 15 c9a5c597 15]
+[2026-12-05 06:19:24] results/distant_cores_2026_12_04/d/followup_free/2aad_5317_4c0f cycle 2: climb end [16 a38f2aad 15 3ada5317 15] 0.11135634295326859, best top byte [16 a38f2aad 15 3ada5317 15],0.11135634295326859
+[2026-12-05 06:19:24] results/distant_cores_2026_12_04/d/followup_free/2aad_5317_4c0f done at [16 a38f2aad 15 3ada5317 15]
+[2026-12-05 06:19:24] results/distant_cores_2026_12_04/d/followup_free/2a9b_4ba7_347f cycle 1 climb from [16 347f2a9b 15 63164ba7 15]
+[2026-12-05 06:23:29] results/distant_cores_2026_12_04/c2/followup_pin16/ab55_c597_e09c cycle 1: climb end [16 701cab55 15 c9a5c597 15] 0.11761316276812782, best top byte [16 701cab55 15 b0a5c597 15],0.11744902410683161
+[2026-12-05 06:23:29] results/distant_cores_2026_12_04/c2/followup_pin16/ab55_c597_e09c cycle 2 climb from [16 701cab55 15 b0a5c597 15]
+[2026-12-05 06:26:03] results/distant_cores_2026_12_04/c2/followup_pin16/ab55_c597_e09c cycle 2: climb end [16 701cab55 15 b0a5c597 15] 0.11744902410683161, best top byte [16 701cab55 15 b0a5c597 15],0.11744902410683161
+[2026-12-05 06:26:03] results/distant_cores_2026_12_04/c2/followup_pin16/ab55_c597_e09c done at [16 701cab55 15 b0a5c597 15]
+[2026-12-05 06:26:03] results/distant_cores_2026_12_04/c2/followup_pin16/54d3_46a7_9033 cycle 1 climb from [16 903354d3 15 15ca46a7 15]
+[2026-12-05 06:28:13] results/distant_cores_2026_12_04/c2/followup_pin16/54d3_46a7_9033 cycle 1: climb end [16 903354d3 15 15ca46a7 15] 0.12105084956330703, best top byte [16 903354d3 15 15ca46a7 15],0.12105084956330703
+[2026-12-05 06:28:13] results/distant_cores_2026_12_04/c2/followup_pin16/54d3_46a7_9033 done at [16 903354d3 15 15ca46a7 15]
+[2026-12-05 06:28:13] results/distant_cores_2026_12_04/c2/followup_pin16/aaad_5317_4b8f cycle 1 climb from [16 4b8faaad 15 60da5317 15]
+[2026-12-05 06:31:14] results/distant_cores_2026_12_04/d/followup_free/2a9b_4ba7_347f cycle 1: climb end [16 b57f269b 15 4b164ba7 15] 0.11186431842599301, best top byte [16 b57f269b 15 4b164ba7 15],0.11186431842599301
+[2026-12-05 06:31:15] results/distant_cores_2026_12_04/d/followup_free/2a9b_4ba7_347f cycle 2 climb from [16 b57f269b 15 4b164ba7 15]
+[2026-12-05 06:31:19] results/distant_cores_2026_12_04/c2/followup_pin16/aaad_5317_4b8f cycle 1: climb end [16 4b8faaad 15 60da5317 15] 0.12130563112157626, best top byte [16 4b8faaad 15 13da5317 15],0.12075974839747489
+[2026-12-05 06:31:19] results/distant_cores_2026_12_04/c2/followup_pin16/aaad_5317_4b8f cycle 2 climb from [16 4b8faaad 15 13da5317 15]
+[2026-12-05 06:34:19] results/distant_cores_2026_12_04/d/followup_free/2a9b_4ba7_347f cycle 2: climb end [16 b57f269b 15 4b164ba7 15] 0.11186431842599301, best top byte [16 b57f269b 15 4b164ba7 15],0.11186431842599301
+[2026-12-05 06:34:19] results/distant_cores_2026_12_04/d/followup_free/2a9b_4ba7_347f done at [16 b57f269b 15 4b164ba7 15]
+[2026-12-05 06:34:19] distant polish done
+[2026-12-05 06:35:29] results/distant_cores_2026_12_04/c2/followup_pin16/aaad_5317_4b8f cycle 2: climb end [16 db8faaad 15 73ca5317 15] 0.11962890805137534, best top byte [16 db8faaad 15 73ca5317 15],0.11962890805137534
+[2026-12-05 06:35:29] results/distant_cores_2026_12_04/c2/followup_pin16/aaad_5317_4b8f cycle 3 climb from [16 db8faaad 15 73ca5317 15]
+[2026-12-05 06:36:43] results/distant_cores_2026_12_04/c2/followup_pin16/aaad_5317_4b8f cycle 3: climb end [16 db8faaad 15 73ca5317 15] 0.11962890805137534, best top byte [16 db8faaad 15 73ca5317 15],0.11962890805137534
+[2026-12-05 06:36:43] results/distant_cores_2026_12_04/c2/followup_pin16/aaad_5317_4b8f done at [16 db8faaad 15 73ca5317 15]
+[2026-12-05 06:36:43] distant polish done
+[2026-12-05 06:36:43] distant polish start
+[2026-12-05 06:36:44] distant polish done
+[2026-12-05 07:25:56] results/distant_cores_2026_12_04/c4/followup_free/2cd3_45a7_e603 cycle 1 climb from [16 e6032cd3 15 f49645a7 15]
+[2026-12-05 07:25:56] results/distant_cores_2026_12_04/c4/followup_free/4cab_d1a7_87e3 cycle 1 climb from [16 87e34cab 15 8e9ad1a7 15]
+[2026-12-05 07:29:53] results/distant_cores_2026_12_04/c4/followup_free/4cab_d1a7_87e3 cycle 1: climb end [16 87e34cab 15 8e9ad1a7 15] 0.11447865690051322, best top byte [16 87e34cab 15 8e9ad1a7 15],0.11447865690051322
+[2026-12-05 07:29:53] results/distant_cores_2026_12_04/c4/followup_free/4cab_d1a7_87e3 done at [16 87e34cab 15 8e9ad1a7 15]
+[2026-12-05 07:29:55] results/distant_cores_2026_12_04/c4/followup_free/2cd3_45a7_e603 cycle 1: climb end [16 e6032cd3 15 f49645a7 15] 0.10878779988625666, best top byte [16 e6032cd3 15 f49645a7 15],0.10878779988625666
+[2026-12-05 07:29:55] results/distant_cores_2026_12_04/c4/followup_free/2cd3_45a7_e603 done at [16 e6032cd3 15 f49645a7 15]

@@ -1,0 +1,15 @@
+# RaceCfg { bits: 32, n0: 16384, cap: 268435456, z: 3.0, verify_samples: None, seed: 4, max_last_shift: None, fix_low_bits: Some(16), max_bic_corr: None, fix_shifts: true, clean_shifts: false, bic_exact: false, max_core_corr: None }
+iter,event,config,score,detail
+0,start,[16 a047554b 15 9556362f 15],0.2343181750,sd=0.000e0
+1,improved,[16 a047554b 15 9456362f 15],0.1806483443,k=96 worse=23 rejected=0 unraced=72 median_n_drop=2^23.0 inputs=2^30.5 exact=1 cum_inputs=2^30.5 cum_exact=1 bic_skipped=0 core_skipped=0
+2,improved,[16 8007554b 15 9456362f 15],0.1716313496,k=96 worse=70 rejected=0 unraced=25 median_n_drop=2^25.0 inputs=2^33.5 exact=1 cum_inputs=2^33.7 cum_exact=2 bic_skipped=0 core_skipped=0
+3,improved,[16 8007554b 15 b456362f 15],0.1701737615,k=96 worse=78 rejected=0 unraced=17 median_n_drop=2^25.0 inputs=2^33.2 exact=1 cum_inputs=2^34.4 cum_exact=3 bic_skipped=0 core_skipped=0
+4,improved,[16 8007554b 15 b436362f 15],0.1653523181,k=96 worse=75 rejected=0 unraced=20 median_n_drop=2^25.0 inputs=2^33.3 exact=1 cum_inputs=2^35.0 cum_exact=4 bic_skipped=0 core_skipped=0
+5,improved,[16 8007554b 15 7436362f 15],0.1649159170,k=96 worse=78 rejected=0 unraced=17 median_n_drop=2^25.0 inputs=2^33.4 exact=1 cum_inputs=2^35.4 cum_exact=5 bic_skipped=0 core_skipped=0
+6,iter,[16 8007554b 15 7436362f 15],0.1649159170,k=96 worse=76 rejected=20 unraced=0 median_n_drop=2^25.0 inputs=2^33.3 exact=20 cum_inputs=2^35.7 cum_exact=25 bic_skipped=0 core_skipped=0
+7,iter,[16 8007554b 15 7436362f 15],0.1649159170,k=96 worse=83 rejected=13 unraced=0 median_n_drop=2^25.0 inputs=2^33.1 exact=13 cum_inputs=2^35.9 cum_exact=38 bic_skipped=0 core_skipped=0
+8,iter,[16 8007554b 15 7436362f 15],0.1649159170,k=96 worse=83 rejected=13 unraced=0 median_n_drop=2^25.0 inputs=2^33.0 exact=13 cum_inputs=2^36.1 cum_exact=51 bic_skipped=0 core_skipped=0
+9,iter,[16 8007554b 15 7436362f 15],0.1649159170,k=79 worse=74 rejected=5 unraced=0 median_n_drop=2^25.0 inputs=2^32.4 exact=5 cum_inputs=2^36.2 cum_exact=56 bic_skipped=0 core_skipped=0
+10,iter,[16 8007554b 15 7436362f 15],0.1649159170,k=36 worse=31 rejected=5 unraced=0 median_n_drop=2^25.0 inputs=2^31.5 exact=5 cum_inputs=2^36.3 cum_exact=61 bic_skipped=0 core_skipped=0
+11,iter,[16 8007554b 15 7436362f 15],0.1649159170,k=38 worse=37 rejected=1 unraced=0 median_n_drop=2^25.0 inputs=2^31.1 exact=1 cum_inputs=2^36.3 cum_exact=62 bic_skipped=0 core_skipped=0
+12,patience,[16 8007554b 15 7436362f 15],0.1649159170,no improvement in 6 iterations

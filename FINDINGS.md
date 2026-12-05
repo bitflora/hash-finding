@@ -3706,6 +3706,153 @@ improved, and 5 ends are below 0.10704 (1 start was).
   17/15/15 was not run. ccd3/b597 has had one polish only: no seed races
   from family members and no core atlas entry yet.
 
+### F67. The empty middle of the 16/15/15 constant map is empty for a reason: cores with a folded low-16 value in [0x36b0, 0x4650] race no lower than 0.129 when pinned, and free races leave the band (exact bias over 2^32; one race per start)
+
+2026-12-03. `viz/constellation32.html` showed almost no scored mixers where
+either folded core (F12) lies in GAP = [0x36b0, 0x4650]: the central box and
+the two "beams" through it. Before this run explored32 held 15 cores in the box
+(best 0.187). A core near 0x4000 is 2^14 plus a small offset, so its low bits
+are sparse, the same weakness as near 0x0000 and 0x8000 (folded) and the dips at 0x2000
+and 0x6000. This run tests whether the band is bad or just unvisited.
+
+**Method.** `analysis/region_cores.py` draws 33,000 unseen uniformly random
+odd core pairs per region (gap: both cores in GAP; vbeam: m0 in GAP, m1 in
+[0x1000, 0x7000] outside it; hbeam: the reverse), 2 random high halves each,
+then F61's pipeline: screen1 at 2^22, stage 2 (top 300 x 8 draws), exact top
+100, races seed 1 in two arms: free (F43) and the new **pin16**
+(`--fix-low-bits 16`; basin_search.py), so the core cannot leave its region.
+Screens ran on the GPU (`SCREEN_GPU=1` in native_cores.py uses `mixlab sample`,
+which gives the same sampled ms as screen_list; the CPU was busy). Queue
+`analysis/queue_regions_20261203.sh`, 1.6 h; results
+`results/region_cores_2026_12_03/{gap,vbeam,hbeam}/`.
+
+| Region | best exact, stage 2 | pin16 races: 1% / 10% / 50% | pin16 best | free best (core moved) |
+|---|---:|---:|---:|---:|
+| gap | 0.2108 | 0.1498 / 0.1642 / 0.2050 | 0.14638 | 0.10661 (96/100) |
+| vbeam | 0.2182 | 0.1454 / 0.1561 / 0.1945 | 0.13839 | 0.10907 (100/100) |
+| hbeam | 0.2070 | 0.1326 / 0.1507 / 0.1751 | 0.12920 | 0.10761 (97/100) |
+
+For scale, F61's random-core control (16/15/15, free races, F65's table) had
+1% / 10% / 50% at 0.110 / 0.121 / 0.139.
+
+**Follow-up** (`analysis/queue_gap_polish_20261203.sh`, 1.4 h): F45 polish of
+the 6 best free gap winners, and of the 4 best pin16 gap winners with the
+core held (`FIX_SHIFTS=1 FIX_LOW=16`; FIX_LOW is a new switch in
+gen_radius2_cands.py: only bits >= K flip). The free winners moved by at most
+0.002 (best stays `[16 76032aad 15 ac5b316d 15]` = 0.10661, core 2aad/316d,
+3 bits from a known core); no pin16 winner improved beyond 0.0004
+(best `[16 9240ba53 15 c45945a5 15]` = 0.14604).
+
+**Takeaways.**
+- The band is poor, not just unexplored. With both cores in the box, the
+  best mixer after racing and polish is 0.146. With one core in the band
+  it is 0.129 (m1 in GAP) or 0.138 (m0 in GAP). The best 16/15/15 mixer touching the band is
+  still the 0.10774 already on file. All good free winners had left the band.
+- m0 is more sensitive than m1: the vbeam pinned quantiles sit above hbeam's,
+  consistent with the map, where the m0 column gap is wider.
+- **Sub-0.10704 mixers: 5 new** (all the 2aad/316d free winner and its
+  top-byte variants). `collect_explored32.py`: 170,757 exact specs
+  (3,150 below 0.10704), up from 155,994 (3,145).
+- **Limits.** One race seed. The pin16 races only move high bits, so a core
+  is judged by the best mixer racing finds for it, not exhaustively. The beams
+  were sampled against m-values in [0x1000, 0x7000] only.
+
+### F68. Cores far from everything sampled are worse than random, but never-raced screen leftovers far from the known good cores hold new basins: ccd3/b965 (folded 332d/469b) at 0.10246, 6 bits from any known good core (exact bias over 2^32)
+
+2026-12-04/05, overnight. The question: are there good 16/15/15 cores in parts of
+core space that no campaign has sampled? A core pair is the two sign-folded low-16
+cores (F12); folded odd cores have 14 free bits, so pair space is 2^28.
+Distances are Hamming distances over the folded pair, as in basin_search.py's
+novelty; "known good" means the 217 pairs below 0.115 in explored32.csv.
+
+**Two ways to be "far".**
+- **Far from every sample** (`analysis/distant_cores.py`). An exact Hamming
+  distance transform over all 2^28 pairs from the ~725k 16/15/15 pairs in any
+  stage1/stage2/screen CSV or explored32.csv. Space is nearly covered: the
+  maximum distance is 4, reached by 1.1M pairs (0.4%). Greedy max-min picks
+  33,000 pairs mutually 4 apart, farthest from the exact-scored pairs first.
+  Set **a** = any such pairs (73% have a folded core at the map edges, below
+  0x1000 or above 0x7000); set **b** = both folded cores in [0x1000, 0x7000].
+- **Far from the known good cores, but screened well**
+  (`analysis/mine_far_screened.py`, no new screening). Every past 16/15/15 campaign
+  screened tens of thousands of pairs at 2^22 and took only its top 300 to
+  stage 2, then raced only its top 100. Set **c** = the 3,000 never-exact
+  pairs with the best mean stage-1 ms at distance >= 6 from every known good
+  core; **c2**, **c3** and **c4** = the next tiers (`--exclude` the earlier
+  sets' stage-2 pairs; c4 was mined after the first collect, so against 251
+  known good cores). Set **d** (`--stage2`) = the 1,000 best never-exact
+  stage-2 pairs of all campaigns (8 draws each) at distance >= 5; **d2** = the
+  next 1,000.
+
+Each set then ran F67's pipeline: stage 2 (top 300 x 8 draws), exact top 100,
+races seed 1 in arms free and pin16 (`analysis/queue_distant_20261204.sh`),
+F45 polish of 6 free winners (>= 4 of them at distance >= 5) and the 3 best
+pin16 winners with the core held (`analysis/queue_distant_polish_20261204.sh`).
+Extra seeds 2-4 for c's 8 far starts (`queue_distant_seeds_20261205.sh`), 6
+race seeds from each of the polished 0.10605, 0.10471 and 0.10246 mixers
+(`queue_basin{3535,32d3,ccd3}_20261205.sh`). Results
+`results/distant_cores_2026_12_04/{a,b,c,c2,c3,d,d2}/`, about 7 h.
+
+| Set | best exact, stage 2 | free races 1% / 10% / 50% | free best | pin16 1% / 10% / 50% | pin16 best |
+|---|---:|---:|---:|---:|---:|
+| a (far from samples) | 0.3901 | 0.1186 / 0.1336 / 0.1533 | 0.11589 | 0.2215 / 0.2583 / 0.3572 | 0.21719 |
+| b (same, interior) | 0.2695 | 0.1230 / 0.1313 / 0.1445 | 0.11680 | 0.1577 / 0.1836 / 0.2341 | 0.13905 |
+| c (mined, dist >= 6) | 0.1923 | 0.1147 / 0.1222 / 0.1390 | 0.11193 | 0.1197 / 0.1299 / 0.1508 | 0.11199 |
+| c2 | 0.1633 | 0.1119 / 0.1215 / 0.1371 | 0.11095 | 0.1211 / 0.1323 / 0.1539 | 0.11904 |
+| c3 | 0.1774 | 0.1137 / 0.1178 / 0.1372 | 0.11080 | 0.1219 / 0.1360 / 0.1547 | 0.11937 |
+| c4 | 0.1885 | 0.1129 / 0.1221 / 0.1384 | 0.10879 | 0.1277 / 0.1355 / 0.1547 | 0.12696 |
+| d (mined stage 2, dist >= 5) | 0.1633 | 0.1124 / 0.1207 / 0.1347 | 0.11150 | 0.1120 / 0.1253 / 0.1468 | 0.10858 |
+| d2 | 0.1762 | 0.1108 / 0.1162 / 0.1357 | 0.10804 | 0.1219 / 0.1325 / 0.1523 | 0.12105 |
+
+For scale, F61's random-core control had free 1% / 10% / 50% at
+0.110 / 0.121 / 0.139. The mined sets share many race starts: their stage 2 uses
+the same high halves, and the best pairs recur across tiers.
+
+**Polish endpoints below 0.10704** (all radius-3 local optima; every extra race
+seed from them returned the start unchanged):
+
+| Mixer | Exact bias | Max \|corr\| | Folded core | Nearest known good core (dist) | From |
+|---|---:|---:|---|---|---|
+| `[16 07fcccd3 15 4e58b965 15]` | 0.10246 | 0.4968 | 332d/469b | 332d/34b9 (6) | c2 free, start 0.2474 |
+| `[16 21073335 15 6ba8ca5d 15]` | 0.10331 | 0.5111 | 3335/35a3 | 32b5/35a7 (3) | d2 free |
+| `[16 d9fd32d3 15 ed164ba7 15]` | 0.10471 | 0.6029 | 32d3/4ba7 | 32d3/4597 (5) | d free |
+| `[16 57c0d54b 15 66d94697 15]` | 0.10596 | 0.6664 | 2ab5/4697 | 2aad/4e97 (3) | d free |
+| `[16 55033535 15 ecd14b47 15]` | 0.10605 | 0.4156 | 3535/4b47 | 2ab5/4b47 (6) | c free |
+
+Other basins found: aaab/4b47 recurs (pin16 0.11199 at distance 7; free polish to
+`[16 a93eaaab 15 ecae4b47 15]` = 0.11017); 3553/4697 polishes to 0.11007; the
+core-held d pin16 winner 32d3/4b27 polishes to 0.10835 and stays there with the
+core free.
+
+**Takeaways.**
+- **Far from every sample is a poor criterion.** After 725k screens the most
+  isolated pairs are only 4 flips from a sample. They race worse than random
+  cores (b: 1% 0.123 vs 0.110), and the edge-heavy set a is worse still
+  (pin16 50% at 0.357). Isolation in Hamming space mostly picks unusual bit
+  patterns, which are weak.
+- **Screened leftovers far from the known good cores are worth racing.** Sets
+  c-d2 race at or slightly better than random cores at 1%. Polish turns
+  several free winners into new sub-0.10704 mixers, including
+  **ccd3/b965 at 0.10246, a basin 6 bits from every known good core**, and
+  3535/4b47 at 0.10605 (6 bits; it shares m1 core 4b47 with 2ab5/4b47). The
+  other three are 3-5 bits from known cores: extensions of known basins.
+  All m0 cores are in known families (ccd3 is F66's m0; 32d3 is F30's), so
+  the new part is mostly the m1 core.
+- No record: the best (0.10246, |corr| 0.497) is dominated on the
+  bias/|corr| frontier by 0.10207 / 0.400 and 0.10243 / 0.3346.
+- **Sub-0.10704 mixers: 134 new**, all in the five families above
+  (endpoints plus top-byte and climb neighbours). `collect_explored32.py`:
+  223,649 exact specs (3,284 below 0.10704), up from 170,757 (3,150);
+  52,892 of the new specs are from this run.
+- **Replication.** Seeds 2 and 3 on the 18 far starts of c2 and d
+  (`queue_distant_seeds2_20261205.sh`) found no new basin, but d's start 42
+  reached 32d3/4ba7 again (seed 3: 0.10654 directly; seed 2: 0.10872).
+- **Limits.** One race seed per start except the far starts of c, c2 and d. The mining
+  compares screen means across campaigns with different screen seeds. Polish
+  covered 6 + 3 winners per set for c-d (d2: its 0.10804 free winner only).
+  For b only the best free winner was polished (0.11680 to 0.11392), and a was
+  not polished: that queue was stopped to make room for c.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the

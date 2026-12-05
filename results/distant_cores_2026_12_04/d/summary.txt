@@ -1,0 +1,78 @@
+
+free: 100 races, core moved 82, winners at distance <= 3 from a known core: 12
+  quantiles 1/5/10/25/50%: 0.11240 0.11672 0.12069 0.12589 0.13472
+  below 0.10704: 0, below 0.11: 0
+  0.11150 [16 4ffd32d3 15 93164ba7 15] dist  5 (start 0.2357, dist 5)
+  0.11240 [16 9f40d54b 15 66d94697 15] dist  3 (start 0.1765, dist 5)
+  0.11590 [16 601caaab 15 ecae4b47 15] dist  7 (start 0.2346, dist 7)
+  0.11628 [16 2183aaa5 15 f1c958d7 15] dist  7 (start 0.2085, dist 6)
+  0.11654 [16 4c0f2aad 15 3ada5317 15] dist  5 (start 0.2277, dist 6)
+  0.11672 [16 347f2a9b 15 63164ba7 15] dist  4 (start 0.2296, dist 7)
+  0.11776 [16 6f40d535 15 c149cae7 15] dist  3 (start 0.231, dist 8)
+  0.11785 [16 949f2aab 15 490e4b47 15] dist  4 (start 0.2299, dist 6)
+  0.11991 [16 4b00d54d 15 d3c94ae7 15] dist  3 (start 0.2379, dist 5)
+  0.12033 [16 9300d533 15 bdb1cd77 15] dist  4 (start 0.2709, dist 6)
+  0.12069 [16 6c3f2b4d 15 c7164b67 15] dist  6 (start 0.2302, dist 8)
+  0.12247 [16 df8352ab 15 11d94697 15] dist  6 (start 0.2728, dist 6)
+
+free_s2: 7 races, core moved 5, winners at distance <= 3 from a known core: 0
+  quantiles 1/5/10/25/50%: 0.10873 0.10873 0.10873 0.11209 0.11317
+  below 0.10704: 0, below 0.11: 1
+  0.10873 [16 74df32d3 15 8b164ba7 15] dist  5 (start 0.2357, dist 5)
+  0.11209 [16 293eaaab 15 752e4b47 15] dist  7 (start 0.2346, dist 7)
+  0.11262 [16 ea0f2aad 15 50da5317 15] dist  5 (start 0.2277, dist 6)
+  0.11317 [16 f7c1354b 15 6ed94697 15] dist  5 (start 0.1765, dist 5)
+  0.12765 [16 a00d2b4d 15 e3164b67 15] dist  6 (start 0.2302, dist 8)
+  0.12949 [16 dec3aaad 15 21c958d7 15] dist  6 (start 0.2085, dist 6)
+  0.13245 [16 9e034d4d 15 18d94b25 15] dist  4 (start 0.2658, dist 5)
+
+free_s3: 7 races, core moved 6, winners at distance <= 3 from a known core: 1
+  quantiles 1/5/10/25/50%: 0.10655 0.10655 0.10655 0.11695 0.12171
+  below 0.10704: 1, below 0.11: 1
+  0.10655 [16 d9fd32d3 15 93164ba7 15] dist  5 (start 0.2357, dist 5)
+  0.11695 [16 e85eaaab 15 490e4b47 15] dist  7 (start 0.2346, dist 7)
+  0.11854 [16 df98d56b 15 4ed94697 15] dist  3 (start 0.1765, dist 5)
+  0.12171 [16 7f40cd4d 15 539951a7 15] dist  5 (start 0.2658, dist 5)
+  0.12223 [16 f9cf2aad 15 76de5397 15] dist  4 (start 0.2277, dist 6)
+  0.12467 [16 733f2b4d 15 c7164b67 15] dist  6 (start 0.2302, dist 8)
+  0.12574 [16 9e02aaaf 15 85c958d7 15] dist  7 (start 0.2085, dist 6)
+
+pin16: 100 races, core moved 0, winners at distance <= 3 from a known core: 0
+  quantiles 1/5/10/25/50%: 0.11199 0.12131 0.12531 0.13588 0.14676
+  below 0.10704: 0, below 0.11: 1
+  0.10858 [16 0dfb32d3 15 28d64b27 15] dist  5 (start 0.2357, dist 5)
+  0.11199 [16 5d7eaaab 15 b50e4b47 15] dist  7 (start 0.2346, dist 7)
+  0.11561 [16 9203556b 15 32d94697 15] dist  5 (start 0.1765, dist 5)
+  0.11848 [16 8e014d4d 15 7b9951a7 15] dist  5 (start 0.2658, dist 5)
+  0.11970 [16 4303aaad 15 21c958d7 15] dist  6 (start 0.2085, dist 6)
+  0.12131 [16 4b8faaad 15 60da5317 15] dist  6 (start 0.2277, dist 6)
+  0.12242 [16 59cf2a55 15 e1ca58d7 15] dist  5 (start 0.2329, dist 5)
+  0.12314 [16 a2f0aaab 15 a49e5299 15] dist  6 (start 0.2471, dist 6)
+  0.12399 [16 9a0355ab 15 c5b958d7 15] dist  8 (start 0.2227, dist 8)
+  0.12475 [16 abf354b5 15 6c564da7 15] dist  6 (start 0.2311, dist 6)
+  0.12531 [16 882f2b2d 15 974e4b27 15] dist  5 (start 0.2282, dist 5)
+  0.12880 [16 bf04aaab 15 47531b4b 15] dist  7 (start 0.2111, dist 7)
+
+pin16_s2: 7 races, core moved 0, winners at distance <= 3 from a known core: 0
+  quantiles 1/5/10/25/50%: 0.11524 0.11524 0.11524 0.11970 0.12455
+  below 0.10704: 0, below 0.11: 0
+  0.11524 [16 a73eaaab 15 352e4b47 15] dist  7 (start 0.2346, dist 7)
+  0.11970 [16 4303aaad 15 21c958d7 15] dist  6 (start 0.2085, dist 6)
+  0.12378 [16 787d32d3 15 13d64b27 15] dist  5 (start 0.2357, dist 5)
+  0.12455 [16 dfa3556b 15 6ed94697 15] dist  5 (start 0.1765, dist 5)
+  0.12471 [16 b48faaad 15 64de5317 15] dist  6 (start 0.2277, dist 6)
+  0.12901 [16 95114d4d 15 13c951a7 15] dist  5 (start 0.2658, dist 5)
+  0.13789 [16 7b3eab4d 15 6c9e4b67 15] dist  8 (start 0.2302, dist 8)
+
+pin16_s3: 7 races, core moved 0, winners at distance <= 3 from a known core: 0
+  quantiles 1/5/10/25/50%: 0.11191 0.11191 0.11191 0.11463 0.11970
+  below 0.10704: 0, below 0.11: 0
+  0.11191 [16 4afb32d3 15 28d64b27 15] dist  5 (start 0.2357, dist 5)
+  0.11463 [16 e20eaaab 15 490e4b47 15] dist  7 (start 0.2346, dist 7)
+  0.11950 [16 8e83556b 15 f1d94697 15] dist  5 (start 0.1765, dist 5)
+  0.11970 [16 4303aaad 15 21c958d7 15] dist  6 (start 0.2085, dist 6)
+  0.12131 [16 4b8faaad 15 60da5317 15] dist  6 (start 0.2277, dist 6)
+  0.12732 [16 55014d4d 15 ce8951a7 15] dist  5 (start 0.2658, dist 5)
+  0.14576 [16 037eab4d 15 e3164b67 15] dist  8 (start 0.2302, dist 8)
+
+winners -> C:\Users\timja\code\hash-finding\results\distant_cores_2026_12_04\d\winners.csv

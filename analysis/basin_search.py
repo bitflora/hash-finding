@@ -5,7 +5,8 @@ winners drifted back to the known 2aab/35xx basin. Here every start is raced
 twice, with the same race seed:
   free    mixlab race --fix-shifts                     (F43's arm)
   pinned  mixlab race --fix-shifts --fix-low-bits 12   (the start's low 12
-          bits of both multipliers never change, so the race has to find the
+          bits of both multipliers never change (pin16: all 16, so the core
+          never leaves its map region), so the race has to find the
           best mixer *for that core* instead of leaving it)
 Each winner's novelty is its distance from the known good cores: the smallest
 popcount(f0 ^ k0) + popcount(f1 ^ k1) over the sign-folded low-16 cores (F12)
@@ -17,8 +18,9 @@ Python only builds specs, runs mixlab and reads its output (CLAUDE.md).
 
 Usage (repository root):
   python analysis/basin_search.py novelty-ref   # freeze the known-core set
-  python analysis/basin_search.py races   [--workers 3] [--top 300] [--arms free,pinned] [--seed 1]
-      seed 1 races are named <arm>_r<k>, other seeds <arm>_s<seed>_r<k>
+  python analysis/basin_search.py races   [--workers 3] [--top 300] [--arms free,pinned,pin16] [--seed 1]
+      seed 1 races are named <arm>_r<k>, other seeds <arm>_s<seed>_r<k>;
+      --only K1,K2,... races just those start indices (k in winners.csv)
   python analysis/basin_search.py summary
 State: results/<--dir>/, default basins_2026_11_30 (resumable: a race with a 'best' line is skipped).
 """
@@ -30,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 EXE = ".exe" if os.name == "nt" else ""
 MIXLAB = Path(os.environ.get("MIXLAB", ROOT / "harness" / "target" / "racebin" / f"mixlab{EXE}"))
 M16 = 0xFFFF
-ARMS = {"free": [], "pinned": ["--fix-low-bits", "12"]}
+ARMS = {"free": [], "pinned": ["--fix-low-bits", "12"], "pin16": ["--fix-low-bits", "16"]}
 
 
 def opt(name, default):
@@ -96,10 +98,13 @@ def race(job):
 def races():
     top, workers = int(opt("--top", 300)), int(opt("--workers", 3))
     (D / "races").mkdir(exist_ok=True)
-    arms, seed = opt("--arms", ",".join(ARMS)).split(","), int(opt("--seed", 1))
+    arms, seed = opt("--arms", "free,pinned").split(","), int(opt("--seed", 1))
     tag = "" if seed == 1 else f"_s{seed}"
     jobs = []
+    only = {int(x) for x in opt("--only", "").split(",") if x}
     for k, (bias, spec) in enumerate(starts(top)):
+        if only and k not in only:
+            continue
         for arm in arms:
             jobs.append((f"{arm}{tag}_r{k:03d}", spec, seed, arm))
     with ThreadPoolExecutor(workers) as ex:
