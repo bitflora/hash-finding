@@ -162,6 +162,22 @@ def gen():
 
 
 def screen(inp, out, lg, seed):
+    if os.environ.get("SCREEN_GPU"):
+        # mixlab sample (GPU) gives the same sampled ms as screen_list for the
+        # same log2/seed, without the CPU; rewritten to screen_list's columns.
+        lst = out.with_suffix(".list.txt")
+        lst.write_text("".join(r["spec"] + "\n" for r in read(inp)))
+        raw = out.with_suffix(".gpu.csv")
+        subprocess.run([str(MIXLAB), "sample", "--bits", "32", "--list", str(lst), "--samples", f"p{lg}",
+                        "--seed", str(seed), "--out", str(raw)], check=True, stderr=subprocess.DEVNULL)
+        with open(out, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["spec", "sampled_ms", "samples", "seed", "seconds"])
+            for r in read(raw):
+                w.writerow([r["spec"], r["ms"], 1 << lg, seed, ""])
+        lst.unlink()
+        raw.unlink()
+        return
     if not SCREEN.exists():
         sys.exit(f"missing {SCREEN}; cargo build --release --example screen_list")
     subprocess.run([str(SCREEN), str(inp), str(out), str(lg), str(seed)], check=True)

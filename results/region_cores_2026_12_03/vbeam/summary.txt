@@ -1,0 +1,34 @@
+
+free: 100 races, core moved 100, winners at distance <= 3 from a known core: 18
+  quantiles 1/5/10/25/50%: 0.11638 0.11836 0.12432 0.13143 0.14359
+  below 0.10704: 0, below 0.11: 1
+  0.10907 [16 277ed59b 15 4e95c9a7 15] dist  3 (start 0.3036, dist 8)
+  0.11638 [16 8d032aad 15 25d94965 15] dist  4 (start 0.255, dist 7)
+  0.11640 [16 8f02d535 15 4a39369b 15] dist  3 (start 0.3553, dist 6)
+  0.11718 [16 6783ca95 15 db4534d7 15] dist  1 (start 0.433, dist 4)
+  0.11796 [16 c07b32b3 15 8b163459 15] dist  2 (start 0.3073, dist 6)
+  0.11836 [16 1e02d553 15 b129b469 15] dist  2 (start 0.281, dist 3)
+  0.11886 [16 a733d52d 15 ca91c9a9 15] dist  0 (start 0.3738, dist 5)
+  0.11932 [16 682f4aad 15 cdd9b969 15] dist  3 (start 0.5418, dist 7)
+  0.12035 [16 060f2ab3 15 f262b68d 15] dist  5 (start 0.3626, dist 7)
+  0.12404 [16 641cb52b 15 ced734a3 15] dist  5 (start 0.3351, dist 5)
+  0.12432 [16 a5034ccb 15 32d94b1b 15] dist  5 (start 0.22, dist 3)
+  0.12575 [16 cbfccab3 15 9c98b25d 15] dist  6 (start 0.374, dist 5)
+
+pin16: 100 races, core moved 0, winners at distance <= 3 from a known core: 5
+  quantiles 1/5/10/25/50%: 0.14536 0.15368 0.15606 0.17336 0.19447
+  below 0.10704: 0, below 0.11: 0
+  0.13839 [16 1982c94b 15 14b94b1b 15] dist  3 (start 0.22, dist 3)
+  0.14536 [16 8e0cbaad 15 b8d94965 15] dist  7 (start 0.255, dist 7)
+  0.14692 [16 90e0c8d3 15 535a4657 15] dist  5 (start 0.3864, dist 5)
+  0.14805 [16 e611c66b 15 b5713289 15] dist  7 (start 0.4091, dist 7)
+  0.15075 [16 27dec665 15 5d2724e5 15] dist  6 (start 0.3962, dist 6)
+  0.15368 [16 ef413935 15 534534dd 15] dist  4 (start 0.2453, dist 4)
+  0.15458 [16 2f863967 15 dab72d1b 15] dist  8 (start 0.475, dist 8)
+  0.15459 [16 27033aad 15 76d159c9 15] dist  4 (start 0.2485, dist 4)
+  0.15543 [16 e83739b5 15 a34533a9 15] dist  7 (start 0.37, dist 7)
+  0.15589 [16 103939ab 15 8c943593 15] dist  4 (start 0.298, dist 4)
+  0.15606 [16 d80d3995 15 acd434e5 15] dist  6 (start 0.3015, dist 6)
+  0.15719 [16 1703394b 15 f2e54c5d 15] dist  5 (start 0.3429, dist 5)
+
+winners -> C:\Users\timja\code\hash-finding\results\region_cores_2026_12_03\vbeam\winners.csv

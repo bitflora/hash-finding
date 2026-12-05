@@ -639,20 +639,15 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block
     const sx = (x) => ((x - geo.v.x0) / (geo.v.x1 - geo.v.x0)) * fw;
     const sy = (y) => (1 - (y - geo.v.y0) / (geo.v.y1 - geo.v.y0)) * fh;
     const r = Math.max(3, Math.min(fw, fh) * state.spread / 100);
-    const [lo, hi] = state.domain;
 
     for (const p of drawOrder) {
       const X = sx(p.x);
       const Y = sy(p.y);
       if (X < -r || X > fw + r || Y < -r || Y > fh + r) continue;
-      const sprite = spriteForBias(p.bias);
-      // Bad scores still mark their region, but fade much further toward paper
-      // than good ones, so the green cores carry the shape of the map.
-      const q = clamp((hi - p.bias) / (hi - lo), 0, 1);
-      fctx.globalAlpha = 0.16 + 0.84 * Math.pow(q, 0.7);
-      fctx.drawImage(sprite, X - r, Y - r, r * 2, r * 2);
+      // Every core is drawn at full strength; scores past the domain's top
+      // are simply the reddest colour.
+      fctx.drawImage(spriteForBias(p.bias), X - r, Y - r, r * 2, r * 2);
     }
-    fctx.globalAlpha = 1;
     return { fw, fh, quality, r };
   }
 

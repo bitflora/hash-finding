@@ -4,6 +4,8 @@ Writes
   results/explored32.csv        one row per distinct spec (exact bias only)
   results/explored32_edges.csv  race lineage: incumbent -> accepted successor
   viz/explored32.json           compact copy for viz/explorer.html (with --json)
+  viz/constellation32.json      16/15/15 constant map for viz/constellation32.html
+                                (with --json; analysis/make_constellation32.py)
 
 What counts as exact
   * CSV columns named exact_bias / exact / true_ms, or bias in files that are
@@ -231,6 +233,10 @@ def main():
         (ROOT / "viz").mkdir(exist_ok=True)
         (ROOT / "viz" / "explored32.json").write_text(json.dumps(data, separators=(",", ":")))
         print("wrote viz/explored32.json")
+        # the constant map (viz/constellation32.html) is built from the CSV just written
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import make_constellation32
+        make_constellation32.main()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,26 @@
+[2026-12-03 22:23:35] queue start
+[2026-12-03 22:23:36] gap screen1
+[2026-12-03 22:24:00] gap stage2
+[2026-12-03 22:24:08] gap exact
+scored 100 configs  [6.2s]
+[2026-12-03 22:24:20] gap races
+[2026-12-03 22:50:19] gap campaign done
+[2026-12-03 22:50:21] vbeam gen
+33000 vbeam pairs, 66000 specs -> C:\Users\timja\code\hash-finding\results\region_cores_2026_12_03\vbeam\stage1.csv
+209 known good core pairs -> C:\Users\timja\code\hash-finding\results\region_cores_2026_12_03\vbeam\known_cores.csv
+[2026-12-03 22:50:34] vbeam screen1
+[2026-12-03 22:51:02] vbeam stage2
+[2026-12-03 22:51:14] vbeam exact
+scored 100 configs  [18.6s]
+[2026-12-03 22:51:38] vbeam races
+[2026-12-03 23:20:05] vbeam campaign done
+[2026-12-03 23:20:09] hbeam gen
+33000 hbeam pairs, 66000 specs -> C:\Users\timja\code\hash-finding\results\region_cores_2026_12_03\hbeam\stage1.csv
+209 known good core pairs -> C:\Users\timja\code\hash-finding\results\region_cores_2026_12_03\hbeam\known_cores.csv
+[2026-12-03 23:20:23] hbeam screen1
+[2026-12-03 23:21:32] hbeam stage2
+[2026-12-03 23:21:45] hbeam exact
+scored 100 configs  [18.9s]
+[2026-12-03 23:22:10] hbeam races
+[2026-12-03 23:54:43] hbeam campaign done
+[2026-12-03 23:54:46] queue done

@@ -49,3 +49,13 @@ results/rule_cores_2026_12_02b/followup/**/step*_k[0-9].csv
 results/rule_cores_2026_12_02b/followup/**/step*_k[0-9].race.txt
 results/core_templates_d52d_cb47/followup_17_15_15/**/step*_k[0-9].csv
 results/core_templates_d52d_cb47/followup_17_15_15/**/step*_k[0-9].race.txt
+results/region_cores_2026_12_03/*/screen1.csv
+results/region_cores_2026_12_03/*/stage1.csv
+results/region_cores_2026_12_03/gap/followup_*/**/step*_k[0-9].csv
+results/region_cores_2026_12_03/gap/followup_*/**/step*_k[0-9].race.txt
+results/distant_cores_2026_12_04/a/screen1.csv
+results/distant_cores_2026_12_04/a/stage1.csv
+results/distant_cores_2026_12_04/b/screen1.csv
+results/distant_cores_2026_12_04/b/stage1.csv
+results/distant_cores_2026_12_04/*/followup_*/**/step*_k[0-9].csv
+results/distant_cores_2026_12_04/*/followup_*/**/step*_k[0-9].race.txt

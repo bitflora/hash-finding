@@ -1,0 +1,40 @@
+[2026-12-03 23:55:14] gap polish start
+[2026-12-03 23:55:24] results/region_cores_2026_12_03/gap/followup_free/2aad_316d_7603 cycle 1 climb from [16 76032aad 15 ac5b316d 15]
+[2026-12-04 00:01:18] results/region_cores_2026_12_03/gap/followup_free/2aad_316d_7603 cycle 1: climb end [16 76032aad 15 ac5b316d 15] 0.10660861219703459, best top byte [16 76032aad 15 ac5b316d 15],0.10660861219703459
+[2026-12-04 00:01:20] results/region_cores_2026_12_03/gap/followup_free/2aad_316d_7603 done at [16 76032aad 15 ac5b316d 15]
+[2026-12-04 00:01:24] results/region_cores_2026_12_03/gap/followup_free/3553_3a65_01f1 cycle 1 climb from [16 01f13553 15 d3693a65 15]
+[2026-12-04 00:08:06] results/region_cores_2026_12_03/gap/followup_free/3553_3a65_01f1 cycle 1: climb end [16 01f13553 15 d3693a65 15] 0.11035941719443484, best top byte [16 01f13553 15 d3693a65 15],0.11035941719443484
+[2026-12-04 00:08:08] results/region_cores_2026_12_03/gap/followup_free/3553_3a65_01f1 done at [16 01f13553 15 d3693a65 15]
+[2026-12-04 00:08:12] results/region_cores_2026_12_03/gap/followup_free/2ad3_4697_5f0b cycle 1 climb from [16 5f0b2ad3 15 91d94697 15]
+[2026-12-04 00:16:01] results/region_cores_2026_12_03/gap/followup_free/2ad3_4697_5f0b cycle 1: climb end [16 5f0b2ad3 15 91d94697 15] 0.11171408513744012, best top byte [16 5f0b2ad3 15 91d94697 15],0.11171408513744012
+[2026-12-04 00:16:04] results/region_cores_2026_12_03/gap/followup_free/2ad3_4697_5f0b done at [16 5f0b2ad3 15 91d94697 15]
+[2026-12-04 00:16:07] results/region_cores_2026_12_03/gap/followup_free/cb4d_25d3_7d40 cycle 1 climb from [16 7d40cb4d 15 fa8b25d3 15]
+[2026-12-04 00:26:59] results/region_cores_2026_12_03/gap/followup_free/cb4d_25d3_7d40 cycle 1: climb end [16 7d40cb4d 15 8a8b25d3 15] 0.11142245262576195, best top byte [16 7d40cb4d 15 8a8b25d3 15],0.11142245262576195
+[2026-12-04 00:27:02] results/region_cores_2026_12_03/gap/followup_free/cb4d_25d3_7d40 cycle 2 climb from [16 7d40cb4d 15 8a8b25d3 15]
+[2026-12-04 00:33:00] results/region_cores_2026_12_03/gap/followup_free/cb4d_25d3_7d40 cycle 2: climb end [16 7d40cb4d 15 8a8b25d3 15] 0.11142245262576195, best top byte [16 7d40cb4d 15 8a8b25d3 15],0.11142245262576195
+[2026-12-04 00:33:02] results/region_cores_2026_12_03/gap/followup_free/cb4d_25d3_7d40 done at [16 7d40cb4d 15 8a8b25d3 15]
+[2026-12-04 00:33:05] results/region_cores_2026_12_03/gap/followup_free/2ad3_4e57_a0cf cycle 1 climb from [16 a0cf2ad3 15 13764e57 15]
+[2026-12-04 00:43:33] results/region_cores_2026_12_03/gap/followup_free/2ad3_4e57_a0cf cycle 1: climb end [16 20cf2ad3 15 a3764e57 15] 0.11122047784741856, best top byte [16 20cf2ad3 15 a3764e57 15],0.11122047784741856
+[2026-12-04 00:43:34] results/region_cores_2026_12_03/gap/followup_free/2ad3_4e57_a0cf cycle 2 climb from [16 20cf2ad3 15 a3764e57 15]
+[2026-12-04 00:48:33] results/region_cores_2026_12_03/gap/followup_free/2ad3_4e57_a0cf cycle 2: climb end [16 20cf2ad3 15 a3764e57 15] 0.11122047784741856, best top byte [16 20cf2ad3 15 a3764e57 15],0.11122047784741856
+[2026-12-04 00:48:34] results/region_cores_2026_12_03/gap/followup_free/2ad3_4e57_a0cf done at [16 20cf2ad3 15 a3764e57 15]
+[2026-12-04 00:48:36] results/region_cores_2026_12_03/gap/followup_free/2aad_45a5_7dc1 cycle 1 climb from [16 7dc12aad 15 d9c945a5 15]
+[2026-12-04 00:54:12] results/region_cores_2026_12_03/gap/followup_free/2aad_45a5_7dc1 cycle 1: climb end [16 7dc12aad 15 d9c945a5 15] 0.11696655284299665, best top byte [16 85c12aad 15 d9c945a5 15],0.11508730122148393
+[2026-12-04 00:54:13] results/region_cores_2026_12_03/gap/followup_free/2aad_45a5_7dc1 cycle 2 climb from [16 85c12aad 15 d9c945a5 15]
+[2026-12-04 00:59:22] results/region_cores_2026_12_03/gap/followup_free/2aad_45a5_7dc1 cycle 2: climb end [16 85c12aad 15 d9c945a5 15] 0.11508730122148393, best top byte [16 85c12aad 15 d9c945a5 15],0.11508730122148393
+[2026-12-04 00:59:24] results/region_cores_2026_12_03/gap/followup_free/2aad_45a5_7dc1 done at [16 85c12aad 15 d9c945a5 15]
+[2026-12-04 00:59:30] results/region_cores_2026_12_03/gap/followup_pin16/3ab5_395b_cfc1 cycle 1 climb from [16 cfc13ab5 15 d5d9395b 15]
+[2026-12-04 01:03:05] results/region_cores_2026_12_03/gap/followup_pin16/3ab5_395b_cfc1 cycle 1: climb end [16 cfc13ab5 15 d5d9395b 15] 0.14637788903337087, best top byte [16 cfc13ab5 15 d5d9395b 15],0.14637788903337087
+[2026-12-04 01:03:07] results/region_cores_2026_12_03/gap/followup_pin16/3ab5_395b_cfc1 done at [16 cfc13ab5 15 d5d9395b 15]
+[2026-12-04 01:03:10] results/region_cores_2026_12_03/gap/followup_pin16/ba53_45a5_9240 cycle 1 climb from [16 9240ba53 15 965945a5 15]
+[2026-12-04 01:09:06] results/region_cores_2026_12_03/gap/followup_pin16/ba53_45a5_9240 cycle 1: climb end [16 9240ba53 15 c45945a5 15] 0.14603665706209845, best top byte [16 9240ba53 15 c45945a5 15],0.14603665706209845
+[2026-12-04 01:09:07] results/region_cores_2026_12_03/gap/followup_pin16/ba53_45a5_9240 cycle 2 climb from [16 9240ba53 15 c45945a5 15]
+[2026-12-04 01:13:17] results/region_cores_2026_12_03/gap/followup_pin16/ba53_45a5_9240 cycle 2: climb end [16 9240ba53 15 c45945a5 15] 0.14603665706209845, best top byte [16 9240ba53 15 c45945a5 15],0.14603665706209845
+[2026-12-04 01:13:19] results/region_cores_2026_12_03/gap/followup_pin16/ba53_45a5_9240 done at [16 9240ba53 15 c45945a5 15]
+[2026-12-04 01:13:21] results/region_cores_2026_12_03/gap/followup_pin16/c92b_3965_e706 cycle 1 climb from [16 e706c92b 15 16e93965 15]
+[2026-12-04 01:17:31] results/region_cores_2026_12_03/gap/followup_pin16/c92b_3965_e706 cycle 1: climb end [16 e706c92b 15 16e93965 15] 0.15216506486464337, best top byte [16 e706c92b 15 16e93965 15],0.15216506486464337
+[2026-12-04 01:17:32] results/region_cores_2026_12_03/gap/followup_pin16/c92b_3965_e706 done at [16 e706c92b 15 16e93965 15]
+[2026-12-04 01:17:35] results/region_cores_2026_12_03/gap/followup_pin16/c655_c4cb_a60d cycle 1 climb from [16 a60dc655 15 36d4c4cb 15]
+[2026-12-04 01:21:00] results/region_cores_2026_12_03/gap/followup_pin16/c655_c4cb_a60d cycle 1: climb end [16 a60dc655 15 36d4c4cb 15] 0.15743903747369795, best top byte [16 a60dc655 15 36d4c4cb 15],0.15743903747369795
+[2026-12-04 01:21:02] results/region_cores_2026_12_03/gap/followup_pin16/c655_c4cb_a60d done at [16 a60dc655 15 36d4c4cb 15]
+[2026-12-04 01:21:03] gap polish done
