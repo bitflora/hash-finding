@@ -62,3 +62,35 @@ scored 100 configs  [4.7s]
 [2026-12-05 06:55:27] c4 races
 [2026-12-05 07:25:44] c4 campaign done
 [2026-12-05 07:25:44] queue done
+[2026-12-05 19:41:00] queue start
+257 known good core pairs -> C:\Users\timja\code\hash-finding\results\distant_cores_2026_12_04\c5\known_cores.csv
+[2026-12-05 19:41:01] c5 stage2
+[2026-12-05 19:41:02] c5 exact
+scored 100 configs  [4.7s]
+[2026-12-05 19:41:07] c5 races
+[2026-12-05 20:09:24] c5 campaign done
+[2026-12-05 20:09:25] queue done
+[2026-12-05 20:09:25] queue start
+257 known good core pairs -> C:\Users\timja\code\hash-finding\results\distant_cores_2026_12_04\d3\known_cores.csv
+[2026-12-05 20:09:26] d3 stage2
+[2026-12-05 20:09:27] d3 exact
+scored 100 configs  [11.0s]
+[2026-12-05 20:09:39] d3 races
+[2026-12-05 20:48:06] d3 campaign done
+[2026-12-05 20:48:06] queue done
+[2026-12-05 21:13:22] queue start
+257 known good core pairs -> C:\Users\timja\code\hash-finding\results\distant_cores_2026_12_04\c6\known_cores.csv
+[2026-12-05 21:13:23] c6 stage2
+[2026-12-05 21:13:25] c6 exact
+scored 100 configs  [10.3s]
+[2026-12-05 21:13:35] c6 races
+[2026-12-05 21:48:42] c6 campaign done
+[2026-12-05 21:48:42] queue done
+[2026-12-05 23:36:36] queue start
+257 known good core pairs -> C:\Users\timja\code\hash-finding\results\distant_cores_2026_12_04\d4\known_cores.csv
+[2026-12-05 23:36:38] d4 stage2
+[2026-12-05 23:36:41] d4 exact
+scored 100 configs  [19.9s]
+[2026-12-05 23:37:03] d4 races
+[2026-12-06 00:13:32] d4 campaign done
+[2026-12-06 00:13:32] queue done

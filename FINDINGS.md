@@ -3853,6 +3853,43 @@ core free.
   For b only the best free winner was polished (0.11680 to 0.11392), and a was
   not polished: that queue was stopped to make room for c.
 
+### F69. Four more mined tiers (c5, c6, d3, d4) race like F68's: one new basin, 334b/3657 at 0.10679, only 2 new sub-0.10704 mixers (exact bias over 2^32)
+
+2026-12-05/06. F68's lever (never-raced screen leftovers far from the known good
+cores, `analysis/mine_far_screened.py`) run on its next tiers, 257 known good cores
+at mining time: **c5** (3,000 best stage-1 pairs at distance >= 6, c-c4 excluded),
+**c6** (the same, c-c5 excluded), **d3** (1,000 best never-exact stage-2 pairs at
+distance >= 5, d and d2 excluded), **d4** (d-d3 excluded). Same pipeline as F68
+(stage 2, exact top 100, seed-1 races in arms free and pin16, polish of 6 free and
+3 pin16 winners), `analysis/queue_mined_20261205.sh`, about 6 h with two pauses.
+
+| Set | free 1% / 10% / 50% | free best | pin16 1% / 10% / 50% | pin16 best |
+|---|---:|---:|---:|---:|
+| c5 | 0.1183 / 0.1239 / 0.1391 | 0.10954 | 0.1265 / 0.1403 / 0.1581 | 0.12518 |
+| c6 | 0.1189 / 0.1271 / 0.1422 | 0.11743 | 0.1377 / 0.1463 / 0.1667 | 0.12945 |
+| d3 | 0.1140 / 0.1217 / 0.1379 | 0.11323 | 0.1260 / 0.1423 / 0.1618 | 0.12097 |
+| d4 | 0.1190 / 0.1239 / 0.1404 | 0.11713 | 0.1252 / 0.1403 / 0.1591 | 0.11783 |
+
+No race finished below 0.10704. These are no better than F68's c-d2 (free 1%
+0.108-0.115) and the tiers get worse with depth: the pool is not dry (649k far screened
+pairs remain) but it is thinning.
+
+**Polish endpoints below 0.10704:** `[16 113f334b 15 29ba3657 15]` = **0.10679**
+(c6 free, race winner 0.11743; folded core 334b/3657, 4 bits from the nearest known
+good core 32cb/34d7), reached via `[16 e33f334b ...]` 0.1077 and a top-byte step;
+its neighbour `[16 113f334b 15 49ba3657 15]` = 0.10686. The next best polish endpoints
+are 0.10802 (`[16 e00b2cd3 15 acd5cb37 15]`, c5, near 2cd3/cb37) and 0.10947 (d3).
+Max |corr| was not measured.
+
+**Takeaways.**
+- No record, and not on the bias/|corr| frontier (0.10679 is far above the 0.09602
+  record and 0.10246 of F68).
+- **Sub-0.10704 mixers: 2 new.** `collect_explored32.py`: 265,431 exact specs
+  (3,286 below 0.10704), up from 223,649 (3,284).
+- Returns from this lever are small: about 1 new mixer-basin per 4 sets here, against
+  5 basins in F68's first 8 sets.
+- Limits: one race seed per start; no extra seeds from the new basin were run.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
