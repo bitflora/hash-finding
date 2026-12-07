@@ -1,4 +1,13 @@
 from,to,source
+[16 cf032ab3 15 d1ca34d7 15],[16 c7032ab3 15 d1ca34d7 15],30fc_followup/races/cf_s1.csv
+[16 cf032ab3 15 d1ca34d7 15],[16 8f432ab3 15 d1ca34d7 15],30fc_followup/races/cf_s2.csv
+[16 8f432ab3 15 d1ca34d7 15],[16 0f432ab3 15 d1ca34d7 15],30fc_followup/races/cf_s2.csv
+[16 0f432ab3 15 d1ca34d7 15],[16 0f032ab3 15 d1ca34d7 15],30fc_followup/races/cf_s2.csv
+[16 0f032ab3 15 d1ca34d7 15],[16 47032ab3 15 d1ca34d7 15],30fc_followup/races/cf_s2.csv
+[16 47032ab3 15 d1ca34d7 15],[16 c7032ab3 15 d1ca34d7 15],30fc_followup/races/cf_s2.csv
+[16 cf032ab3 15 d1ca34d7 15],[16 ef032ab3 15 d1ca34d7 15],30fc_followup/races/cf_s3.csv
+[16 c7032ab3 15 51ca34d7 15],[16 c7032ab3 15 d1ca34d7 15],30fc_followup/races/n1_s1.csv
+[16 30fcd54d 15 2e35cb29 15],[16 70fcd54d 15 2e35cb29 15],30fc_followup/races/u2_s1.csv
 [16 0f02aaad 15 c2b94b9b 15],[16 0f03aaad 15 c2b94b9b 15],basins_2026_11_30/races/free_r000.csv
 [16 0f03aaad 15 c2b94b9b 15],[16 0f83aaad 15 c2b94b9b 15],basins_2026_11_30/races/free_r000.csv
 [16 0f83aaad 15 c2b94b9b 15],[16 0f83aaad 15 c2794b9b 15],basins_2026_11_30/races/free_r000.csv

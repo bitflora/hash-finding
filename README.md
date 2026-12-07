@@ -1,30 +1,34 @@
 # Best Hashes
 
 ## Current best two-round 32-bit hash
-`[16 c7032ab3 15 2e35cb29 15]`
+`[16 c7032ab3 15 d1ca34d7 15]`
 
-`x ^= x >> 16; x *= 0xc7032ab3; x ^= x >> 15; x *= 0x2e35cb29; x ^= x >> 15`.
+`x ^= x >> 16; x *= 0xc7032ab3; x ^= x >> 15; x *= 0xd1ca34d7; x ^= x >> 15`.
 
-Avalanche bias: **0.09601662154314489**
+Avalanche bias: **0.09423718413467064**
 
-(FINDINGS F61; the previous best, `[16 4b0332d3 15 549a3597 15]` = 0.09873011186879989, is F30.
-The second best known is `[16 d3fcccd3 15 d159b597 15]` = 0.09714037910919636, F66;
-the third is `[16 bf0332d3 15 b159b597 15]` = 0.09850600728469938, F65.)
+(FINDINGS F70. It is F61's m0 with m1 negated: `d1ca34d7 = -2e35cb29`, which
+beats F61's `[16 c7032ab3 15 2e35cb29 15]` = 0.09601662154314489 by 0.00178.
+The best low-correlation mixer is `[16 30fcd54d 15 d1ca34d7 15]` =
+**0.09600395938603984** at max |corr| 0.3336, only 0.00034 above the
+16/15/15 floor of 0.33328 (F70). By bias it is second, F61 third, then F66's
+`[16 d3fcccd3 15 d159b597 15]` = 0.09714037910919636 and F65's
+`[16 bf0332d3 15 b159b597 15]` = 0.09850600728469938.)
 
 ### Low-correlation two-round 32-bit frontier
 
-The record's worst output-bit pair has exact single-bit correlation 0.627 (F30's: 0.603),
-At 15/15/15, 16/15/15 and 17/15/15 no mixer can go below 0.33328: an
-exhaustive scan of every low-bit core shows the (2, 17) pair never does (F53).
-Races from all 198 cores near that floor did not beat TheIronBorn's 0.10704,
-but a polished race winner from a new core (d52d/cb47, F65) reaches 0.10243
-at 0.3346, essentially on that floor.
-These are the best known exact biases at lower worst-pair |corr|, all exact
-over 2^32 inputs (`mixlab exact --bic`):
+The record's worst output-bit pair has exact single-bit correlation 0.666 (F61's: 0.627),
+but the bias runner-up `[16 30fcd54d 15 d1ca34d7 15]` sits at 0.3336, within
+0.0004 of the 0.33328 floor (F70). At 15/15/15, 16/15/15 and 17/15/15 no mixer
+can go below 0.33328: an exhaustive scan of every low-bit core shows the
+(2, 17) pair never does (F53). Earlier low-correlation frontier points showed
+a steep cost; the new point removes most of it:
 
 | Mixer | Exact bias | Max \|corr\| |
 |---|---:|---:|
-| `[16 c7032ab3 15 2e35cb29 15]` (record) | 0.09602 | 0.6266 |
+| `[16 c7032ab3 15 d1ca34d7 15]` (record) | 0.09424 | 0.6664 |
+| `[16 30fcd54d 15 d1ca34d7 15]` (low-corr record) | 0.09600 | 0.3336 |
+| `[16 c7032ab3 15 2e35cb29 15]` (F61) | 0.09602 | 0.6266 |
 | `[16 d3fcccd3 15 d159b597 15]` (F66) | 0.09714 | 0.6002 |
 | `[16 bf0332d3 15 b159b597 15]` (F65) | 0.09851 | 0.6029 |
 | `[16 4b0332d3 15 549a3597 15]` (F30) | 0.09873 | 0.6029 |

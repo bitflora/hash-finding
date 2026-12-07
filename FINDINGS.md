@@ -3890,6 +3890,81 @@ Max |corr| was not measured.
   5 basins in F68's first 8 sets.
 - Limits: one race seed per start; no extra seeds from the new basin were run.
 
+### F70. A negation escape from F61 sets a new record: `[16 c7032ab3 15 d1ca34d7 15]` = 0.09423718413467064; the reported `[16 30fcd54d 15 d1ca34d7 15]` = 0.09600395938603984 is the first sub-0.10704 mixer within 0.0004 of the 16/15/15 correlation floor (exact bias and BIC over 2^32; races are one run per seed)
+
+2026-12-06. `analysis/queue_30fc_20261206.sh`, results in
+`results/30fc_followup/` (with a README listing every file). Started from the
+reported new best `[16 30fcd54d 15 d1ca34d7 15]` = 0.09600395938603984; the
+CPU and GPU counters agree on that number and on the record below.
+
+**Where it sits.** `30fcd54d = -(cf032ab3)`, `cf032ab3 = c7032ab3 ^
+0x08000000`, and `d1ca34d7 = -(2e35cb29)`. F61's record is
+`[16 c7032ab3 15 2e35cb29 15]`, so the reported mixer is the double negation
+of F61's multipliers with bit 27 of m0 flipped. Its folded low-16-bit core
+pair is `2ab3/34d7`, F61/F43's family. It is the first mixer below 0.10704
+whose worst output-bit pair is essentially at the 0.33328 floor of F53:
+max |corr| 0.3336 (cell 17 -> outputs 2,17), against 0.6266 for F61.
+
+**The sign scan found a lower bias.** All four sign combinations of F61's
+multipliers, exact over 2^32 and with exact BIC:
+
+| spec | exact bias | max \|corr\| | worst cell |
+|---|---:|---:|---|
+| `[16 c7032ab3 15 d1ca34d7 15]` | **0.09423718413467064** | 0.6664 | 0 -> 2,17 |
+| `[16 30fcd54d 15 d1ca34d7 15]` (reported) | 0.09600395938603984 | 0.3336 | 17 -> 2,17 |
+| `[16 c7032ab3 15 2e35cb29 15]` (F61) | 0.09601662154314489 | 0.6266 | 13 -> 2,17 |
+| `[16 30fcd54d 15 2e35cb29 15]` | 0.10079639616537520 | 0.6664 | |
+
+Negating m1 alone improves the bias by 0.00178 and raises the worst pair to
+0.6664; negating m0 as well (with bit 27 flipped) gives most of that back to
+enter the low-correlation class. The bias record also has a lower BIC rms
+than F61 (9.11 vs 17.78 x1000), so it is not just a bias trade.
+
+**Local searches (all exact).**
+- Radius 1 and radius 2 over all 62 multiplier bits, with and without +-1
+  shift moves: nothing below either point. The closest neighbours of the bias
+  record are `[16 c7032ab3 15 c34a34d7 15]` = 0.094408 and
+  `[16 c7032ab3 15 51ca34d7 15]` = 0.094854; the reported hash's closest is
+  the m1 bit-31 flip `[16 30fcd54d 15 51ca34d7 15]` = 0.096494.
+- Exhaustive exact sweeps of each multiplier's top byte (256), byte 16-23
+  (256) and high 12 bits (4,096): the centre is best in every sweep for both
+  points. The next best m0 high-12 is 0.09648 (`ef032ab3`), m1 0.09441
+  (`c34a34d7`), and byte 16-23 jumps to >= 0.1027 (m0) / 0.1078 (m1). That
+  sharpness is why the point behaves like a needle.
+- Eight race seeds from the bias record and three from each of six neighbours
+  and sign variants (`--fix-shifts`, 96 neighbours, patience 6) all returned
+  the centre unchanged. The `cf032ab3/d1ca34d7` start (0.10336) raced back to
+  the record, so this is a basin, not one lucky point.
+- The exhaustive exact high-16-bit sweeps of m1 and m0 (all 65,536 values
+  each, one multiplier at a time) both return the centre as the unique
+  minimum; the runner-ups are 0.094408 (`c34a34d7`, m1) and 0.09648
+  (`ef032ab3`, m0).
+
+**All 3,285 distinct sub-0.10704 mixers in the pool before this campaign were
+sign-scanned**
+(13,140 specs; 176 signed low-16 core pairs; exact bias, and one exact BIC per
+core class because at 16/15/15 the worst cell is set by the low bits, F52).
+No sign variant beats 0.09423718413467064. With max |corr| < 0.4 the order is
+the reported hash (0.09600 / 0.3336), then `[16 00fccd2d 15 9159b597 15]` =
+0.09836273029283647 at 0.3971 (core cd2d/b597), then
+`[16 1ffccd2d 15 d21a3597 15]` = 0.10084001359676693 at 0.3971. The
+`d54d/3657` and `d54d/b4d7` cores also reach 0.3336, at 0.10193 and 0.10230.
+The reported hash therefore improves the best known low-correlation bias by
+0.0024 (over F65's 0.10243 at 0.3346) and dominates every earlier point at
+its correlation.
+
+**Sub-0.10704 mixers: 3,194 new.** After the campaign `collect_explored32.py`
+lists 419,800 exact specs (6,480 below 0.10704), up from 265,431 (3,286).
+Most of the new ones are sign variants of known mixers and the exhaustive
+high-16-bit sweeps, not new basins.
+
+**Limits.** Races are one run per seed (8 seeds for the record). The 13,140
+sign variants cover signs only, not arbitrary bit changes. The exhaustive
+high-16-bit sweeps are one multiplier at a time; a joint sweep of both is
+2^32 specs. The new record's max |corr| (0.6664) is at the high end of the
+sub-0.10704 population, so it is a bias record, not a balanced one; the
+reported hash remains the balanced record.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
