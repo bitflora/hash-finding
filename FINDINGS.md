@@ -3953,17 +3953,26 @@ The reported hash therefore improves the best known low-correlation bias by
 0.0024 (over F65's 0.10243 at 0.3346) and dominates every earlier point at
 its correlation.
 
-**Sub-0.10704 mixers: 3,194 new.** After the campaign `collect_explored32.py`
-lists 419,800 exact specs (6,480 below 0.10704), up from 265,431 (3,286).
-Most of the new ones are sign variants of known mixers and the exhaustive
-high-16-bit sweeps, not new basins.
+**Crossing the local multiplier pools.** The 60 m0 values that reach the
+lowest bias with any partner in this campaign were crossed with the 60 best
+m1 values: 3,600 exact specs, and 9,936 after adding all four sign
+combinations. The record is the minimum of both lists. The next 14 are the
+same m0 (`c7032ab3`) paired with high-16 neighbours of `d1ca34d7`; the best
+with a different m0 is still the reported hash (`30fcd54d/d1ca34d7`,
+0.09600). So no other pairing of the good local halves beats it.
+
+**Sub-0.10704 mixers: 5,060 new.** After the campaign `collect_explored32.py`
+lists 428,287 exact specs (8,346 below 0.10704), up from 265,431 (3,286).
+Most of the new ones are sign variants of known mixers, the exhaustive
+high-16-bit sweeps, and their crosses, not new basins.
 
 **Limits.** Races are one run per seed (8 seeds for the record). The 13,140
-sign variants cover signs only, not arbitrary bit changes. The exhaustive
-high-16-bit sweeps are one multiplier at a time; a joint sweep of both is
-2^32 specs. The new record's max |corr| (0.6664) is at the high end of the
-sub-0.10704 population, so it is a bias record, not a balanced one; the
-reported hash remains the balanced record.
+sign variants cover signs only, not arbitrary bit changes, and the m0 x m1
+cross uses the 60 best local values per side. The exhaustive high-16-bit
+sweeps are one multiplier at a time; a joint sweep of both is 2^32 specs. The
+new record's max |corr| (0.6664) is at the high end of the sub-0.10704
+population, so it is a bias record, not a balanced one; the reported hash
+remains the balanced record.
 
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs

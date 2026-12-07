@@ -105,6 +105,13 @@ $B exact --bits 32 --list "$D/top50_crosssign.txt" --out "$D/top50_crosssign_exa
 $B exact --bits 32 --list "$D/sub107_signs.txt" --out "$D/sub107_signs_exact.csv"
 python analysis/signed_core_bic.py "$D/sub107_signs_exact.csv" "$D/signed_core_bic.json"
 
+# 3b. cross the 60 best local m0 values with the 60 best local m1 values,
+# then add all four sign combinations
+say "local multiplier cross"
+python analysis/cross_local_multipliers.py "$D/cross_local" 60
+$B exact --bits 32 --list "$D/cross_local/cross.txt" --out "$D/cross_local/exact.csv"
+$B exact --bits 32 --list "$D/cross_local/cross_signs.txt" --out "$D/cross_local/exact_signs.csv"
+
 # 4. races: both records (8 seeds), their near neighbours and sign variants
 say "races"
 for s in 1 2 3 4 5 6 7 8; do

@@ -28,6 +28,10 @@ known low-correlation mixer: the next best with max |corr| < 0.4 is
 Both exhaustive high-16-bit sweeps (one multiplier at a time, all 65,536
 values) return the record as the unique minimum.
 
+Crossing the 60 best local m0 values with the 60 best local m1 values
+(3,600 exact specs; 9,936 with all sign combinations) also returns the
+record as the minimum.
+
 ## Files
 
 - `r1_exact.csv`, `nb_r1_exact.csv` — exact bias/BIC of every radius-1
@@ -44,6 +48,8 @@ values) return the record as the unique minimum.
 - `top50_signs_exact.csv`, `top50_crosssign_exact.csv`,
   `sub107_signs_exact.csv`, `signed_core_bic.json` — sign scans over the known
   good pool and all 3,285 distinct sub-0.10704 mixers.
+- `cross_local/` — the 60 best m0 x 60 best m1 cross (3,600 specs) and its
+  sign expansion (9,936 specs), with `m0_pool.txt` and `m1_pool.txt`.
 - `races/` — race logs and tables (8 seeds from the record, 3 from each
   neighbour/sign variant).
 
