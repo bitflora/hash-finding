@@ -1,0 +1,62 @@
+Controlled core quality: median exact bias over 16 random high-half pairs
+
+Groups (median of per-core medians):
+  top        n=200  median    0.2881  frac<1 1.00  frac<0.5 0.99
+  explored   n=300  median    0.3615  frac<1 0.96  frac<0.5 0.87
+  random     n=600  median    2.1354  frac<1 0.17  frac<0.5 0.01
+  near13     n= 27  median    0.3196  frac<1 1.00  frac<0.5 1.00
+  near13ctl  n= 40  median    0.7499  frac<1 0.68  frac<0.5 0.17
+  special    n=  8  median    0.3402  frac<1 1.00  frac<0.5 1.00
+
+Replication: Spearman(set0 median, set1 median) on random cores = +0.972
+
+Spearman(feature, log controlled bias) on 600 random cores (negative = higher feature, lower bias):
+  snaf0      -0.616
+  snaf1      -0.501
+  run0       +0.571
+  run1       +0.510
+  trans0     -0.572
+  trans1     -0.468
+  pop0       +0.008
+  pop1       +0.001
+  mod8_0     +0.045
+  mod8_1     -0.009
+  kmult_w0   +0.044
+  kmult_w1   +0.017
+  rat3_0     -0.183
+  rat5_0     -0.166
+  rat7_0     +0.114
+  prod_snaf  +0.047
+  xor_snaf   -0.002
+  spec0      -0.024
+  spec1      -0.063
+10-fold CV 4-feature run0,snaf0,run1,snaf1: R2 0.769, Spearman +0.856
+10-fold CV 6-feature + mod-8 classes: R2 0.773, Spearman +0.860
+
+Bins on random cores (median of per-core medians):
+  run0=2-2: n= 20 median   1.0342
+  run0=3-3: n=143 median   1.2025
+  run0=4-4: n=198 median   1.7314
+  run0=5-16: n=239 median   3.9331
+  snaf0=1-5: n=247 median   3.9331
+  snaf0=6-6: n=217 median   1.6261
+  snaf0=7-7: n=118 median   1.0692
+  snaf0=8-8: n= 18 median   0.9223
+  run1=1-2: n= 23 median   1.1053
+  run1=3-3: n=163 median   1.4440
+  run1=4-4: n=192 median   1.8638
+  run1=5-16: n=222 median   3.9228
+  snaf1=1-5: n=227 median   3.8863
+  snaf1=6-6: n=227 median   1.8343
+  snaf1=7-7: n=128 median   1.1733
+  snaf1=8-8: n= 18 median   1.2670
+
+Illustrative c0 x c1=34d7 values:
+  aaab med   0.2633 snaf 8 run 2 rat3 16
+  5555 med   0.2720 snaf 8 run 1 rat3 16
+  2ab3 med   0.2946 snaf 8 run 2 rat3 3
+  1aab med   0.3399 snaf 7 run 3 rat3 12
+  cccd med   0.3406 snaf 8 run 2 rat3 3
+  16ab med   0.3525 snaf 7 run 3 rat3 10
+  3333 med   0.4170 snaf 8 run 2 rat3 3
+  9999 med   0.4773 snaf 8 run 2 rat3 2

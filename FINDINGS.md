@@ -3974,6 +3974,111 @@ new record's max |corr| (0.6664) is at the high end of the sub-0.10704
 population, so it is a bias record, not a balanced one; the reported hash
 remains the balanced record.
 
+### F71. What makes the low 16 bits good: 2-adic complexity (dense signed digits, short runs), not Hamming weight, spectra or small multiples (solid controlled measurement: 600 random cores x 16 random high-half pairs; the top-core signature is exact)
+
+2026-12-07. `analysis/core_quality.py`; results in `results/core_quality/`
+(`specs.txt`, `exact.csv`, `cores.csv`, `features.txt`, README). All scores are
+`mixlab exact --bits 32`; Python only builds specs and computes statistics.
+
+**Question and method.** F10/F16 showed that the low 16 bits of both
+multipliers carry most of a mixer's quality, but not what property of those
+bits matters. Fix the low halves `(c0, c1)` and draw the high halves at
+random: the measured bias then isolates the core. Every core is scored
+against the *same* 16 high-half pairs (two independent sets of 8, seeds 99
+and 100), and a core's quality is the median exact bias over them. The two
+half-sets rank the 600 random cores with Spearman **0.972**, so the
+measurement is stable. Groups: 600 uniform random odd core pairs (the
+unselected sample used for every correlation and model), the 200 best folded
+cores in `explored32.csv`, 300 explored cores with best bias >= 0.12, 27
+F53 near-1/3 c0 values plus 40 matched random controls (both with
+`c1 = 0x34d7`), and eight illustrative c0 values.
+
+**Good cores are a tiny, tight bit-pattern class.** Median controlled bias
+(median of per-core medians):
+
+| group | n | median | frac < 1 | frac < 0.5 |
+|---|---:|---:|---:|---:|
+| top 200 explored cores | 200 | **0.288** | 1.00 | 0.99 |
+| explored, best bias >= 0.12 | 300 | 0.362 | 0.96 | 0.87 |
+| **uniform random** | 600 | **2.135** | 0.17 | 0.01 |
+| F53 near-1/3 c0, c1 = 34d7 | 27 | 0.320 | 1.00 | 1.00 |
+| random c0, same mod-8 class | 40 | 0.750 | 0.68 | 0.17 |
+| eight special c0, c1 = 34d7 | 8 | 0.340 | 1.00 | 1.00 |
+
+The 200 best explored cores are not merely selected by search: their bit
+patterns are almost identical. For c0, 198 have longest run 2 and two have
+run 1 or 3; 192 have signed NAF weight 8 (the maximum for a 16-bit word) and
+8 have 7. For c1, all 200 have run <= 3 and 198 have NAF weight 7. Among the
+600 random cores only 7% have both runs <= 3, 6% have both NAF weights >= 7,
+and **17 (2.8%) have both**; those 17 have median 0.57 (88% below 1), against
+2.14 for the whole random set. The best random core, `54eb/529d` (median
+0.31), is 8 folded bits from the nearest elite core and `6a6d/49a5` (0.37) is
+5 bits away, so this is the pattern, not the 2ab3/34d7 lineage.
+
+**Which features predict.** Spearman with log controlled bias on the 600
+random cores (negative = higher feature, lower bias):
+
+| feature | rho | feature | rho |
+|---|---:|---|---:|
+| signed NAF(c0) | **-0.616** | NAF(c1) | **-0.501** |
+| longest run(c0) | **+0.571** | longest run(c1) | **+0.510** |
+| transitions(c0) | -0.572 | transitions(c1) | -0.468 |
+| popcount(c0) | +0.008 | popcount(c1) | +0.001 |
+| mod 8 (c0) | +0.045 | mod 8 (c1) | -0.009 |
+| sparsest small multiple(c0) | +0.044 | (c1) | +0.017 |
+| 2-adic distance to 1/3 (c0) | -0.183 | spectral(c0) | -0.024 |
+| 2-adic distance to 1/5 (c0) | -0.166 | product NAF | +0.047 |
+
+So it is not "more 1s" (popcount is flat) and not "a better LCG multiplier"
+(the spectral figure is flat). It is the *signed-digit* structure and the
+run structure. Binned medians make the shape clear: run0 = 2 gives 1.03
+(n = 20), 3 gives 1.20 (143), 4 gives 1.73 (198), 5+ gives 3.93 (239);
+snaf0 <= 5 gives 3.93 (247), 6 gives 1.63 (217), 7 gives 1.07 (118), 8 gives
+0.92 (18). c1 has the same ordering, one bin weaker.
+
+A four-feature linear model -- longest run and NAF weight of each multiplier
+-- gives 10-fold CV **R2 0.769 and Spearman 0.856** on the random cores.
+Adding the mod-8 classes changes this only to 0.773 / 0.860. The mod-8 effect
+is real but secondary: c0 = +-3 (3 or 5) has median 1.81 against 2.61 for +-1
+(3 or 5 vs 1 or 7; n = 301 vs 299), confirming F56. For c1 the class does not
+help (2.06 for +-3 against 2.23 for +-1), so F56 was right that the `m1 +-1`
+pattern of the records is inherited from the 2d97/3597 lineages, not a cause.
+
+**The near-1/3 cores are not bad for bias.** The 27 distinct low-16 c0 values
+of the F53 correlation-floor cores, paired with the good c1 `0x34d7`, have
+median controlled bias 0.320, against 0.750 for random c0 in the same mod-8
+class. Three illustrative values with `c1 = 0x34d7`: `aaab` 0.263, `5555`
+0.272, `2ab3` 0.295 (all NAF 8), then `1aab` 0.340 and `16ab` 0.353 (NAF 7),
+then `3333` 0.417 and `9999` 0.477. The correlation floor is set by m0 mod
+2^18 and m1 mod 8 (F52/F53), i.e. by bits the low-16 core leaves free, so
+bias quality and low correlation are not in conflict at the core level. This
+is why F70's bias record and low-correlation record can share the folded
+core `2ab3/34d7`.
+
+**Reading.** A 16-bit multiplier with sparse signed digits (low NAF weight)
+or a long constant run makes multiplication a low-complexity map: changes in
+one input bit stay local, and the two xorshifts cannot spread them over the
+output, so some output bits are biased. A dense NAF pattern with no long runs
+forces carries to spread each flip. The first multiplier matters slightly
+more than the second (its partial correlations are larger by about 0.1), which
+is consistent with it setting up the word before the second multiply.
+
+**Practical corollary.** Sampling core seeds is cheap and can be much better
+than uniform: the 3% of random cores with run <= 3 and NAF weight >= 7 in both
+halves have median 0.57 (best 0.31), four times better than uniform, before
+any high-half tuning. F62's rule-built cores already used the mod-8 and
+near-1/3 rules; adding the NAF/run filter is the natural next screen.
+
+**Scores and limits.** The campaign adds 18,720 exact specs (all collected;
+`explored32.csv` is now 447,007 specs, still 8,346 below 0.10704). No new
+record: the best new spec is `[16 404bd535 15 baa1ad97 15]` = 0.13595. The
+quality is a median over 16 random high pairs, not the best achievable; the
+features are measured on the 16-bit residue; the top group is
+lineage-confounded (all near 2ab3/34d7), which is why the random sample
+carries the statistical claims. The model leaves about a quarter of the
+variance unexplained, presumably in core x high-half interactions and in
+low-bit structure not captured by NAF weight and run length.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
@@ -4057,7 +4162,11 @@ The ideas below are experimental options, not established improvements.
    - The alternative is to target 3-round mixers on structured-input and BIC
      metrics.
 6. ~~Spectral-test features~~: done as F17 (spectral seeds do not help at
-   32 bits). NAF-weight features remain untested.
+   32 bits). ~~NAF-weight features~~: done as F71 -- the signed NAF weight
+   and the longest run of the low-16 core predict controlled core quality
+   (10-fold CV R2 0.77). Next: add the F71 filter (both halves run <= 3 and
+   NAF weight >= 7) to F62's rule-built core screen and race the result
+   against F62's unfiltered rule cores at equal budget.
 
 **Crossover variations to try later (noted 2026-11-21, after F21).** The 7
 extra gen-1 races and generation 2 are done (F22).
