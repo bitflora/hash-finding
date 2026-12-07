@@ -59,3 +59,6 @@ results/distant_cores_2026_12_04/b/screen1.csv
 results/distant_cores_2026_12_04/b/stage1.csv
 results/distant_cores_2026_12_04/*/followup_*/**/step*_k[0-9].csv
 results/distant_cores_2026_12_04/*/followup_*/**/step*_k[0-9].race.txt
+
+# Generated visualization data (large); regenerate with the analysis scripts
+viz/*.json
