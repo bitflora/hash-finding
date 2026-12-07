@@ -1,0 +1,38 @@
+F71 replication: new cores (seed 31337), new high halves (seeds (501, 502))
+
+  rand    n=400  median 2.0782  frac<1 0.19  frac<0.5 0.02
+  filt    n=100  median 0.5875  frac<1 0.87  frac<0.5 0.36
+  ctl13   n= 40  median 0.4219  frac<1 1.00  frac<0.5 0.65
+  near13  n= 27  median 0.3070  frac<1 1.00  frac<0.5 1.00
+
+Split-half Spearman on rand: +0.960
+
+Spearman(feature, log controlled bias) on rand:
+  snaf0      -0.570
+  snaf1      -0.534
+  run0       +0.570
+  run1       +0.517
+  trans0     -0.527
+  trans1     -0.483
+  pop0       +0.023
+  pop1       -0.060
+  kmult_w0   +0.032
+  kmult_w1   +0.004
+  rat3_0     -0.212
+  prod_snaf  +0.047
+  xor_snaf   +0.020
+  spec0      +0.058
+  spec1      -0.091
+
+F71 4-feature model (fitted on F71's 600, frozen) on rand: R2 0.770, Spearman +0.857
+
+Mod-8 class of c0 (+-3 = 3 or 5, +-1 = 1 or 7):
+  rand raw median: +-3 1.926 (n=219), +-1 2.664 (n=181)
+  mean snaf0: +-3 6.11, +-1 5.44
+  rand residual of the frozen model, log10 (+-3 minus +-1): -0.0060, Mann-Whitney p 0.733
+  filt: +-3 0.523 (n=64), +-1 0.660 (n=36), Mann-Whitney p 0.019 (post hoc)
+
+near13 0.307 vs NAF/run/mod-8-matched ctl13 0.422, Mann-Whitney p 2.3e-10
+
+Best filt cores: d955/cd69 0.309, a6ab/b58d 0.335, 29b3/25cb 0.341, 2cab/674b 0.354, 3393/da99 0.355
+Best single spec: [16 dc76aaab 15 b5de34d7 15] = 0.16527

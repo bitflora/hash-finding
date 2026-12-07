@@ -3974,7 +3974,7 @@ new record's max |corr| (0.6664) is at the high end of the sub-0.10704
 population, so it is a bias record, not a balanced one; the reported hash
 remains the balanced record.
 
-### F71. What makes the low 16 bits good: 2-adic complexity (dense signed digits, short runs), not Hamming weight, spectra or small multiples (solid controlled measurement: 600 random cores x 16 random high-half pairs; the top-core signature is exact)
+### F71. What makes the low 16 bits good: 2-adic complexity (dense signed digits, short runs), not Hamming weight, spectra or small multiples (solid controlled measurement: 600 random cores x 16 random high-half pairs, independently replicated; the top-core signature is exact)
 
 2026-12-07. `analysis/core_quality.py`; results in `results/core_quality/`
 (`specs.txt`, `exact.csv`, `cores.csv`, `features.txt`, README). All scores are
@@ -4012,7 +4012,7 @@ run 1 or 3; 192 have signed NAF weight 8 (the maximum for a 16-bit word) and
 600 random cores only 7% have both runs <= 3, 6% have both NAF weights >= 7,
 and **17 (2.8%) have both**; those 17 have median 0.57 (88% below 1), against
 2.14 for the whole random set. The best random core, `54eb/529d` (median
-0.31), is 8 folded bits from the nearest elite core and `6a6d/49a5` (0.37) is
+0.31), is 7 folded bits from the nearest top-200 core and `6a6d/49a5` (0.37) is
 5 bits away, so this is the pattern, not the 2ab3/34d7 lineage.
 
 **Which features predict.** Spearman with log controlled bias on the 600
@@ -4038,11 +4038,20 @@ snaf0 <= 5 gives 3.93 (247), 6 gives 1.63 (217), 7 gives 1.07 (118), 8 gives
 
 A four-feature linear model -- longest run and NAF weight of each multiplier
 -- gives 10-fold CV **R2 0.769 and Spearman 0.856** on the random cores.
-Adding the mod-8 classes changes this only to 0.773 / 0.860. The mod-8 effect
-is real but secondary: c0 = +-3 (3 or 5) has median 1.81 against 2.61 for +-1
-(3 or 5 vs 1 or 7; n = 301 vs 299), confirming F56. For c1 the class does not
-help (2.06 for +-3 against 2.23 for +-1), so F56 was right that the `m1 +-1`
-pattern of the records is inherited from the 2d97/3597 lineages, not a cause.
+Adding the mod-8 classes changes this only to 0.773 / 0.860. Taken alone, c0 =
++-3 (3 or 5) has median 1.81 against 2.61 for +-1 (1 or 7; n = 301 vs 299).
+*Correction (validation, 2026-12-07):* this is mostly NAF weight seen through
+the mod-8 class, not a separate effect. A c0 = +-3 (mod 8) has nonzero signed
+digits at positions 0 and 2, so its NAF weight is higher (mean snaf0 6.01 vs
+5.45). Once run and NAF weight are accounted for, the +-3 class differs by only
+-0.019 log10 in the 4-feature model's residual (Mann-Whitney p = 0.15), and
+binned by snaf0 the class medians are close (snaf0 = 7: 1.07 vs 1.09; 8: 0.95
+vs 0.92). The replication below gives -0.006 (p = 0.73). So this does *not*
+confirm F56 as an independent mod-8 effect on random cores. Among cores that
+pass the NAF/run filter there is a post hoc hint (+-3 0.52 vs +-1 0.66, n = 64
+vs 36, p = 0.02) that needs its own test. For c1 the class does not help (2.06
+for +-3 against 2.23 for +-1), so F56 was right that the `m1 +-1` pattern of
+the records is inherited from the 2d97/3597 lineages, not a cause.
 
 **The near-1/3 cores are not bad for bias.** The 27 distinct low-16 c0 values
 of the F53 correlation-floor cores, paired with the good c1 `0x34d7`, have
@@ -4053,7 +4062,12 @@ then `3333` 0.417 and `9999` 0.477. The correlation floor is set by m0 mod
 2^18 and m1 mod 8 (F52/F53), i.e. by bits the low-16 core leaves free, so
 bias quality and low correlation are not in conflict at the core level. This
 is why F70's bias record and low-correlation record can share the folded
-core `2ab3/34d7`.
+core `2ab3/34d7`. *Validation note:* the 0.75 control was not matched on NAF
+weight or run, and near-1/3 values like `aaab` naturally have dense signed
+digits and short runs. In the replication the near-1/3 cores still beat
+controls matched on NAF weight >= 7, run <= 3 and the +-3 class: 0.307 vs
+0.422, p = 2e-10. So they are not merely "not bad"; they are better than the
+NAF/run signature alone predicts.
 
 **Reading.** A 16-bit multiplier with sparse signed digits (low NAF weight)
 or a long constant run makes multiplication a low-complexity map: changes in
@@ -4065,7 +4079,8 @@ is consistent with it setting up the word before the second multiply.
 
 **Practical corollary.** Sampling core seeds is cheap and can be much better
 than uniform: the 3% of random cores with run <= 3 and NAF weight >= 7 in both
-halves have median 0.57 (best 0.31), four times better than uniform, before
+halves have median 0.57 (best 0.31), about 3.7 times better than uniform
+(replicated: 100 filtered cores, median 0.59, but only 36% below 0.5), before
 any high-half tuning. F62's rule-built cores already used the mod-8 and
 near-1/3 rules; adding the NAF/run filter is the natural next screen.
 
@@ -4078,6 +4093,29 @@ lineage-confounded (all near 2ab3/34d7), which is why the random sample
 carries the statistical claims. The model leaves about a quarter of the
 variance unexplained, presumably in core x high-half interactions and in
 low-bit structure not captured by NAF weight and run length.
+
+**Independent replication (validation, 2026-12-07).**
+`analysis/core_quality_replicate.py`, results in
+`results/core_quality/replication/` (`summary.txt`). It uses the same design
+with new random cores (seed 31337) and a new set of 16 high-half pairs (seeds
+501/502), sharing nothing with the run above. The 9,056 exact specs cover 400
+random cores, 100 random cores that pass the filter, 40 matched near-1/3
+controls, and the 27 near-1/3 c0 values.
+- Split-half Spearman is 0.960.
+- Feature correlations repeat: snaf0 -0.57, run0 +0.57, trans0 -0.53,
+  snaf1 -0.53, run1 +0.52. Popcount, spectral, small-multiple and product/xor
+  features stay at |rho| < 0.1.
+- **F71's 4-feature model, fitted on the 600 cores above and not refitted,
+  gives R2 0.770 and Spearman 0.857 on the new cores.**
+- Random cores have median 2.08; filtered cores 0.59.
+- The mod-8 and near-1/3 corrections above come from this run.
+- Collinearity caveat: snaf, longest run and transitions are strongly
+  correlated (|rho| about 0.75 on random cores). Read them as one trait,
+  2-adic/bit-pattern complexity, measured three ways, not as independent
+  causes. The mechanism in "Reading" is a plausible explanation that has not
+  been tested.
+- No new record: the best spec is `[16 dc76aaab 15 b5de34d7 15]` = 0.16527,
+  and none is below 0.10704. `explored32.csv` is now 456,063 specs.
 
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
