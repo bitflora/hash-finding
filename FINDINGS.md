@@ -4320,6 +4320,45 @@ with an unrelated job.
 - Limits: three extra seeds per start (six for start 85); one polish per
   picked winner; max |corr| not measured.
 
+### F75. The m1 word `?d164b97`/`?d164ba7` does not carry to other good m0 words: it beats control m1 words for 5 of 41 m0s and never beats an m0's own best; only d3fcccd3 (core 332d) takes it, at 0.10529 (exact bias over 2^32)
+
+2026-12-08. `analysis/m1_word_transplant.py`; results in
+`results/m1_word_transplant/` (sets.csv, specs.txt, exact.csv, summary.txt).
+Under 2 min.
+
+**Method.** The m0 set is the best m0 word of each of the 40 best folded m0
+cores among 16/15/15 mixers in `explored32.csv`, plus the record's c7032ab3
+and 30fcd54d (41 words; 2ab3 has two). Each m0 is crossed with:
+- 32 test words `X d164 b97` and `X d164 ba7`, for every top nibble X;
+- 8 control words: the best m1 word of each of the 8 best folded m1 cores
+  outside the family (d1ca34d7, d159b597, 549635a7, 6ba8ca5d, ...).
+That gives 1,640 specs, all scored exactly.
+
+**Results.**
+- The family's best m1 beats the best control for only 5 of 41 m0 words
+  (4ccb, its source, then 4aad, 2b2b, 334b and 5553 at 0.117-0.132, where
+  no control is good either). Apart from 4ccb it never beats the m0's own best known pair.
+  Median over all crosses: family 0.1384, control 0.1315.
+- It fails on the best words of its own source cores. The best known words of
+  cores 3335 (7af8cccb) and 32d3 (00fccd2d) reach only 0.1271 and 0.1218 with
+  the family, while F74's dff43335 and F68's d9fd32d3 reach 0.1048 and 0.1047.
+  So the family pairs with particular m0 words, not with m0 cores.
+- The one carry-over: d3fcccd3 (F66's m0, core 332d, own best 0.09714) gives
+  8 sub-0.10704 mixers with `?d164ba7`, best `[16 d3fcccd3 15 2d164ba7 15]` =
+  0.10529. Its family median (0.1103) is the lowest of all 41 m0 words. It
+  shares folded core 332d with F74's 103f332d, so for that core the family
+  does transfer between words.
+- **Sub-0.10704 mixers: 9 new** (the 8 above plus a control cross
+  `[16 54f8b2cb 15 6ba8ca5d 15]` = 0.10261). `collect_explored32.py`: 500,546
+  exact specs (8,434 below 0.10704), up from 498,953 (8,425).
+
+**Takeaway.** The `d164` recurrence in F74 is a pairing between that m1 word and
+a few m0 words (4ccb, 3335 via dff43335, 332d, 32d3 via d9fd32d3), not a
+general-purpose good m1. Transplanting good m1 words is not a shortcut to new
+records; the record's d1ca34d7 is likewise good only with its own m0 words.
+- Limits: one m0 word per core; no polish of the d3fcccd3 crosses (they are
+  0.008 above that m0's own 0.09714, so a climb would most likely return to it).
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
