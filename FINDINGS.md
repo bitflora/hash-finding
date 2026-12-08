@@ -4187,6 +4187,87 @@ with 2ab3/34d7, but the joint `gen` group confirms the combination. `explored32.
 is now 464,335 specs. Shifts
 16/15/15 only.
 
+### F73. Racing F72's generated cores: one new basin, 4ccb/4b97 at 0.10371, and 31 new sub-0.10704 mixers; race quality equals F68's mined sets, and race winners stay inside the generator's shapes (exact bias over 2^32; one race seed per start)
+
+2026-12-07/08. `analysis/generated_core_set.py` (start sets),
+`analysis/queue_generated_20261207.sh` (queue); results in
+`results/generated_cores_2026_12_07/{g6,g4}/` and
+`results/queue_generated_2026_12_07.log`. About 2.7 h in total.
+
+**Coverage first.** The F72 generator (c0 `even8` x c1 `w7:14`) has 122,880
+folded pairs. 248 of the 269 known good 16/15/15 core pairs (below 0.115 in
+`explored32.csv`) are among them, so its two shapes cover 92% of known good
+core space. Distance to the nearest known good core over all generator pairs:
+
+| distance | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8+ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| pairs | 248 | 953 | 4,587 | 10,723 | 23,343 | 30,760 | 30,398 | 16,364 | 5,504 |
+
+**Sets.**
+- **g6**: 3,000 generated pairs at distance >= 6, never exactly scored. This
+  matches F68's mined set c.
+- **g4**: 3,000 at distance 4-5.
+
+Each ran F68's pipeline. Screen1 at 2^22 with 2 high halves; stage 2 on the
+top 300 with 8 draws; exact on the top 100; races with seed 1 in arms free
+and pin16; F45 polish of 6 free winners (>= 4 of them at distance >= 5) and
+the 3 best pin16 winners with the core held.
+
+| Set | best / median exact start | free 1% / 10% / 50% | free best | pin16 1% / 10% / 50% | pin16 best |
+|---|---:|---:|---:|---:|---:|
+| g6 (generated, dist >= 6) | 0.1687 / 0.236 | 0.1154 / 0.1225 / 0.1385 | 0.10759 | 0.1220 / 0.1314 / 0.1474 | 0.12063 |
+| g4 (generated, dist 4-5) | 0.1740 / 0.228 | 0.1113 / 0.1174 / 0.1329 | 0.11011 | 0.1113 / 0.1250 / 0.1364 | 0.11081 |
+| F68 c (mined, dist >= 6) | 0.1923 / 0.255 | 0.1147 / 0.1222 / 0.1390 | 0.11193 | 0.1197 / 0.1299 / 0.1508 | 0.11199 |
+| F68 d (mined stage 2, dist >= 5) | 0.1633 / 0.242 | 0.1124 / 0.1207 / 0.1347 | 0.11150 | 0.1120 / 0.1253 / 0.1468 | 0.10858 |
+| F69 c5 / c6 | 0.194 / 0.274, 0.195 / 0.280 | 0.118-0.119 / 0.124-0.127 / 0.139-0.142 | 0.10954 | | |
+
+- **Starts are better and cost no mining.** Generated starts have better
+  median exact bias than the mined sets (0.228-0.236 vs 0.242-0.280). They
+  need no stock of past screens, so the source does not thin with depth as
+  F69's tiers did.
+- **Races end in the same place.** Free-race quantiles are at the level of
+  F68's c and d. g4 is the best seed-1 set so far at 1% and 50% (0.1113 /
+  0.1329), but the gaps are within run-to-run variation. A better core start
+  does not turn into a better race endpoint: the race's own core moves do
+  most of the work (71-72% of free races moved the core).
+- **The shapes are attractors.** 93 of 100 g6 free winners, and 88 of 100
+  g4, still have c0 in `even8` and c1 in `w7:14` (up to negation) after the
+  race moved their core. The races rarely find better cores outside the
+  generator's shapes, which independently supports F72.
+
+**New basin.** One g6 free race went from `[16 215d5335 15 47064b95 15]`
+(0.2763, distance 7) to `[16 6ff4b335 15 8d164b97 15]` = 0.10759. Polish
+(radius-3 climb) took it to:
+
+- **`[16 7ff4b335 15 cd164b97 15]` = 0.10370579731476935.** Max |corr| not
+  measured. Folded core 4ccb/4b97, both in the generator's shapes (c0
+  `even8`, c1 `w7:14` with digits 0,3,5,7,10,12,14). Its nearest known good
+  core is 4ccb/4ba7, at 2 bits, whose best was 0.10883. So this is a much
+  deeper basin next to a weak known one rather than a new region. Of the
+  basins reached from far starts (F68/F69), only 0.10246 and 0.10331 are
+  deeper.
+- Its top-byte and climb neighbours give 30 more mixers below 0.10704, from
+  0.10373 (`[16 7ff4b335 15 8d164b97 15]`) up.
+
+Other polish endpoints, all above 0.10704:
+- g4 free: 2ab3/4b47 to 0.10774; d2d3/cb37 to 0.10759 (`[16 2d0bd2d3 15
+  acd5cb37 15]`, which F69 had at 0.10802).
+- g4 pin16: 332d/4b27 to 0.10860.
+- g6: 5553/5263 0.11535 and 2d35/4a35 0.11160. These are at distance 5 and
+  are the most distant endpoints.
+
+**Takeaways.**
+- No record. **Sub-0.10704 mixers: 31 new**, all in the 4ccb/4b97 family.
+  `collect_explored32.py`: 489,006 exact specs (8,377 below 0.10704), up from
+  464,335 (8,346).
+- The generator replaces mining as a source of race starts: better starts,
+  equal races, and no thinning. It does not by itself push races deeper.
+  The next lever is in the race (more seeds per good generated start) or in
+  core-held tuning of the best generated cores (F72's `4d4d/469b` 0.236 etc.),
+  not more starts.
+- Limits: one race seed per start; 6 + 3 polishes per set; no extra seeds
+  from the new basin.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
