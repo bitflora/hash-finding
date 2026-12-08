@@ -17,3 +17,12 @@ followup dir's `bulk_climb_steps.tar.zst` and gitignored. To unpack, run
 
 Best result: `[16 7ff4b335 15 cd164b97 15]` = 0.10371 (g6 free, polished),
 plus 30 more sub-0.10704 neighbours. No record.
+
+## Extra seeds (F74, 2026-12-08)
+
+`analysis/queue_generated_seeds_20261208.sh`, log `../queue_generated_seeds_2026_12_08.log`.
+Seed >= 2 races sit in `races/` as `<arm>_s<seed>_r<k>`; six seeds from the
+0.10371 endpoint in `g6/basin_4ccb/`; polish of the best seed winners in
+`*/followup_seeds/` (polished free, core not held). New bests:
+`[16 103f332d 15 4d164ba7 15]` = 0.10467 (g4) and
+`[16 dff43335 15 ad164b97 15]` = 0.10482 (g6); 48 new sub-0.10704 mixers.

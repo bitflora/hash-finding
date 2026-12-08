@@ -4266,7 +4266,59 @@ Other polish endpoints, all above 0.10704:
   core-held tuning of the best generated cores (F72's `4d4d/469b` 0.236 etc.),
   not more starts.
 - Limits: one race seed per start; 6 + 3 polishes per set; no extra seeds
-  from the new basin.
+  from the new basin (run in F74).
+
+### F74. Extra race seeds on F73's best generated starts: no record and the 4ccb/4b97 endpoint holds, but two more sub-0.105 cores (332d/4ba7 0.10467, 3335/4b97 0.10482) and 48 new sub-0.10704 mixers; the m1 word `?d164b?7` recurs across four m0 cores (exact bias over 2^32; races are one run per seed)
+
+2026-12-08. `analysis/queue_generated_seeds_20261208.sh`; results in
+`results/generated_cores_2026_12_07/{g6,g4}/` (races named `<arm>_s<seed>_r<k>`,
+`g6/basin_4ccb/`, polish in `*/followup_seeds/`) and
+`results/queue_generated_seeds_2026_12_08.log`. About 1 h, sharing the CPU
+with an unrelated job.
+
+**Method.**
+- Six free race seeds from F73's polished endpoint `[16 7ff4b335 15 cd164b97 15]`.
+- Seeds 2-7 (arms free and pin16) from g6 start 85, the start whose seed-1 free
+  race found 4ccb/4b97.
+- Seeds 2-4 (both arms) for every start whose seed-1 winner was below 0.122 at
+  distance >= 4 from the known good cores: 8 g6 starts and 15 g4 starts.
+- F45 polish (climb radius 3 + top-byte sweeps) of the best seed >= 2 winners
+  not polished in F73: 5 in g6, 6 in g4.
+
+**Results.**
+- The endpoint is a race optimum: all six seeds return 0.10371 unchanged.
+- Extra seeds beat seed 1 on 26 of 48 (start, arm) cases, but mostly by small
+  amounts; the median seed >= 2 winner is worse than seed 1.
+- Start 85 again leaves its 5335/4b95 core for the 4b97 family, but seeds 2, 3
+  and 6 land on m0 core `3335` instead of `b335` (raw low 16 bits differ only in
+  bit 15; folded they are 3335 and 4ccb). Polish gives
+  `[16 dff43335 15 ad164b97 15]` = **0.10482** (seed 3), 0.10587 (seed 2) and
+  0.10646 (seed 6). Folded core 3335/4b97 is 4 bits from the nearest known
+  good core (3335/2d97).
+- g4 start 61 seed 2 (0.10961) polishes to `[16 103f332d 15 4d164ba7 15]` =
+  **0.10467**, core 332d/4ba7, 5 bits from the nearest known good core
+  (332d/4d47). Its seed-1 races reached only 0.11208 (free) and 0.10808 after
+  core-held polish of the pin16 winner (332d/4b27, F73).
+- Other polishes: 3553/459b 0.11086, 32b3/4b47 0.10944, rest 0.114-0.118.
+- **A shared m1 word.** The four best non-record cores found since F68 share m1
+  `?d164b97` or `?d164ba7`: `cd164b97` (4ccb, F73), `ad164b97` (3335),
+  `4d164ba7` (332d) and F68's `ed164ba7` (32d3, 0.10471). In `explored32.csv`
+  87 sub-0.10704 16/15/15 mixers have m1 bits 12-27 = `d164` with low 16 bits
+  4b97 or 4ba7, under four different m0 cores. The m1 word, not just its core,
+  carries across m0 cores here.
+
+**Takeaways.**
+- No record. **Sub-0.10704 mixers: 48 new** (25 in 3335/4b97, 23 in 332d/4ba7).
+  `collect_explored32.py`: 498,953 exact specs (8,425 below 0.10704), up from
+  489,006 (8,377).
+- Extra seeds on good generated starts pay roughly like F68's (one or two new
+  sub-0.105 cores per ~50 seed races). Polishing a seed winner matters more
+  than which seed won: both new cores came from seed winners at 0.1096 and
+  0.1048 that polish took 0.005 lower.
+- Next: transplant m1 `?d164b97`/`?d164ba7` onto other good m0 cores (the
+  record's c7032ab3, F66's d3fcccd3) and score them exactly.
+- Limits: three extra seeds per start (six for start 85); one polish per
+  picked winner; max |corr| not measured.
 
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
