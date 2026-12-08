@@ -4117,6 +4117,76 @@ controls, and the 27 near-1/3 c0 values.
 - No new record: the best spec is `[16 dc76aaab 15 b5de34d7 15]` = 0.16527,
   and none is below 0.10704. `explored32.csv` is now 456,063 specs.
 
+### F72. A constructive core generator from F71's rules: c0 = sum(+-4^i), c1 = 7 signed digits topped at 2^14, about 6x better than uniform random cores (solid controlled measurement: 520 cores x 16 high pairs, same highs as the F71 replication)
+
+2026-12-07. `analysis/core_gen.py` (generator), `analysis/core_gen_test.py`
+(test); results in `results/core_gen/`. All scores are `mixlab exact --bits 32`.
+
+**Working backwards.** F71's thresholds (NAF weight >= 7, run <= 3) describe a
+class of about 3% of random words. The top-200 explored cores are more tightly
+defined than that, once each core is written as its truncated 2-adic NAF:
+`c = sum s_k 2^p_k mod 2^16` with signs `s_k = +-1` and non-adjacent
+positions `p_k`.
+- All 192 top c0 values with NAF weight 8 have the single shape `even8`,
+  digits at 0, 2, ..., 14: **c0 = sum_{i<8} s_i 4^i**. That is only 256 words
+  (128 up to negation), and the longest run is automatically <= 2. The
+  near-1/3 values `5555`/`aaab` are its all-same-sign members.
+- 193 of 200 top c1 values have 7 digits with gaps of 2 or 3 and the top
+  digit at 2^14 (shape `w7:14`, so two gaps of 3; 1,920 words).
+
+The generator builds cores directly from shape and signs, so it needs no
+rejection sampling. `CoreGen(seed).pairs(n)` returns n distinct (folded)
+pairs, by default `even8 x w7:14` (245,760 pairs, 122,880 up to negation).
+`CoreGen.specs(pairs, highs)` turns them into `[16 m0 15 m1 15]` specs.
+
+**Test.** I scored each shape against the same 16 high-half pairs as the F71
+replication (seeds 501/502), so its groups are direct comparisons. c0 shapes
+are paired with c1 = 34d7; c1 shapes with c0 = 2ab3.
+
+| group | n | median | frac < 0.4 |
+|---|---:|---:|---:|
+| c0 `even8` | 60 | **0.289** | 1.00 |
+| c0 `w7:14` | 40 | 0.390 | 0.60 |
+| c0 `w7:13` | 40 | 0.404 | 0.47 |
+| c0 `w8x` (other weight-8 shapes) | 40 | 0.427 | 0.40 |
+| c0 `w7:15` | 40 | 0.604 | 0.00 |
+| c1 `w7:14` | 40 | **0.290** | 0.82 |
+| c1 `w8x` | 40 | 0.364 | 0.60 |
+| c1 `w7:13` | 40 | 0.365 | 0.55 |
+| c1 `w7:15` | 40 | 0.393 | 0.57 |
+| c1 `even8` | 40 | 0.410 | 0.45 |
+| **generated pairs `even8 x w7:14`** | 100 | **0.331** | 0.81 |
+| F71 filter (replication `filt`) | 100 | 0.587 | |
+| uniform random (replication `rand`) | 400 | 2.078 | |
+
+- Each preferred shape beats every alternative for its own multiplier. For
+  c0, `even8` vs each other shape has Mann-Whitney p < 1e-15. For c1, `w7:14`
+  vs the others has p from 0.006 (`w7:13`) to 2e-7 (`even8`).
+- The two multipliers want *different* shapes. c0 is best fully dense, at
+  NAF weight 8. That shape is the worst for c1, which is best at weight 7
+  with the top digit at 2^14. This is why F71's c1 snaf = 8 bin was not
+  better than 7.
+- NAF weight alone is not the rule. Shape matters within a weight: c0
+  `w8x` has weight 8 but is much worse than `even8`. A digit at 2^15 is bad
+  for both multipliers (c0 `w7:15` 0.60).
+- Generated pairs are 6.3x better than uniform random cores and 1.8x better
+  than F71's filter (p = 3e-23).
+- Within `even8`, fewer sign changes between the eight digits help a little
+  (Spearman +0.36; 1 change 0.273, 5 changes 0.296), in line with the
+  near-1/3 result. This is not built into the generator.
+
+Best generated pairs: `4d4d/469b` 0.236, `cb2b/5195` 0.256, `b355/351d` 0.256,
+`d32b/4d63` 0.260. Many of them are far from the 2ab3/34d7 lineage, which
+makes them seeds for new basins.
+
+**Scores and limits.** 8,320 exact specs, none below 0.10704 (best
+`[16 a0f42ab3 15 5a89cda5 15]` = 0.14098). Quality is a median over random
+high halves, so it says how good a core is to start from, not what tuning can
+reach. One fixed partner core per shape test, so shape effects could interact
+with 2ab3/34d7, but the joint `gen` group confirms the combination. `explored32.csv`
+is now 464,335 specs. Shifts
+16/15/15 only.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
@@ -4202,9 +4272,10 @@ The ideas below are experimental options, not established improvements.
 6. ~~Spectral-test features~~: done as F17 (spectral seeds do not help at
    32 bits). ~~NAF-weight features~~: done as F71 -- the signed NAF weight
    and the longest run of the low-16 core predict controlled core quality
-   (10-fold CV R2 0.77). Next: add the F71 filter (both halves run <= 3 and
-   NAF weight >= 7) to F62's rule-built core screen and race the result
-   against F62's unfiltered rule cores at equal budget.
+   (10-fold CV R2 0.77). F72 turned this into a constructive generator
+   (`analysis/core_gen.py`, c0 = sum +-4^i, c1 shape `w7:14`). Next: seed
+   races from generated cores far from 2ab3/34d7 and compare them at equal
+   budget against F62's rule-built cores.
 
 **Crossover variations to try later (noted 2026-11-21, after F21).** The 7
 extra gen-1 races and generation 2 are done (F22).
