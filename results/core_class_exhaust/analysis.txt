@@ -1,0 +1,68 @@
+122880 pairs, 4 high pairs each. median quality: min 0.1788, q1 0.2210 q10 0.2530 q50 0.3124 q90 0.4537
+
+1. Reliability (Spearman between high pairs, all pairs):
+   h0 vs h1: +0.318
+   h0 vs h2: +0.349
+   h0 vs h3: +0.140
+   h1 vs h2: +0.287
+   h1 vs h3: +0.067
+   h2 vs h3: +0.346
+
+2. Two-way decomposition of log(median):
+   c0 main 0.014, c1 main 0.918, interaction + noise 0.068
+   additive prediction: Spearman with median +0.934; of the true top 1% (1228), 561 are in the additive top 1%
+   c0 main effect from one high pair at a time, Spearman between high pairs: +0.59 +0.35 +0.46 +0.38 +0.07 +0.21
+   c1 main effect from one high pair at a time, Spearman between high pairs: +0.33 +0.36 +0.13 +0.29 +0.05 +0.41
+
+3. Main-effect features (Spearman with the c0 / c1 effect, lower effect = better):
+   c0 sign changes: +0.224
+   c0 + digits: +0.133
+   c0 top digit sign: +nan
+   c0 low digit sign: +0.328
+   c0 effect by sign changes: 0: -0.015 (n=1), 1: -0.019 (n=7), 2: +0.003 (n=21), 3: -0.014 (n=35), 4: +0.012 (n=35), 5: -0.004 (n=21), 6: +0.030 (n=7), 7: +0.031 (n=1)
+   c1 sign changes: -0.063
+   c1 + digits: +0.014
+   c1 first gap-3 index: +0.085
+   c1 last gap-3 index: -0.104
+   c1 effect by gap pattern: 232223: -0.122, 232232: -0.103, 232322: -0.058, 223223: -0.057, 222332: -0.048, 223232: -0.042, 322232: -0.038, 322322: -0.020, 322223: -0.016, 222323: -0.014, 223322: +0.021, 233222: +0.056, 323222: +0.090, 332222: +0.176, 222233: +0.176
+   best c0: 32cb(-0.07) 4ccb(-0.06) 5553(-0.06) 2acb(-0.06) 4d4b(-0.06) 4acb(-0.06) 354b(-0.06) 554b(-0.05) 2ab3(-0.05) 4d35(-0.05)
+   best c1: 4963(-0.41) 49a5(-0.40) 4d63(-0.39) 4e5b(-0.39) 4967(-0.38) 4995(-0.38) 369d(-0.37) 469b(-0.36) 4b9b(-0.35) 4a63(-0.35)
+
+4. Agreement with F72 (16-high medians, results/core_gen/exact.csv):
+   193 shared pairs: Spearman +0.588
+
+5. Known good cores (16/15/15 below 0.115 in explored32.csv) inside the class:
+   278 of 299 are in the class; class-rank percentiles: q10 1.2% q25 4.9% q50 13.7% q75 32.2%
+   in the class top 1%: 26, top 10%: 112
+   Spearman(class rank, best known bias): +0.039
+
+6. Race validity (F73 + F74 races, results/generated_cores_2026_12_07/*/winners.csv):
+   free: 275 races; Spearman(class quality, winner) +0.256; Spearman(start exact bias, winner) +0.253
+   pin16: 275 races; Spearman(class quality, winner) +0.350; Spearman(start exact bias, winner) +0.513
+
+7. Top 25 pairs by median:
+   2ab3/49a5 0.1788 [0.163 0.160 0.195 0.262] nearest known 2ab3/4965 dist 2
+   2acb/49a5 0.1851 [0.166 0.177 0.193 0.291] nearest known 2acb/4ae7 dist 4
+   3335/4e5b 0.1860 [0.194 0.167 0.178 0.231] nearest known 3335/4a69 dist 4
+   2ab5/49a5 0.1860 [0.171 0.172 0.200 0.257] nearest known 2ab5/4965 dist 2
+   5553/49a5 0.1862 [0.172 0.165 0.200 0.271] nearest known 5553/4965 dist 2
+   554d/49a5 0.1867 [0.165 0.166 0.207 0.280] nearest known 5535/49a5 dist 4
+   2acb/4e5b 0.1877 [0.185 0.147 0.191 0.268] nearest known 2acb/4a59 dist 2
+   4ccb/465b 0.1894 [0.150 0.171 0.275 0.208] nearest known 4ccb/4a69 dist 5
+   2ab3/4e5b 0.1902 [0.171 0.169 0.209 0.291] nearest known 2aad/4e5b dist 4
+   32cb/366b 0.1906 [0.185 0.173 0.196 0.569] nearest known 32cb/34d9 dist 5
+   5553/369d 0.1912 [0.160 0.177 0.206 0.283] nearest known 5553/2d97 dist 6
+   32cb/4a5d 0.1915 [0.190 0.585 0.188 0.193] nearest known 2acb/4a59 dist 3
+   32cb/4967 0.1918 [0.188 0.188 0.195 0.503] nearest known 32cb/4ba7 dist 3
+   4ccb/5363 0.1918 [0.191 0.193 0.191 0.200] nearest known 4ccb/4a69 dist 5
+   554b/4e5b 0.1925 [0.180 0.167 0.205 0.266] nearest known 5553/4e5b dist 2
+   32cb/4d63 0.1927 [0.196 0.186 0.189 0.253] nearest known 32d3/4d47 dist 4
+   3335/4d63 0.1927 [0.185 0.194 0.192 0.273] nearest known 332d/4d47 dist 4
+   4acb/5363 0.1928 [0.213 0.179 0.196 0.190] nearest known 2acb/5269 dist 5
+   3335/465b 0.1939 [0.155 0.182 0.258 0.206] nearest known 332d/469b dist 4
+   3335/49a3 0.1939 [0.164 0.213 0.175 0.216] nearest known 3335/4ba7 dist 2
+   32d3/4d63 0.1943 [0.186 0.194 0.194 0.319] nearest known 32d3/4d47 dist 2
+   32cb/4e5b 0.1943 [0.188 0.146 0.201 0.249] nearest known 2acb/4a59 dist 4
+   32cb/35a7 0.1943 [0.148 0.146 0.241 0.336] nearest known 32cb/35a7 dist 0
+   2acb/4b63 0.1944 [0.163 0.168 0.221 0.236] nearest known 2acb/4ae7 dist 3
+   5533/469b 0.1947 [0.174 0.166 0.215 0.368] nearest known 5553/465b dist 4

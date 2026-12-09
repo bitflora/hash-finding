@@ -4359,6 +4359,65 @@ records; the record's d1ca34d7 is likewise good only with its own m0 words.
 - Limits: one m0 word per core; no polish of the d3fcccd3 crosses (they are
   0.008 above that m0's own 0.09714, so a climb would most likely return to it).
 
+### F76. Scoring every pair of F72's core class exactly: the low 16 bits have no ranking left to give; inside the class a core's quality depends mostly on the high half it is paired with, and class rank does not predict how deep a core races (solid: all 122,880 folded pairs x 4 fixed high pairs, 491,520 exact specs)
+
+2026-12-08/09. `analysis/core_class_exhaust.py` (build, run, collect),
+`analysis/core_class_analysis.py`; results in `results/core_class_exhaust/`
+(`analysis.txt`, `pairs.csv.zst`, raw chunks in `chunks.tar.zst`). About 6 h.
+
+**Why.** F72-F75 chose cores from the class by random sampling. This replaces
+that with a complete ranking: every folded pair of c0 `even8` x c1 `w7:14`
+(128 x 960 = 122,880), each scored exactly under the same 4 high-half pairs
+(the first 4 of F72's 16, so scores compare with F71/F72). Core quality is the
+median over the 4.
+
+**Results.**
+- Median quality ranges from 0.179 to about 0.45 (1% 0.221, 50% 0.312, 90%
+  0.454). The best single spec is 0.12969; none is below 0.10704.
+- **The ranking is mostly the high half, not the core.** Ranks under two
+  different high pairs agree weakly (Spearman 0.07-0.35). Even a c1 averaged
+  over all 128 c0 values ranks differently under different high pairs
+  (0.05-0.41 between pairs); for c0 it is 0.07-0.59. So which c1 looks good
+  depends mostly on the high 16 bits it carries. This matches F75's finding
+  that full words, not cores, pair well.
+- **Inside the class c0 barely matters.** In a two-way decomposition of
+  log(median), c1 main effects explain 0.918, c0 main effects 0.014, and the
+  c0 x c1 interaction plus noise 0.068. Every `even8` c0 is about as good as
+  every other. F72's c0 sign-change effect is only 0.03 in log units here.
+  c1's gap pattern matters somewhat: 3-gaps in the middle (232223, 232232)
+  beat 3-gaps at the ends (222233, 332222) by about 0.3 in log units.
+- **Agreement with F72.** For the 193 pairs F72 scored with 16 high pairs,
+  Spearman between the two medians is +0.59.
+- **The class rank finds good cores but does not say how good.** 278 of the
+  299 known good core pairs (below 0.115 in `explored32.csv`) are in the class.
+  26 of them are in its top 1% (2.8 expected) and 112 in its top 10% (28
+  expected). Their median class rank is the top 13.7%. But among them, class
+  rank and best known bias are uncorrelated (Spearman +0.04).
+- **Class rank predicts races no better than the start's own score.** Over the
+  275 F73/F74 races per arm: free-race winner vs class quality, Spearman
+  +0.26; vs the start's single exact score, +0.25. With the core held (pin16),
+  class quality gives +0.35, but the start's own score (core *with* its high
+  halves) gives +0.51.
+- Top pairs by median: 2ab3/49a5 0.179, 2acb/49a5 0.185, 3335/4e5b 0.186,
+  2ab5/49a5, 5553/49a5. All are 2-6 bits from known good cores; the best c1
+  values (4963, 49a5, 4d63, 4e5b) are in the 49xx-4exx band where most known
+  good c1 cores sit.
+
+**Takeaways.**
+- **The low-16 formula is used up.** F71/F72's rules define the right class;
+  inside it the low 16 bits carry little further signal. c0 is a free choice
+  among the 128 `even8` words, and c1 is ranked mainly through its pairing
+  with its high half. No deterministic rule over the low 16 bits will pick a
+  record core, because most of the remaining variation is not in the low 16
+  bits.
+- **The next formula has to cover the high half of m1.** What remains is the
+  32-bit m1 word (and its fit with m0, F75). A first deterministic step: fix
+  one good c0/c1 and score every one of the 65,536 high halves of m1 exactly
+  (about 50 min), then look for structure the way F71 did for cores.
+- Limits: 4 high pairs per core (F71 used 16), so single-pair noise is large.
+  The class is F72's `even8 x w7:14` only; 21 known good cores lie outside it.
+  Shifts 16/15/15 only.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
