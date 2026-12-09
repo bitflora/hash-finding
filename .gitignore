@@ -68,3 +68,4 @@ results/generated_cores_2026_12_07/*/followup_*/**/step*_k[0-9].race.txt
 # F76: raw exact chunks are packed in chunks.tar.zst (kept out of explored32: none below 0.1297)
 results/core_class_exhaust/chunks/
 results/core_class_exhaust/pairs.csv
+results/m1_high_scan/*/scan.csv

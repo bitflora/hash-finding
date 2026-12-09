@@ -4418,6 +4418,62 @@ median over the 4.
   The class is F72's `even8 x w7:14` only; 21 known good cores lie outside it.
   Shifts 16/15/15 only.
 
+### F77. All 65,536 high halves of m1, scored exactly: the record's d1ca and the 4ccb basin's cd16 are the global optima for their m0 and core; bits 16-23 of m1 carry most of the variance and bits 29-31 almost none, so the top-byte polish sweeps the least useful byte (solid: 3 x 65,536 exact specs)
+
+2026-12-09. `analysis/m1_high_scan.py`; results in `results/m1_high_scan/{rec,b4ccb,top}/`
+(`analysis.txt`, `good.csv` = every spec below 0.115, `scan.csv.zst`, raw
+chunks in `chunks.tar.zst`). About 2.5 h.
+
+**Method.** Three anchors. Each fixes m0 and the low 16 bits of m1, then scores
+`[16 m0 15 (h:c1) 15]` exactly for every h from 0000 to ffff:
+- `rec`: m0 c7032ab3, c1 34d7 (the record, h = d1ca);
+- `b4ccb`: m0 7ff4b335, c1 4b97 (F73's 0.10371, h = cd16);
+- `top`: m0 c7032ab3, c1 49a5 (F76's best-ranked pair 2ab3/49a5).
+
+| anchor | min | 0.1% | 1% | 10% | 50% | below 0.10704 |
+|---|---:|---:|---:|---:|---:|---:|
+| rec | **0.09424** (d1ca) | 0.0985 | 0.1070 | 0.1335 | 0.2074 | 661 |
+| b4ccb | **0.10371** (cd16) | 0.1109 | 0.1232 | 0.1530 | 0.2551 | 13 |
+| top | 0.12867 (31d9) | 0.1332 | 0.1404 | 0.1570 | 0.2212 | 0 |
+
+**Results.**
+- **The races already found the exact optimum of m1's high half.** For the
+  record's m0 and c1, d1ca is the best of all 65,536 high halves. For the
+  4ccb basin, cd16 is. Every point a race or polish could reach by moving
+  m1's high half alone has been checked; nothing is better.
+- **F76's best-ranked core is a dead end with this m0.** 2ab3/49a5 has the best
+  median in the class (0.179), but even its best high half reaches only
+  0.12867, versus 0.09424 for the record's 34d7. A good median over random
+  high halves does not mean a good best case. (Its m0 high half c703 was tuned
+  for 34d7, so a joint search might do better; this scan cannot tell.)
+- **Which high bits matter.** Mean |change in log bias| when one bit of h
+  flips falls steadily from the low end: 0.4-0.6 for m1 bits 16-24, 0.2-0.35
+  for bits 25-28, 0.04-0.12 for bits 29-31. In a two-way split of log bias,
+  bits 16-23 (byte 2) carry 0.58-0.69 of the variance, the top byte (bits
+  24-31) 0.05-0.07, and their interaction 0.26-0.36.
+  - This is why winners come in families that vary only the top nibble
+    (d1ca/51ca/41ca/61ca/91ca; cd16/8d16/0d16/4d16).
+  - `topbyte_sweep.py`, the second half of every F45 polish, sweeps m1 bits
+    24-31: the byte with the least effect. Climbs move single bits anywhere,
+    which is why polish still works, but the sweep adds little for m1.
+- **The core rule holds weakly for the high half.** Signed NAF weight of h
+  correlates with lower bias (Spearman -0.27 to -0.32) and its longest run
+  with higher bias (+0.29 to +0.30), the same direction as F71's core rule.
+  Popcount does not (-0.05 to -0.07). At |rho| about 0.3 it is a tendency,
+  not a ranking.
+- **Sub-0.10704 mixers: 5 new** (all 4b97). The record scan's 661 were
+  already in `explored32.csv` from F70's campaign. `collect_explored32.py`:
+  500,693 exact specs (8,439 below 0.10704), up from 500,546 (8,434).
+
+**Takeaways.**
+- For a fixed m0, m1's high half is a solved 16-bit problem (50 min per anchor,
+  exact). For the record and the 4ccb basin it confirms the race results.
+  Further gains must come from m0's high half or from moving both at once.
+- A full high-half scan can replace `topbyte_sweep` in polish. Alternating
+  exact scans of m1's high half and m0's high half is an exact coordinate
+  descent over the 32 high bits.
+- Limits: three anchors; m0 fixed in each.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
