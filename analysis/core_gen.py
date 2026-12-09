@@ -20,6 +20,17 @@ Shapes (gap pattern of the positions):
             Top-200 c1 values are almost all w7:14 (two gaps of 3).
   w7        any 7-digit shape with gaps 2..3.
 
+High halves (F79, from the exhaustive F77/F78 scans). The two multipliers want
+opposite high halves. Count the signed digits of the full 32-bit word's NAF
+at positions 16-31 (`high_weight`, carries from the core included), and take
+the longest run of equal bits in h:
+  m0  weight 3..5, longest run 6..12   (sparse, long runs; 10,793 of 65,536 for
+      the record's core)
+  m1  weight 6..8, longest run <= 3    (dense, short runs; 18,528)
+Each roughly doubles the share of top-1% high halves, and all five scanned
+global optima satisfy their rule. F71's core rule (dense, short runs) applies to
+m1's high half but is backwards for m0's.
+
 Python here only builds words and specs; every score comes from mixlab
 (CLAUDE.md). This module has no scoring code.
 
@@ -29,6 +40,8 @@ Use from Python:
     g.pair()                 # one (c0, c1) from the default shapes
     g.pairs(100)             # 100 distinct folded pairs
     g.core("w7:14")          # one 16-bit word of a given shape
+    high_words("m0", c0)     # every high half h passing the m0 rule for core c0 (sorted)
+    g.high_pair(c0, c1)      # one (h0, h1) from the rule sets
     g.specs(pairs, highs)    # full [16 m0 15 m1 15] specs with given high halves
 
 CLI (prints one c0,c1 pair per line, as hex):
@@ -114,6 +127,43 @@ def shape_words(name):
     return sorted(words)
 
 
+HIGH_RULES = {  # (min weight, max weight, min run, max run), F79
+    "m0": (3, 5, 6, 12),
+    "m1": (6, 8, 1, 3),
+}
+
+
+def high_weight(word32):
+    """Number of NAF digits of a 32-bit word at positions 16..31."""
+    c = word32 & 0xFFFFFFFF
+    n = 0
+    for i in range(32):
+        if c == 0:
+            break
+        if c & 1:
+            z = 2 - (c & 3)
+            n += i >= 16
+            c -= z
+        c >>= 1
+    return n
+
+
+def high_ok(role, h, low):
+    lo_w, hi_w, lo_r, hi_r = HIGH_RULES[role]
+    return lo_w <= high_weight(h << 16 | low) <= hi_w and lo_r <= longest_run(h) <= hi_r
+
+
+_HIGH_CACHE = {}
+
+
+def high_words(role, low):
+    """Every 16-bit high half h for which (h << 16 | low) passes `role`'s rule, sorted."""
+    k = (role, low & M16)
+    if k not in _HIGH_CACHE:
+        _HIGH_CACHE[k] = [h for h in range(1 << 16) if high_ok(role, h, low & M16)]
+    return _HIGH_CACHE[k]
+
+
 class CoreGen:
     def __init__(self, seed=None, c0_shape=DEFAULT_C0, c1_shape=DEFAULT_C1, max_run=3):
         self.rng = random.Random(seed)
@@ -145,6 +195,10 @@ class CoreGen:
                 seen.add(k)
                 out.append((a, b))
         return out
+
+    def high_pair(self, c0, c1):
+        """One (h0, h1): h0 from the m0 rule set for c0, h1 from the m1 rule set for c1."""
+        return self.rng.choice(high_words("m0", c0)), self.rng.choice(high_words("m1", c1))
 
     @staticmethod
     def specs(pairs, highs, shifts=(16, 15, 15)):

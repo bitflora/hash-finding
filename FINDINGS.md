@@ -4527,6 +4527,64 @@ chunks in `chunks.tar.zst`). About 1 h 40 min.
 - Limits: two anchors; one round of descent; a joint 32-bit high-half scan
   (2^32 specs) is out of reach at this speed (~6 years at 45 ms/spec).
 
+### F79. A split high-half rule for the generator: m1's high half dense (NAF weight 6-8, runs <= 3), m0's sparse (weight 3-5, runs 6-12); on 32 held-out cores it lowers median bias by about 15% versus random high halves, mostly through the m1 half of the rule (solid for the median, weak for the best case: 6,144 exact specs)
+
+2026-12-09. `analysis/core_gen.py` (`HIGH_RULES`, `high_words`, `CoreGen.high_pair`);
+test `analysis/high_rule_test.py`, results in `results/high_rule_test/`
+(`specs.csv`, `exact.csv`, `summary.txt`) and `results/high_rule_test.log`. About 5 min.
+
+**The rule.** Read off the five exhaustive scans of F77/F78. Let the weight
+be the number of NAF digits of the full 32-bit word at positions 16-31 (carries
+from the core included), and the run be the longest run of equal bits in h.
+- m1: weight 6-8, run <= 3. 18,528 of 65,536 high halves for c1 34d7. Top-1%
+  share x1.8-2.1 in the three m1 scans; median 0.18-0.21 vs 0.21-0.26.
+- m0: weight 3-5, run 6-12. 10,793 for c0 2ab3. Top-1% share x2.5-2.8 in the
+  two m0 scans; median 0.137-0.139 vs 0.143-0.147.
+- All five scanned global optima (d1ca, cd16, 31d9, c703, 7ff4) pass their rule.
+- The generator enumerates each rule set exactly (`high_words(role, core)`).
+  It does not rank inside a set: within it the scans show no further structure
+  strong enough to use, so `high_pair` draws from the set.
+
+**Held-out test.** 32 cores the scans never saw: the 16 best folded 16/15/15
+cores in `explored32.csv` (not the scanned anchors) and 16 from F72's class
+(CoreGen seed 79). Per core, 64 high pairs from each arm, all scored exactly:
+`random` (uniform), `split` (this rule) and `same` (m1's rule for both words,
+which is what applying F71's dense-NAF rule everywhere would do).
+
+| cores | arm | median lower than random | mean log ratio, median | best-of-64 lower | mean log ratio, best | share in random's best 10% |
+|---|---|---:|---:|---:|---:|---:|
+| known (16) | split | 16/16 | -0.199 | 11/16 | -0.076 | 0.213 |
+| known (16) | same | 16/16 | -0.153 | 8/16 | -0.019 | 0.145 |
+| class (16) | split | 14/16 | -0.117 | 8/16 | -0.022 | 0.168 |
+| class (16) | same | 16/16 | -0.083 | 10/16 | +0.000 | 0.129 |
+| all (32) | split | 30/32 | -0.158 | 19/32 | -0.049 | 0.190 |
+| all (32) | same | 32/32 | -0.118 | 18/32 | -0.009 | 0.137 |
+
+**Results.**
+- **The rule carries to new cores.** Split high halves lower the median bias
+  for 30 of 32 cores (about 15%) and put 1.9x as many specs in random's best 10%.
+- **Most of it is m1's half.** `same` shares split's m1 rule and gets 11% of the
+  15%. The m0 direction adds the rest: split beats same on the median for 21 of
+  32 cores (-0.040 mean log ratio; sign test p about 0.11). That fits F78: m0's
+  high half matters less.
+- **Best-of-64 gains are small** (split lower for 19/32, mean -0.05). The rule
+  removes bad high halves more than it finds the best ones, so it narrows a
+  search but does not replace one.
+- **No new sub-0.10704 mixers** (best `[16 17032acb 15 8eb635a7 15]` = 0.11581).
+  `collect_explored32.py`: 507,127 exact specs (8,440 below 0.10704), up from
+  500,983.
+
+**Takeaways.**
+- Use `CoreGen.high_pair` instead of uniform high halves when starting races
+  or scoring cores. F76's class medians and F72's shape test used uniform
+  high halves.
+- The best-of-64 result says the rule sets are still large (11k x 18k pairs per
+  core). The next step is structure inside them, e.g. byte 2 of each high half,
+  which carries most of the variance (F77/F78), rather than more NAF
+  statistics.
+- Limits: 32 cores; 64 pairs per arm; thresholds chosen in-sample on five scans
+  of three cores.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the

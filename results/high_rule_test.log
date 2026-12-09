@@ -1,0 +1,52 @@
+scored 6144 configs  [273.6s]
+32 cores x 3 arms x 64 = 6144 rows, 6144 distinct specs
+core  random med / best   split med / best    same med / best
+known:ccd3/b597    0.2849 / 0.1590  0.2443 / 0.1387  0.2692 / 0.1606
+known:cd2d/b597    0.3072 / 0.1633  0.2680 / 0.1548  0.2662 / 0.1377
+known:32d3/3597    0.3256 / 0.1546  0.2554 / 0.1309  0.2527 / 0.1472
+known:ccd3/469b    0.3268 / 0.1846  0.2636 / 0.1243  0.2754 / 0.1552
+known:2acb/35a7    0.2374 / 0.1329  0.2137 / 0.1158  0.2339 / 0.1449
+known:cab5/ad19    0.3102 / 0.1495  0.2867 / 0.1656  0.2756 / 0.1706
+known:d54b/b969    0.3181 / 0.1497  0.2367 / 0.1555  0.2550 / 0.1664
+known:cccb/ca5d    0.2916 / 0.1354  0.2133 / 0.1549  0.2301 / 0.1469
+known:3335/2d97    0.2827 / 0.1589  0.2425 / 0.1489  0.2347 / 0.1408
+known:b2cb/ca5d    0.2446 / 0.1545  0.2122 / 0.1555  0.2169 / 0.1585
+known:2ab3/3657    0.2573 / 0.1480  0.2258 / 0.1330  0.2399 / 0.1382
+known:2ab3/4b29    0.3014 / 0.1483  0.2436 / 0.1519  0.2593 / 0.1463
+known:2d4b/35a7    0.3137 / 0.1742  0.2362 / 0.1451  0.2103 / 0.1508
+known:d52d/cb47    0.3139 / 0.1524  0.2237 / 0.1460  0.2814 / 0.1531
+known:32d3/cb27    0.2855 / 0.1486  0.2347 / 0.1393  0.2561 / 0.1502
+known:d54b/35a7    0.2531 / 0.1529  0.2092 / 0.1290  0.2305 / 0.1505
+class:4b33/536b    0.3445 / 0.2617  0.3827 / 0.1925  0.3394 / 0.2405
+class:b4b3/b38b    0.3695 / 0.1961  0.3328 / 0.1974  0.3263 / 0.2181
+class:4cb5/458d    0.3738 / 0.1866  0.3209 / 0.1982  0.3588 / 0.2013
+class:554d/c65b    0.2648 / 0.1707  0.2615 / 0.1648  0.2627 / 0.1630
+class:d54d/3539    0.3087 / 0.1641  0.2581 / 0.1787  0.2743 / 0.1895
+class:32ad/4cdb    0.5070 / 0.3289  0.4073 / 0.2779  0.4723 / 0.3016
+class:2b55/3933    0.4042 / 0.2631  0.3552 / 0.2563  0.3640 / 0.2518
+class:352b/c667    0.5273 / 0.3730  0.5130 / 0.3456  0.4967 / 0.3366
+class:d535/c5cd    0.4110 / 0.2534  0.3311 / 0.2303  0.3407 / 0.2345
+class:ad53/362d    0.3337 / 0.1900  0.2648 / 0.1835  0.3153 / 0.2027
+class:ccad/ab59    0.5664 / 0.3109  0.6022 / 0.3112  0.5593 / 0.2969
+class:b54b/b4e7    0.3260 / 0.1707  0.2538 / 0.1766  0.3186 / 0.2082
+class:3355/4e67    0.4967 / 0.3290  0.4661 / 0.3523  0.4338 / 0.3132
+class:34d3/4675    0.3839 / 0.1786  0.2950 / 0.2025  0.2986 / 0.1864
+class:d52b/2d17    0.2731 / 0.1915  0.2693 / 0.1831  0.2547 / 0.1854
+class:b32d/c62b    0.3349 / 0.1911  0.2803 / 0.2009  0.3190 / 0.1808
+
+known (16 cores), against random:
+  split  median lower for 16/16 (mean log ratio -0.199); best lower for 11/16 (mean -0.076); share below random's 10% quantile 0.213
+  same   median lower for 16/16 (mean log ratio -0.153); best lower for 8/16 (mean -0.019); share below random's 10% quantile 0.145
+  split vs same: median lower for 11/16 (-0.046), best lower for 12/16 (-0.057)
+
+class (16 cores), against random:
+  split  median lower for 14/16 (mean log ratio -0.117); best lower for 8/16 (mean -0.022); share below random's 10% quantile 0.168
+  same   median lower for 16/16 (mean log ratio -0.083); best lower for 10/16 (mean +0.000); share below random's 10% quantile 0.129
+  split vs same: median lower for 10/16 (-0.034), best lower for 9/16 (-0.023)
+
+all (32 cores), against random:
+  split  median lower for 30/32 (mean log ratio -0.158); best lower for 19/32 (mean -0.049); share below random's 10% quantile 0.190
+  same   median lower for 32/32 (mean log ratio -0.118); best lower for 18/32 (mean -0.009); share below random's 10% quantile 0.137
+  split vs same: median lower for 21/32 (-0.040), best lower for 21/32 (-0.040)
+
+below 0.10704: 0; best: [16 17032acb 15 8eb635a7 15] 0.11581, [16 34032acb 15 34b635a7 15] 0.11714, [16 e7f6ccd3 15 b1a7469b 15] 0.12429, [16 8fc8d54b 15 d63635a7 15] 0.12897, [16 c8fd32d3 15 adae3597 15] 0.13092
