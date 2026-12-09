@@ -9,6 +9,7 @@ runs mixlab chunk by chunk and does statistics.
 
 Usage (repository root):
   python analysis/m1_high_scan.py run NAME M0 C1     # e.g. run rec c7032ab3 34d7 (resumable)
+  python analysis/m1_high_scan.py run0 NAME M1 C0    # F78: scan m0's high half, [16 h:C0 15 M1 15]
   python analysis/m1_high_scan.py analyze NAME [NAME ...]
 State: results/m1_high_scan/NAME/ (chunks/, scan.csv, good.csv = every spec below 0.115,
 analysis.txt).
@@ -27,18 +28,25 @@ R = ROOT / "results" / "m1_high_scan"
 CHUNK = 4096
 
 
-def run(name, m0, c1):
+def run(name, m0, c1, scan="m1"):
+    """scan m1: m0 fixed, m1 = h:c1. scan m0: (m0, c1) are read as (m1, c0), m0 = h:c0."""
     d = R / name
     c = d / "chunks"
     c.mkdir(parents=True, exist_ok=True)
-    (d / "anchor.txt").write_text(f"m0 {m0}\nc1 {c1}\n")
+    if scan == "m1":
+        (d / "anchor.txt").write_text(f"m0 {m0}\nc1 {c1}\n")
+    else:
+        (d / "anchor.txt").write_text(f"m1 {m0}\nc0 {c1}\n")
     m0, c1 = int(m0, 16), int(c1, 16)
+    spec = ((lambda h: f"[16 {m0:08x} 15 {h << 16 | c1:08x} 15]") if scan == "m1"
+            else (lambda h: f"[16 {h << 16 | c1:08x} 15 {m0:08x} 15]"))
+    col = 3 if scan == "m1" else 1
     for k in range(65536 // CHUNK):
         out = c / f"c{k:02d}.csv"
         if out.exists():
             continue
         lst = c / f"c{k:02d}.txt"
-        lst.write_text("".join(f"[16 {m0:08x} 15 {h << 16 | c1:08x} 15]\n" for h in range(k * CHUNK, (k + 1) * CHUNK)))
+        lst.write_text("".join(spec(h) + "\n" for h in range(k * CHUNK, (k + 1) * CHUNK)))
         t = time.time()
         subprocess.run([str(MIXLAB), "exact", "--bits", "32", "--list", str(lst), "--out", str(c / "part.tmp")],
                        check=True, stdout=subprocess.DEVNULL)
@@ -47,7 +55,7 @@ def run(name, m0, c1):
     rows = []
     for p in sorted(c.glob("c*.csv")):
         for r in csv.DictReader(open(p, newline="")):
-            rows.append((int(r["spec"].split()[3], 16) >> 16, float(r["bias"]), r["spec"]))
+            rows.append((int(r["spec"].split()[col], 16) >> 16, float(r["bias"]), r["spec"]))
     rows.sort()
     with open(d / "scan.csv", "w", newline="\n") as f:
         f.write("h,bias\n" + "".join(f"{h:04x},{b!r}\n" for h, b, _ in rows))
@@ -81,12 +89,15 @@ def analyze(name):
     L = {h: math.log(b) for h, b in B.items()}
     hs = sorted(B, key=B.get)
     v = sorted(B.values())
-    out = [f"{name}: m0 {anc['m0']}, m1 = h:{anc['c1']}, {len(B)} high halves",
+    which = "m1" if "c1" in anc else "m0"
+    low = anc["c1"] if which == "m1" else anc["c0"]
+    out = [f"{name}: " + (f"m0 {anc['m0']}, m1 = h:{low}" if which == "m1" else f"m0 = h:{low}, m1 {anc['m1']}")
+           + f", {len(B)} high halves",
            "quantiles min/0.1%/1%/10%/50%/90%: " + " ".join(f"{v[int(q * (len(v) - 1))]:.5f}" for q in (0, .001, .01, .1, .5, .9)),
            f"below 0.10704: {sum(x < 0.10704 for x in v)}, below 0.115: {sum(x < 0.115 for x in v)}",
            "best 15: " + " ".join(f"{h:04x}:{B[h]:.5f}" for h in hs[:15])]
     # which bits of h matter: mean |log change| when that bit flips
-    out.append("mean |delta log bias| per flipped bit of h (bit 0 = m1 bit 16):")
+    out.append(f"mean |delta log bias| per flipped bit of h (bit 0 = {which} bit 16):")
     out.append("  " + " ".join(f"{i}:{statistics.fmean(abs(L[h] - L[h ^ (1 << i)]) for h in range(0, 65536, 3)):.2f}"
                                for i in range(16)))
     # two-way decomposition: top byte x low byte of h
@@ -97,7 +108,7 @@ def analyze(name):
     tot = sum((x - g) ** 2 for x in L.values())
     st = sum(len(x) * (statistics.fmean(x) - g) ** 2 for x in rt.values())
     sl = sum(len(x) * (statistics.fmean(x) - g) ** 2 for x in rl.values())
-    out.append(f"log-bias variance: top byte (m1 bits 24-31) {st / tot:.3f}, byte 2 (bits 16-23) {sl / tot:.3f}, "
+    out.append(f"log-bias variance: top byte ({which} bits 24-31) {st / tot:.3f}, byte 2 (bits 16-23) {sl / tot:.3f}, "
                f"interaction {1 - (st + sl) / tot:.3f}")
     # same, finer: each nibble of h as a main effect
     for w, lab in ((4, "nibble"), (2, "2-bit group")):
@@ -110,13 +121,13 @@ def analyze(name):
         out.append(f"main effect per {lab} (low to high): " + " ".join(f"{p:.3f}" for p in parts)
                    + f"  sum {sum(parts):.3f}")
     # word-level features of the full m1
-    c1 = int(anc["c1"], 16)
+    c1 = int(low, 16)
     hl = list(B)
     feats = {
         "popcount(h)": lambda h: bin(h).count("1"),
         "snaf(h)": snaf,
-        "snaf(m1 bits 8-23)": lambda h: snaf(((h << 16 | c1) >> 8) & 0xFFFF),
-        "snaf(m1 >> 16 incl. carry from c1)": lambda h: len(naf32(h << 16 | c1)) - len(naf16(c1)),
+        f"snaf({which} bits 8-23)": lambda h: snaf(((h << 16 | c1) >> 8) & 0xFFFF),
+        f"snaf({which} >> 16 incl. carry from low half)": lambda h: len(naf32(h << 16 | c1)) - len(naf16(c1)),
         "longest run in h": lambda h: longest_run16(h),
     }
     for n, f in feats.items():
@@ -151,6 +162,8 @@ def longest_run16(x):
 if __name__ == "__main__":
     if sys.argv[1] == "run":
         run(*sys.argv[2:5])
+    elif sys.argv[1] == "run0":
+        run(*sys.argv[2:5], scan="m0")
     else:
         for n in sys.argv[2:]:
             analyze(n)

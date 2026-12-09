@@ -1,0 +1,14 @@
+b4ccb_m0: m0 = h:b335, m1 cd164b97, 65536 high halves
+quantiles min/0.1%/1%/10%/50%/90%: 0.10371 0.11061 0.11723 0.12699 0.14292 0.16859
+below 0.10704: 6, below 0.115: 339
+best 15: 7ff4:0.10371 8ff4:0.10519 0ff4:0.10544 5ff4:0.10621 7fec:0.10689 4a0b:0.10699 dc13:0.10723 6ff4:0.10753 4ff4:0.10753 3feb:0.10760 ca0b:0.10772 9ff4:0.10774 9b86:0.10775 8a0b:0.10780 bfeb:0.10782
+mean |delta log bias| per flipped bit of h (bit 0 = m0 bit 16):
+  0:0.11 1:0.12 2:0.10 3:0.10 4:0.08 5:0.09 6:0.10 7:0.09 8:0.08 9:0.09 10:0.08 11:0.06 12:0.06 13:0.07 14:0.02 15:0.01
+log-bias variance: top byte (m0 bits 24-31) 0.096, byte 2 (bits 16-23) 0.471, interaction 0.433
+main effect per nibble (low to high): 0.231 0.063 0.050 0.026  sum 0.369
+main effect per 2-bit group (low to high): 0.147 0.032 0.003 0.001 0.027 0.007 0.025 0.000  sum 0.243
+Spearman(log bias, popcount(h)): +0.029
+Spearman(log bias, snaf(h)): +0.246
+Spearman(log bias, snaf(m0 bits 8-23)): +0.205
+Spearman(log bias, snaf(m0 >> 16 incl. carry from low half)): +0.255
+Spearman(log bias, longest run in h): -0.219

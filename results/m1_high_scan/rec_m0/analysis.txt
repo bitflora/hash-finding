@@ -1,0 +1,14 @@
+rec_m0: m0 = h:2ab3, m1 d1ca34d7, 65536 high halves
+quantiles min/0.1%/1%/10%/50%/90%: 0.09424 0.10426 0.11271 0.12616 0.14702 0.17337
+below 0.10704: 155, below 0.115: 1094
+best 15: c703:0.09424 ef03:0.09648 b703:0.09817 4703:0.09835 3703:0.09871 d903:0.09917 b103:0.09959 0f03:0.09983 6f03:0.09996 8f03:0.10004 e903:0.10018 e703:0.10034 f903:0.10053 0843:0.10092 d703:0.10098
+mean |delta log bias| per flipped bit of h (bit 0 = m0 bit 16):
+  0:0.09 1:0.10 2:0.11 3:0.12 4:0.13 5:0.15 6:0.08 7:0.08 8:0.09 9:0.09 10:0.09 11:0.06 12:0.06 13:0.06 14:0.03 15:0.02
+log-bias variance: top byte (m0 bits 24-31) 0.098, byte 2 (bits 16-23) 0.581, interaction 0.321
+main effect per nibble (low to high): 0.136 0.252 0.090 0.002  sum 0.480
+main effect per 2-bit group (low to high): 0.046 0.061 0.217 0.021 0.032 0.009 0.002 0.000  sum 0.389
+Spearman(log bias, popcount(h)): -0.028
+Spearman(log bias, snaf(h)): +0.366
+Spearman(log bias, snaf(m0 bits 8-23)): +0.375
+Spearman(log bias, snaf(m0 >> 16 incl. carry from low half)): +0.366
+Spearman(log bias, longest run in h): -0.382

@@ -4474,6 +4474,59 @@ chunks in `chunks.tar.zst`). About 2.5 h.
   descent over the 32 high bits.
 - Limits: three anchors; m0 fixed in each.
 
+### F78. All 65,536 high halves of m0, scored exactly: the record's c703 and the 4ccb basin's 7ff4 are the global optima for their m1, so both mixers are exact coordinate-wise optima over all 32 high bits; for m0 the high-bit rule flips sign (fewer NAF digits and longer runs are better) (solid: 2 x 65,536 exact specs)
+
+2026-12-09. `analysis/m1_high_scan.py run0`; results in `results/m1_high_scan/{rec_m0,b4ccb_m0}/`
+(`analysis.txt`, `good.csv` = every spec below 0.115, `scan.csv.zst`, raw
+chunks in `chunks.tar.zst`). About 1 h 40 min.
+
+**Method.** F77's scan with the roles swapped. Each anchor fixes m1 and the low
+16 bits of m0, then scores `[16 (h:c0) 15 m1 15]` exactly for every h from
+0000 to ffff:
+- `rec_m0`: m1 d1ca34d7, c0 2ab3 (the record, h = c703);
+- `b4ccb_m0`: m1 cd164b97, c0 b335 (F73's 0.10371, h = 7ff4).
+
+| anchor | min | 0.1% | 1% | 10% | 50% | below 0.10704 |
+|---|---:|---:|---:|---:|---:|---:|
+| rec_m0 | **0.09424** (c703) | 0.1043 | 0.1127 | 0.1262 | 0.1470 | 155 |
+| b4ccb_m0 | **0.10371** (7ff4) | 0.1106 | 0.1172 | 0.1270 | 0.1429 | 6 |
+
+**Results.**
+- **m0's high half is already optimal too.** For the record's m1 and c0, c703
+  is the best of all 65,536 m0 high halves (next: ef03 0.09648, b703 0.09817).
+  For the 4ccb basin, 7ff4 is (next: 8ff4 0.10519, 0ff4 0.10544). With F77 this
+  makes both mixers fixed points of exact coordinate descent over the high
+  halves: no move of m0's or m1's 16 high bits alone improves either. The
+  alternating scan F77 proposed stops after one round.
+- **Winners again share byte 2 and vary the top nibble.** The record's 13 best
+  m0 high halves all end in 03 (c703, ef03, b703, 4703, 3703, d903, ...), and
+  the basin's best are ?ff4. Byte 2 (m0 bits 16-23) carries 0.47-0.58 of
+  log-bias variance, the top byte 0.10, and the interaction 0.32-0.43: more
+  interaction than for m1 (F77: 0.26-0.36). Single-bit effects are flatter
+  than for m1 (0.08-0.15 for bits 16-26 vs 0.4-0.6), and bits 30-31 again
+  barely matter (0.01-0.03).
+- **The NAF rule is reversed for m0's high half.** Signed NAF weight of h
+  correlates with *higher* bias (Spearman +0.25 to +0.37) and its longest run
+  with *lower* bias (-0.22 to -0.38), the opposite of m1 (F77: -0.27 to
+  -0.32 and +0.29 to +0.30). Popcount does not matter (+-0.03). So the first
+  multiply prefers a sparse high half and the second a dense one. F71's core
+  rule and the generators apply one direction to both words; they should not.
+- **The score distribution is narrower for m0.** Medians are 0.143-0.147
+  versus 0.207-0.255 for m1's high half: a random m0 high half costs less
+  than a random m1 high half, but the best one gains less too.
+- **Sub-0.10704 mixers: 1 new** (`[16 4a0bb335 15 cd164b97 15]` = 0.10699). The
+  record scan's 155 were already in `explored32.csv`. `collect_explored32.py`:
+  500,983 exact specs (8,440 below 0.10704), up from 500,693 (8,439).
+
+**Takeaways.**
+- Over the high bits, single-word moves are exhausted for both anchors. Any
+  further gain needs joint moves (both high halves at once, or high and low
+  bits together) or a different core.
+- Generators and polish rules for high halves should treat m0 and m1
+  separately: sparse NAF and long runs for m0, dense NAF and short runs for m1.
+- Limits: two anchors; one round of descent; a joint 32-bit high-half scan
+  (2^32 specs) is out of reach at this speed (~6 years at 45 ms/spec).
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
