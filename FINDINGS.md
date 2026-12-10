@@ -4667,6 +4667,70 @@ seed 80, F79's rule).
   starts were not adversarial. The stage-1 offset rule was chosen on the five
   scans and then tested here.
 
+### F81. Exact best mixer of 42 cores by byte-2 descent: the races left gains on 11 of the 30 best known cores (up to 0.0036; b2cb/ca5d 0.10153 -> 0.09920), but none of the top 7; the 12 best-median untried F76 cores all end worse than every known core (best 0.10767); no new record (solid: 42 cores, about 340,000 exact specs)
+
+2026-12-10. `analysis/byte2_search.py rank`; results in `results/byte2_search/`
+(`rank.csv`, `rank.log`, `good.csv` = every spec below 0.115, per-core descent
+dirs). About 5 h.
+
+**Method.** F80's exact coordinate descent over both high halves, run on two
+sets of cores:
+- **known:** the 30 best folded 16/15/15 cores in `explored32.csv` outside the
+  F77/F78 anchors, each descended from its best known spec. The 6 from F80 are
+  reused.
+- **class:** the 12 F76 class pairs with the best median that have no known
+  spec below 0.115, each descended from a generated start
+  (`CoreGen.high_pair`, seed 81).
+
+**Results.**
+- **The races under-polished a third of the known cores.** The descent improved
+  10 of the 24 newly descended known cores, and 11 of 30 counting F80's
+  2acb/35a7. Gains run from 0.0004 to 0.0036:
+
+| core | race best | descent best | spec |
+|---|---:|---:|---|
+| b2cb/ca5d | 0.10153 | **0.09920** | `[16 6508b2cb 15 ab68ca5d 15]` |
+| 3335/4b97 | 0.10482 | 0.10126 | `[16 33ec3335 15 e31a4b97 15]` |
+| cd35/34d7 | 0.10477 | 0.10142 | `[16 54fccd35 15 8aca34d7 15]` |
+| 32d3/34d7 | 0.10519 | 0.10244 | `[16 9f0332d3 15 84ca34d7 15]` |
+| b2d3/3597 | 0.10450 | 0.10205 | `[16 60f0b2d3 15 6d1a3597 15]` |
+| d54b/35a7 | 0.10266 | 0.10121 | `[16 f8fcd54b 15 c89635a7 15]` |
+| 32d3/4ba7 | 0.10471 | 0.10351 | `[16 db1f32d3 15 ed164ba7 15]` |
+| 3335/b597 | 0.10288 | 0.10180 | `[16 54033335 15 ac59b597 15]` |
+| cccb/ca5d | 0.10125 | 0.10040 | `[16 faf8cccb 15 6ba8ca5d 15]` |
+| 3335/2d97 | 0.10125 | 0.10081 | `[16 17f73335 15 335a2d97 15]` |
+
+- **The top of the race ranking was already exact.** The 7 best known cores
+  were all coordinate-wise optima. Improvements start at race rank 8 and
+  cluster lower down, where races spent less effort. Spearman between race best
+  and descent best over the 30 is +0.79. The new order: ccd3/b597 0.09714,
+  cd2d/b597 0.09836, 32d3/3597 0.09873, b2cb/ca5d 0.09920, 2acb/35a7 0.09974,
+  ccd3/469b 0.09974. The record core 2ab3/34d7 (0.09424) and 4ccb's b335/4b97
+  (0.10371, F77/F78) stay outside this table.
+- **Untried F76 cores are not good.** The 12 untried class pairs with the best
+  median, descended from scratch, end at 0.10767-0.12641, all worse than the
+  30th known core (0.10504). The descents start anywhere from 0.14 to 1.90 and
+  still get there, so the endpoint does not depend on the start. Together with
+  F76 (class rank does not predict race depth), this says a good median over
+  random high halves does not make a good core. The races' choice of cores was
+  better than the class ranking.
+- **Sub-0.10704 mixers: 1,571 new.** `collect_explored32.py`: 528,436 exact
+  specs (11,653 below 0.10704), up from 515,238 (10,082).
+
+**Takeaways.**
+- Run `byte2_search.py descend` on any core a race has reached. It is cheap
+  (about 10 min), and a third of good cores gain from it.
+- The record core is still alone at 0.094. The next best, ccd3/b597, is 0.003
+  behind. Ranking cores exactly is now possible, but this sample has no core
+  near the record.
+- Choosing cores, not high halves, is the open problem. F76's median does not
+  pick them. The next candidate feature is each core's exact descent best
+  itself, which a wider sweep (hundreds of cores at about 10 min each) could
+  build into a table to learn from.
+- Limits: known cores were descended only from their best known spec, so a
+  better basin from another start is possible but was not seen in F80. 12
+  class cores is a small sample of untried cores.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the

@@ -18,6 +18,7 @@ Scores come from `mixlab exact --list` (CLAUDE.md); Python builds specs and pick
 Usage (repository root):
   python analysis/byte2_search.py descend NAME M0 M1       # start spec [16 M0 15 M1 15]
   python analysis/byte2_search.py test [--n 6]             # F80 held-out test
+  python analysis/byte2_search.py rank [--na 30] [--nb 12] # F81 core ranking (resumable)
 Output: results/byte2_search/NAME/ (scores.csv = every exact spec, steps.csv).
 """
 import csv, os, subprocess, sys, time
@@ -136,8 +137,69 @@ def test():
                 f.write(f"{t},{k!r},{ks},{spec(x[0], x[1])},{x[2]!r},{x[3]},{spec(y[0], y[1])},{y[2]!r},{y[3]}\n")
 
 
+def endpoint(name):
+    """Final (spec, bias) of a finished descent, or None."""
+    p = R / name / "steps.csv"
+    if not p.exists():
+        return None
+    rows = list(csv.DictReader(open(p, newline="")))
+    return rows[0], rows[-1]
+
+
+def class_pairs():
+    """F76's class pairs (c0, c1, median over 4 high pairs), best median first."""
+    z = r"C:\Program Files\zstd-v1.6.0-win64\zstd.exe" if os.name == "nt" else "zstd"
+    out = subprocess.run([z, "-q", "-dc", str(ROOT / "results" / "core_class_exhaust" / "pairs.csv.zst")],
+                         check=True, capture_output=True, text=True).stdout
+    return [(int(r["c0"], 16), int(r["c1"], 16), float(r["median"])) for r in csv.DictReader(out.splitlines())]
+
+
+def rank_cores():
+    """F81: the exact best mixer of many cores.
+    known: the --na best known folded cores outside the F77/F78 anchors, descended
+           from their best known spec (did the races leave anything?).
+    class: the --nb best F76 class pairs by median with no known 16/15/15 spec
+           below 0.115, descended from a generated start (CoreGen seed 81).
+    Resumable: a core whose descent dir has steps.csv is not rerun.
+    Writes rank.csv (ref = best known bias for known, F76 median for class)."""
+    na = int(sys.argv[sys.argv.index("--na") + 1]) if "--na" in sys.argv else 30
+    nb = int(sys.argv[sys.argv.index("--nb") + 1]) if "--nb" in sys.argv else 12
+    anchors = {(fold(0x2ab3), fold(0x34d7)), (fold(0xb335), fold(0x4b97)), (fold(0x2ab3), fold(0x49a5))}
+    jobs = [("known", f"{m0 & 0xFFFF:04x}_{m1 & 0xFFFF:04x}_known", m0, m1, kb)
+            for kb, m0, m1 in known_cores(na, anchors)]
+    seen = {(fold(m0), fold(m1)) for _, m0, m1 in known_cores(10 ** 9, set()) if _ < 0.115}
+    g = CoreGen(seed=81)
+    for c0, c1, med in class_pairs():
+        if sum(j[0] == "class" for j in jobs) >= nb:
+            break
+        if (fold(c0), fold(c1)) in seen or (fold(c0), fold(c1)) in anchors:
+            continue
+        h0, h1 = g.high_pair(c0, c1)
+        jobs.append(("class", f"{c0:04x}_{c1:04x}_rule", h0 << 16 | c0, h1 << 16 | c1, med))
+    print(f"{len(jobs)} cores: {sum(j[0] == 'known' for j in jobs)} known, {sum(j[0] == 'class' for j in jobs)} class", flush=True)
+    for src, name, m0, m1, ref in jobs:
+        if endpoint(name) is None:
+            descend(name, m0, m1)
+        write_rank(jobs)
+
+
+def write_rank(jobs):
+    rows = []
+    for src, name, m0, m1, ref in jobs:
+        e = endpoint(name)
+        if e:
+            rows.append((float(e[1]["bias"]), src, name, ref, e[0]["spec"], float(e[0]["bias"]), e[1]["spec"]))
+    rows.sort()
+    with open(R / "rank.csv", "w", newline="\n") as f:
+        f.write("rank,source,core,ref,start_spec,start_bias,end_spec,end_bias\n")
+        for i, (b, src, name, ref, ss, sb, es) in enumerate(rows):
+            f.write(f"{i},{src},{name[:9]},{ref!r},{ss},{sb!r},{es},{b!r}\n")
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "descend":
         descend(sys.argv[2], int(sys.argv[3], 16), int(sys.argv[4], 16))
+    elif sys.argv[1] == "rank":
+        rank_cores()
     else:
         test()
