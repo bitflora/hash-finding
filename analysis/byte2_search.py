@@ -1,0 +1,143 @@
+"""F80: byte-2-first exact search of a multiplier's high half, and coordinate descent over both.
+
+F77/F78: bits 16-23 (byte 2) of a high half carry most of its effect, and which
+byte 2 is good depends on the core. So search byte 2 first, exactly:
+  stage 1  score all 256 byte-2 values at 8 top bytes t0 + 0x25*i (i = 0..7, t0 =
+           the current top byte), rank byte 2 by its best score;
+  stage 2  for the 4 best byte-2 values, score all 256 top bytes.
+About 3,000 exact specs instead of 65,536. On the five full scans this finds the
+global optimum in 99 of 100 offsets (random top bytes: 79; same-cost uniform
+sampling: 9).
+
+`descend` alternates the search on m1's high half and m0's high half until
+neither moves: an exact coordinate descent over the 32 high bits. The current
+point is always rescored, so a step never makes the spec worse.
+
+Scores come from `mixlab exact --list` (CLAUDE.md); Python builds specs and picks.
+
+Usage (repository root):
+  python analysis/byte2_search.py descend NAME M0 M1       # start spec [16 M0 15 M1 15]
+  python analysis/byte2_search.py test [--n 6]             # F80 held-out test
+Output: results/byte2_search/NAME/ (scores.csv = every exact spec, steps.csv).
+"""
+import csv, os, subprocess, sys, time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from core_gen import CoreGen, fold  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+EXE = ".exe" if os.name == "nt" else ""
+MIXLAB = Path(os.environ.get("MIXLAB", ROOT / "harness" / "target" / "racebin" / f"mixlab{EXE}"))
+R = ROOT / "results" / "byte2_search"
+K, T, STEP = 8, 4, 0x25
+
+
+def spec(m0, m1):
+    return f"[16 {m0:08x} 15 {m1:08x} 15]"
+
+
+class Scorer:
+    """Exact scores via mixlab, cached in DIR/scores.csv."""
+
+    def __init__(self, d):
+        self.d = d
+        d.mkdir(parents=True, exist_ok=True)
+        self.path = d / "scores.csv"
+        self.s = {}
+        if self.path.exists():
+            self.s = {r["spec"]: float(r["bias"]) for r in csv.DictReader(open(self.path, newline=""))}
+        else:
+            self.path.write_text("spec,bias\n")
+
+    def __call__(self, specs):
+        todo = sorted({x for x in specs if x not in self.s})
+        if todo:
+            lst, tmp = self.d / "todo.txt", self.d / "part.csv"
+            lst.write_text("\n".join(todo) + "\n")
+            subprocess.run([str(MIXLAB), "exact", "--bits", "32", "--list", str(lst), "--out", str(tmp)],
+                           check=True, stdout=subprocess.DEVNULL)
+            new = {r["spec"]: float(r["bias"]) for r in csv.DictReader(open(tmp, newline=""))}
+            with open(self.path, "a", newline="\n") as f:
+                f.write("".join(f"{k},{v!r}\n" for k, v in new.items()))
+            self.s.update(new)
+            lst.unlink(); tmp.unlink()
+        return {x: self.s[x] for x in specs}
+
+
+def search_high(score, m0, m1, role):
+    """Byte-2-first search of `role`'s high half with the other word fixed. Returns (m0, m1, bias)."""
+    cur = m0 if role == "m0" else m1
+    low, t0 = cur & 0xFFFF, cur >> 24
+    word = lambda h: h << 16 | low
+    mk = (lambda h: spec(word(h), m1)) if role == "m0" else (lambda h: spec(m0, word(h)))
+    tops = [(t0 + STEP * i) & 255 for i in range(K)]
+    s1 = score([mk(t << 8 | b) for b in range(256) for t in tops])
+    best_b = sorted(range(256), key=lambda b: min(s1[mk(t << 8 | b)] for t in tops))[:T]
+    s2 = score([mk(t << 8 | b) for b in best_b for t in range(256)] + [mk(cur >> 16)])
+    h = min(s2, key=s2.get)
+    w = int(h.strip("[]").split()[1 if role == "m0" else 3], 16)
+    return (w, m1, s2[h]) if role == "m0" else (m0, w, s2[h])
+
+
+def descend(name, m0, m1, rounds=4):
+    d = R / name
+    score = Scorer(d)
+    b = score([spec(m0, m1)])[spec(m0, m1)]
+    steps = [("start", m0, m1, b)]
+    print(f"{name}: start {spec(m0, m1)} {b:.5f}", flush=True)
+    # stop once a stage leaves the spec unchanged (after both roles had a stage):
+    # the other role was searched at exactly this point already
+    for k in range(2 * rounds):
+        role = ("m1", "m0")[k % 2]
+        t = time.time()
+        n0, n1, nb = search_high(score, m0, m1, role)
+        moved = (n0, n1) != (m0, m1)
+        m0, m1, b = n0, n1, nb
+        steps.append((f"r{k // 2}_{role}", m0, m1, b))
+        print(f"  round {k // 2} {role}: {spec(m0, m1)} {b:.5f} [{time.time() - t:.0f}s, {len(score.s)} scored]", flush=True)
+        if k >= 1 and not moved:
+            break
+    with open(d / "steps.csv", "w", newline="\n") as f:
+        f.write("step,spec,bias\n" + "".join(f"{s},{spec(a, c)},{x!r}\n" for s, a, c, x in steps))
+    return m0, m1, b, len(score.s)
+
+
+def known_cores(n, skip):
+    best = {}
+    for r in csv.DictReader(open(ROOT / "results" / "explored32.csv", newline="")):
+        if (r["s0"], r["s1"], r["s2"]) != ("16", "15", "15"):
+            continue
+        m0, m1, b = int(r["m0"], 16), int(r["m1"], 16), float(r["bias"])
+        k = (fold(m0), fold(m1))
+        if k not in skip and (k not in best or b < best[k][0]):
+            best[k] = (b, m0, m1)
+    return sorted(best.values())[:n]
+
+
+def test():
+    """Held-out: for the n best known cores outside the F77/F78 anchors, descend from
+    (a) the best known spec (can it improve on the races?) and (b) a rule start
+    (CoreGen.high_pair, seed 80) on the same core (does it reach race level from scratch?)."""
+    n = int(sys.argv[sys.argv.index("--n") + 1]) if "--n" in sys.argv else 6
+    skip = {(fold(0x2ab3), fold(0x34d7)), (fold(0xb335), fold(0x4b97)), (fold(0x2ab3), fold(0x49a5))}
+    g = CoreGen(seed=80)
+    rows = []
+    for kb, m0, m1 in known_cores(n, skip):
+        c0, c1 = m0 & 0xFFFF, m1 & 0xFFFF
+        tag = f"{c0:04x}_{c1:04x}"
+        a = descend(f"{tag}_known", m0, m1)
+        h0, h1 = g.high_pair(c0, c1)
+        b = descend(f"{tag}_rule", h0 << 16 | c0, h1 << 16 | c1)
+        rows.append((tag, kb, spec(m0, m1), a, b))
+        with open(R / "test.csv", "w", newline="\n") as f:
+            f.write("core,known_bias,known_spec,polish_spec,polish_bias,polish_scored,rule_spec,rule_bias,rule_scored\n")
+            for t, k, ks, x, y in rows:
+                f.write(f"{t},{k!r},{ks},{spec(x[0], x[1])},{x[2]!r},{x[3]},{spec(y[0], y[1])},{y[2]!r},{y[3]}\n")
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "descend":
+        descend(sys.argv[2], int(sys.argv[3], 16), int(sys.argv[4], 16))
+    else:
+        test()

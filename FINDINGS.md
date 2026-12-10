@@ -4585,6 +4585,88 @@ which is what applying F71's dense-NAF rule everywhere would do).
 - Limits: 32 cores; 64 pairs per arm; thresholds chosen in-sample on five scans
   of three cores.
 
+### F80. Byte 2 decides a high half, and searching it first solves the high halves for a core: from a generated start, an exact byte-2-first coordinate descent reaches the race's best known spec on 6 of 6 held-out cores (beating it on one) in 9k-24k exact specs; 1,642 new sub-0.10704 mixers (solid for these 6 cores: about 133,000 exact specs)
+
+2026-12-09. `analysis/byte2_search.py`; results in `results/byte2_search/` (`test.csv`,
+`test.log`, `good.csv` = every spec below 0.115, and per descent `steps.csv` and
+`scores.csv.zst`). About 2 h.
+
+**Byte 2 in the five F77/F78 scans** (statistics on their exact scores):
+- **Byte 2 (bits 16-23) decides most of a high half.** For each byte-2 value,
+  its mean log bias over all 256 top bytes and its best over them rank the
+  values alike: Spearman 0.86-0.95. In 3 of 5 scans the optimum's byte 2 also
+  has the best mean (the others: rank 10 and 47).
+- **Which byte 2 is good depends on the core.** Byte-2 effects agree between
+  scans of the same word only moderately (m1: +0.20 to +0.56; m0: +0.22) and
+  disagree across words (-0.03 to -0.43). Aligning byte 2 with the core
+  (xor, add or subtract its high or low byte, multiply by its inverse) never
+  raises the agreement, so there is no simple relational law. F79's NAF-weight
+  and run features are stronger on byte 2 than on the whole high half
+  (|rho| 0.28-0.60, same signs), but they leave most of the variance.
+- **A byte-2-first search finds the optimum cheaply.** Stage 1 scores all 256
+  byte-2 values at 8 top bytes and ranks byte 2 by its best score. Stage 2
+  scans all 256 top bytes for the 4 best byte-2 values. That is about 3,000
+  specs instead of 65,536. Replayed on the five scans, over 20 starting top
+  bytes each:
+
+| stage-1 top bytes | exact optimum found |
+|---|---:|
+| t0 + 0x25*i (bits 24-28 all vary) | **99/100** |
+| t0 xor i (bits 24-26) | 96/100 |
+| 8 random | 79/100 |
+| t0 xor i<<5 (bits 29-31) | 50/100 |
+| same-cost F79 rule sample (3,072 / 4,096 specs) | 15-26/100 |
+| same-cost uniform sample | 3-9/100 |
+
+**Coordinate descent.** `byte2_search.py descend` runs the search on m1's high half,
+then on m0's, alternating until a stage does not move. Each stage rescores the
+current point, so no step makes the spec worse. Check: from
+`[16 c7032ab3 15 000034d7 15]`, the first stage finds the record's d1ca and
+the second confirms c703.
+
+**Held-out test.** The 6 best folded 16/15/15 cores in `explored32.csv` outside
+the F77/F78 anchors. Each core is descended (a) from its best known spec (all
+from races and polish) and (b) from a generated start (`CoreGen.high_pair`,
+seed 80, F79's rule).
+
+| core | best known (races) | from known | from generated start | start bias | specs scored |
+|---|---:|---:|---:|---:|---:|
+| ccd3/b597 | 0.09714 | 0.09714 | 0.09714 | 0.556 | 12,157 |
+| cd2d/b597 | 0.09836 | 0.09836 | 0.09836 | 0.523 | 12,157 |
+| 32d3/3597 | 0.09873 | 0.09873 | 0.09873 | 0.312 | 9,118 |
+| ccd3/469b | 0.09974 | 0.09974 | 0.09974 | 0.194 | 15,195 |
+| 2acb/35a7 | 0.10003 | **0.09974** | **0.09974** | 0.188 | 24,309 |
+| cab5/ad19 | 0.10018 | 0.10018 | 0.10018 | 0.245 | 12,157 |
+
+**Results.**
+- **From scratch, the descent reaches exactly the race's best spec on all 6
+  cores,** the same m0 and m1 words, starting from biases of 0.19-0.56. Each
+  run takes 9k-24k exact specs (7-18 min), with no random choice after the
+  start.
+- **It beats the races once:** for 2acb/35a7, `[16 ee3f2acb 15 549635a7 15]` =
+  0.09974 vs 0.10003, reached from both starts. The other 5 known specs are
+  coordinate-wise optima over the high halves, like the record (F77/F78).
+- **For these cores, a core's best mixer is a property of the core alone.** The
+  high halves have one basin that the descent finds from anywhere tried, so
+  "how good is this core" can be answered exactly and deterministically in
+  about 10 minutes. Medians over random high halves (F72, F76) or race depth
+  are not needed for that.
+- **Sub-0.10704 mixers: 1,642 new**, from the descents' stage scans.
+  `collect_explored32.py`: 515,238 exact specs (10,082 below 0.10704), up from
+  507,127 (8,440). Specs at 0.115 or above are kept only in the
+  `scores.csv.zst` files.
+
+**Takeaways.**
+- Replace races and polish for the high bits with `byte2_search.py descend`.
+  Search effort then belongs entirely to choosing the core (the low 16 bits of
+  each word).
+- Next: descend many cores (F76's class, the top known cores) to get each one's
+  exact best. That turns core ranking into a deterministic table and tests
+  whether any core beats the record's 2ab3/34d7.
+- Limits: 6 cores, one generated start each; one basin seen per core, but
+  starts were not adversarial. The stage-1 offset rule was chosen on the five
+  scans and then tested here.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
