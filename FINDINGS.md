@@ -4731,6 +4731,82 @@ sets of cores:
   better basin from another start is possible but was not seen in F80. 12
   class cores is a small sample of untried cores.
 
+### F82. Exact best mixer of 202 cores: the races under-polished most cores below race rank 30, sometimes by 0.01, and three mid-ranked cores jump into the top 6 (3535/34d7 to 0.09539, second only to the record); no signed-digit feature ranks cores, but the c1 word matters three times as much as c0, and a c1 whose two lowest NAF digits are 3 apart is better (AUC 0.71); no new record (solid for the sweep, exploratory for the features: 202 cores, about 1.6 million exact specs)
+
+2026-12-11. `analysis/byte2_search.py rank --na 150 --spread 40`, analysis
+`analysis/core_rank_analysis.py`; results in `results/byte2_search/` (`rank.csv`,
+`sweep.log`, `rank_analysis.txt`, `good.csv`, per-core descent dirs). About 20 h.
+
+**Method.** F81's ranking, extended. Each known core is descended from its best
+known spec with F80's exact byte-2-first descent: race ranks 1-150 (outside
+the F77/F78 anchors) plus 40 cores spaced evenly over ranks 151-2000. Race rank
+is the core's best in `explored32.csv` at the start, which for ranks 1-30
+already included F80/F81's descents. F81's 12 class cores are kept. The
+result is 202 cores, each labelled with its exact best mixer.
+
+**Descent vs races.**
+
+| race ranks | race best | improved | mean gain | max gain | descended median |
+|---|---|---:|---:|---:|---:|
+| 1-30 | 0.0971-0.1050 | 0/30 (already descended in F80/F81) | 0 | 0 | 0.1019 |
+| 31-60 | 0.1053-0.1077 | 16/30 | 0.0018 | 0.0102 | 0.1056 |
+| 61-100 | 0.1079-0.1095 | 25/40 | 0.0024 | 0.0104 | 0.1077 |
+| 101-150 | 0.1096-0.1115 | 33/50 | 0.0029 | 0.0113 | 0.1081 |
+| 151-2000 (40) | 0.1115-0.1292 | 39/40 | 0.0069 | 0.0226 | 0.1171 |
+
+- Counting F81, the races left gains on 113 of 190 known cores. Below race rank
+  30, most race results are not their core's best.
+- **Three mid-ranked cores move into the top 6** (folded names):
+
+| core | race rank | race best | descended best | spec |
+|---|---:|---:|---:|---|
+| 3535/34d7 | 34 | 0.10556 | **0.09539** | `[16 90ff3535 15 a6ca34d7 15]` |
+| 4acb/3297 | 71 | 0.10822 | 0.09785 | `[16 d7034acb 15 8ada3297 15]` |
+| 32cb/35a3 | 112 | 0.11011 | 0.09878 | `[16 72f8cd35 15 c7a8ca5d 15]` |
+
+  0.09539 is the second-best 16/15/15 mixer known, behind the record's 0.09424.
+  Its m1 core is the record's 34d7.
+- **The race ranking still holds roughly.** Spearman between race best and
+  descended best is +0.77. Of the race top 30, 21 are in the descended top
+  20%; none of the 40 cores from ranks 151+ is. Deep cores improve most, but
+  not enough to catch up.
+- **Sub-0.10704 mixers: 2,841 new.** 94 of the 202 cores have an exact best
+  below 0.10704. `collect_explored32.py`: 565,415 exact specs (14,494 below
+  0.10704), up from 528,436 (11,653).
+
+**What predicts a core's exact best** (statistics on the 202 labels; all chosen
+by races, so this is conditional on race selection):
+- **The c1 word matters three times as much as c0.** Among words seen at least
+  twice, the c1 word explains 0.38 of the log-bias variance and the c0 word
+  0.14. The best c1 words, by mean over 5-14 cores each: 35a3 0.1021, 4a69
+  0.1035, 35a7 0.1036, 34d7 0.1036 (best 0.0954), 4ba7 0.1045, 3597 0.1050.
+  The best c0 words: 354b 0.1040, 4d2d 0.1044, 3335 0.1056, 2ab3 0.1061.
+- **Signed-digit counts do not rank cores.** NAF weight, sign changes, longest
+  run, top digit position and popcount of either core all have |Spearman| <=
+  0.17. Almost every core is already in F72's shapes (c0 even8: 194/202; c1
+  w7:14: 191/202), so these features have little range left.
+- **The c1 gap pattern does.** With c1's two lowest NAF digits 3 apart (c1 = +-1
+  +-8 mod 16), the median is 0.1069 and 33 of the descended top 20% have it
+  (n = 155). With them 2 apart, the median is 0.1118 and 7 of the top 20% (n =
+  46): AUC 0.71. By full gap pattern, 322223 / 332222 / 323222 (medians
+  0.1059-0.1064) beat 232223 / 232232 / 233222 (0.1099-0.1189). This is
+  partly confounded with the recurring good c1 words, so treat it as a lead.
+- **F76's class median does not predict.** Over the 184 cores inside the class
+  it is slightly anti-correlated (Spearman -0.12).
+
+**Takeaways.**
+- Any race result outside the top 30 should be descended before it is trusted
+  as its core's quality. The descent's first stage is now the cheap test of a
+  core.
+- Core choice: keep c1 in w7:14 with a gap of 3 at the bottom, favour the
+  recurring good c1 words, and expect c0 to matter less. Within F72's shapes,
+  counting digits gives nothing more.
+- 3535/34d7 at 0.09539 and the record 2ab3/34d7 at 0.09424 share c1 34d7. A
+  sweep of c0 words against c1 34d7 (and 35a3, 4a69), descended exactly, is
+  the most direct shot at the record.
+- Limits: labels exist only for cores races had reached. The known cores were
+  descended from one start each.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the

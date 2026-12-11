@@ -18,7 +18,7 @@ Scores come from `mixlab exact --list` (CLAUDE.md); Python builds specs and pick
 Usage (repository root):
   python analysis/byte2_search.py descend NAME M0 M1       # start spec [16 M0 15 M1 15]
   python analysis/byte2_search.py test [--n 6]             # F80 held-out test
-  python analysis/byte2_search.py rank [--na 30] [--nb 12] # F81 core ranking (resumable)
+  python analysis/byte2_search.py rank [--na 30] [--nb 12] [--spread 0 --deep 2000]  # F81/F82 core ranking (resumable)
 Output: results/byte2_search/NAME/ (scores.csv = every exact spec, steps.csv).
 """
 import csv, os, subprocess, sys, time
@@ -165,8 +165,12 @@ def rank_cores():
     na = int(sys.argv[sys.argv.index("--na") + 1]) if "--na" in sys.argv else 30
     nb = int(sys.argv[sys.argv.index("--nb") + 1]) if "--nb" in sys.argv else 12
     anchors = {(fold(0x2ab3), fold(0x34d7)), (fold(0xb335), fold(0x4b97)), (fold(0x2ab3), fold(0x49a5))}
-    jobs = [("known", f"{m0 & 0xFFFF:04x}_{m1 & 0xFFFF:04x}_known", m0, m1, kb)
-            for kb, m0, m1 in known_cores(na, anchors)]
+    # F82: --spread M adds M cores spaced evenly over known ranks na+1 .. --deep
+    spread, deep = (int(sys.argv[sys.argv.index(o) + 1]) if o in sys.argv else d
+                    for o, d in (("--spread", 0), ("--deep", 2000)))
+    kc = known_cores(max(na, deep), anchors)
+    pick = kc[:na] + [kc[na + i * (len(kc) - na) // spread] for i in range(spread)]
+    jobs = [("known", f"{m0 & 0xFFFF:04x}_{m1 & 0xFFFF:04x}_known", m0, m1, kb) for kb, m0, m1 in pick]
     seen = {(fold(m0), fold(m1)) for _, m0, m1 in known_cores(10 ** 9, set()) if _ < 0.115}
     g = CoreGen(seed=81)
     for c0, c1, med in class_pairs():
