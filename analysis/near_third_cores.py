@@ -21,6 +21,9 @@ Stages (state in results/near_third/, resumable):
 import csv, os, random, re, subprocess, sys, time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import explored32_io  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 EXE = ".exe" if os.name == "nt" else ""
 TARGET = ROOT / "harness" / os.environ.get("MIXLAB_TARGET", "target-core") / "release"
@@ -56,7 +59,7 @@ def cores():
 
 
 def elite():
-    rows = [r for r in csv.DictReader(open(ROOT / "results" / "explored32.csv"))
+    rows = [r for r in csv.DictReader(explored32_io.open_all())
             if (r["s0"], r["s1"], r["s2"]) == ("16", "15", "15")]
     rows.sort(key=lambda r: float(r["bias"]))
     hi, seen = [], set()

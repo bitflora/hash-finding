@@ -28,6 +28,9 @@ import csv, glob, re, sys
 from itertools import combinations
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import explored32_io  # noqa: E402
+
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,7 +57,7 @@ def decode(i):
 
 
 def sampled_codes():
-    files = [ROOT / "results" / "explored32.csv"]
+    files = list(explored32_io.paths())
     for pat in ("**/stage1.csv", "**/stage2.csv", "**/screen*.csv"):
         files += [Path(p) for p in glob.glob(str(ROOT / "results" / pat), recursive=True)]
     s = set()
@@ -88,8 +91,9 @@ def ball_masks(r):
 
 def exact_codes():
     s = set()
-    for a, b in SPEC.findall((ROOT / "results" / "explored32.csv").read_bytes()):
-        s.add(code(fold(int(a, 16)), fold(int(b, 16))))
+    for p in explored32_io.paths():
+        for a, b in SPEC.findall(p.read_bytes()):
+            s.add(code(fold(int(a, 16)), fold(int(b, 16))))
     return s
 
 

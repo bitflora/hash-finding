@@ -34,6 +34,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import explored32_io  # noqa: E402
+
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -141,7 +144,7 @@ def fold(c):
 
 def explored_cores():
     best = {}
-    with open(ROOT / "results" / "explored32.csv", newline="") as f:
+    with explored32_io.open_all() as f:
         for r in csv.DictReader(f):
             if (r["s0"], r["s1"], r["s2"]) != ("16", "15", "15"):
                 continue

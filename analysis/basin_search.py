@@ -28,6 +28,9 @@ import csv, os, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import explored32_io  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 EXE = ".exe" if os.name == "nt" else ""
 MIXLAB = Path(os.environ.get("MIXLAB", ROOT / "harness" / "target" / "racebin" / f"mixlab{EXE}"))
@@ -53,7 +56,7 @@ def cores(spec):
 
 def novelty_ref():
     known = set()
-    with open(ROOT / "results" / "explored32.csv", newline="") as f:
+    with explored32_io.open_all() as f:
         for r in csv.DictReader(f):
             if (r["s0"], r["s1"], r["s2"]) == ("16", "15", "15") and float(r["bias"]) < 0.115:
                 known.add(cores(r["spec"]))

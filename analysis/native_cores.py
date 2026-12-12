@@ -40,6 +40,9 @@ Builds needed: cargo build --release --bin mixlab --example screen_list
 import csv, json, os, random, statistics, subprocess, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import explored32_io  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 EXE = ".exe" if os.name == "nt" else ""
 MIXLAB = ROOT / "harness" / "target" / "release" / f"mixlab{EXE}"
@@ -86,7 +89,7 @@ def write(path, rows, fields=None):
 def known_pairs():
     """Best exact score per sign-folded 16/15/15 core pair in explored32.csv."""
     best = {}
-    for r in read(ROOT / "results" / "explored32.csv"):
+    for r in csv.DictReader(explored32_io.open_all()):
         if (int(r["s0"]), int(r["s1"]), int(r["s2"])) != (16, 15, 15):
             continue
         m0, m1, b = int(r["m0"], 16), int(r["m1"], 16), float(r["bias"])
@@ -99,7 +102,7 @@ def known_pairs():
 def xfer_pairs(s2s):
     """Best exact spec per sign-folded core pair over 16/15/s, s in s2s."""
     best = {}
-    for r in read(ROOT / "results" / "explored32.csv"):
+    for r in csv.DictReader(explored32_io.open_all()):
         if (int(r["s0"]), int(r["s1"])) != (16, 15) or int(r["s2"]) not in s2s:
             continue
         m0, m1, b = int(r["m0"], 16), int(r["m1"], 16), float(r["bias"])

@@ -18,6 +18,9 @@ import csv, statistics, sys
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import explored32_io  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results" / "core_atlas"
 M16 = 0xFFFF
@@ -106,7 +109,7 @@ def spearman(a, b):
 
 def families():
     fam = defaultdict(list)
-    with open(ROOT / "results" / "explored32.csv", newline="") as f:
+    with explored32_io.open_all() as f:
         for r in csv.DictReader(f):
             if (r["s0"], r["s1"], r["s2"]) != ("16", "15", "15"):
                 continue

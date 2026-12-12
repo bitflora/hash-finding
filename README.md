@@ -141,6 +141,9 @@ avalanche bias, with additional statistical yardsticks.
 - `harness/` — Rust evaluation and search tool (`mixlab`); see `harness/README.md`
 - `results/`, `analysis/` — raw results and analysis scripts
   (`results/REVIEW_STATUS.md` tracks the status of saved experiments)
+- `results/explored32/` — every exactly scored 2-round 32-bit mixer, one CSV
+  per 0.01 bias band (`explored32_0.30plus.csv` holds the tail), rebuilt by
+  `analysis/collect_explored32.py`; read all bands with `analysis/explored32_io.py`
 - [PractRand comparison](results/practrand32/README.md) — structured-counter tests
   of the leading 32-bit mixers and published references
 - `viz/` — `explorer.html`, an interactive browser for the explored 32-bit

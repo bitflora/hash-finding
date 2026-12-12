@@ -17,6 +17,9 @@ Usage: python analysis/region_cores.py --dir DIR --region gap|vbeam|hbeam [--pai
 import csv, random, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import explored32_io  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 M16 = 0xFFFF
 H = 2  # high halves per pair, as native_cores.py
@@ -45,7 +48,7 @@ def main():
     region, n, seed = opt("--region", "gap"), opt("--pairs", 33000), opt("--seed", 31)
     rng = random.Random(f"{region}/{seed}")
     seen = set()
-    with open(ROOT / "results" / "explored32.csv", newline="") as f:
+    with explored32_io.open_all() as f:
         for r in csv.DictReader(f):
             if (r["s0"], r["s1"], r["s2"]) == ("16", "15", "15"):
                 seen.add((fold(int(r["m0"], 16)), fold(int(r["m1"], 16))))

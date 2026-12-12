@@ -24,6 +24,9 @@ import csv, os, random, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import explored32_io  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 EXE = ".exe" if os.name == "nt" else ""
 MIXLAB = ROOT / "harness" / "target" / "release" / f"mixlab{EXE}"
@@ -63,7 +66,7 @@ def clean_templates():
 
 def known_family(n):
     rows = []
-    with open(ROOT / "results" / "explored32.csv") as f:
+    with explored32_io.open_all() as f:
         for r in csv.DictReader(f):
             if (int(r["s0"]), int(r["s1"]), int(r["s2"])) != (16, 15, 15):
                 continue

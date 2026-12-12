@@ -3,10 +3,13 @@ core pair with bias < 0.11, 16/15/15), flip one low bit of m0 or m1.
 Bits 1, 2 change the +-1/+-3 class; bits 3-6 keep it. Sampled at 2^26."""
 import csv, re, subprocess, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import explored32_io  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 EXE = ROOT / "harness/target/release/mixlab.exe"
 best = {}
-for r in csv.DictReader(open(ROOT / "results/explored32.csv")):
+for r in csv.DictReader(explored32_io.open_all()):
     if (r["s0"], r["s1"], r["s2"]) != ("16", "15", "15"): continue
     m0, m1, b = int(r["m0"], 16), int(r["m1"], 16), float(r["bias"])
     k = (m0 & 0xffff, m1 & 0xffff)

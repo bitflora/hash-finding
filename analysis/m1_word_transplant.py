@@ -21,6 +21,9 @@ Output: results/m1_word_transplant/ (specs.txt, exact.csv, sets.csv, summary.txt
 import csv, os, subprocess, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import explored32_io  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 EXE = ".exe" if os.name == "nt" else ""
 MIXLAB = Path(os.environ.get("MIXLAB", ROOT / "harness" / "target" / "racebin" / f"mixlab{EXE}"))
@@ -41,7 +44,7 @@ def fold(c):
 def known():
     """(m0, m1) -> bias for every 16/15/15 spec in explored32.csv."""
     d = {}
-    with open(ROOT / "results" / "explored32.csv", newline="") as f:
+    with explored32_io.open_all() as f:
         for r in csv.DictReader(f):
             if (r["s0"], r["s1"], r["s2"]) == ("16", "15", "15"):
                 d[(int(r["m0"], 16), int(r["m1"], 16))] = float(r["bias"])

@@ -18,6 +18,9 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import explored32_io  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from core_gen import fold, naf16  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -149,7 +152,7 @@ def main():
     rk = {k: i for i, k in enumerate(sorted(keys, key=lambda k: P[k][0]))}
     say("\n5. Known good cores (16/15/15 below 0.115 in explored32.csv) inside the class:")
     known = {}
-    for r in csv.DictReader(open(ROOT / "results" / "explored32.csv", newline="")):
+    for r in csv.DictReader(explored32_io.open_all()):
         if (r["s0"], r["s1"], r["s2"]) == ("16", "15", "15"):
             k = (fold(int(r["m0"], 16)), fold(int(r["m1"], 16)))
             b = float(r["bias"])

@@ -39,6 +39,9 @@ Builds needed: cargo build --release --bin mixlab --example screen_list
 import csv, json, os, random, re, subprocess, sys
 from collections import defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import explored32_io  # noqa: E402
 from statistics import median
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -76,7 +79,7 @@ def known_cores(n):
     """Best distinct low-16-bit core pairs among exactly scored mixers,
     one per cluster (pairs within Hamming distance 4 are one cluster)."""
     best = {}
-    for r in csv.DictReader(open(ROOT / "results" / "explored32.csv", newline="")):
+    for r in csv.DictReader(explored32_io.open_all()):
         _, m0, _, m1, _ = parse(r["spec"])
         k = (m0 & 0xFFFF, m1 & 0xFFFF)
         b = float(r["bias"])

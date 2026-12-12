@@ -15,6 +15,9 @@ import csv
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import explored32_io  # noqa: E402
+
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -130,7 +133,7 @@ def main():
     if "--elite" in sys.argv:
         elite_cut = float(sys.argv[sys.argv.index("--elite") + 1])
     rows = []
-    for r in csv.DictReader(open(ROOT / "results/explored32.csv")):
+    for r in csv.DictReader(explored32_io.open_all()):
         s = (int(r["s0"]), int(r["s1"]), int(r["s2"]))
         if s != (16, 15, 15):
             continue

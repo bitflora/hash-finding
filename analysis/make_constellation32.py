@@ -1,7 +1,7 @@
 """Build the constant-map data for viz/constellation32.html.
 
 Every exactly scored 2-round 32-bit mixer with shifts [16 m0 15 m1 15] in
-results/explored32.csv is grouped by the low 16 bits of its two multipliers
+results/explored32/ (all bias bands) is grouped by the low 16 bits of its two multipliers
 (the "core" pair). The page needs one point per core, with the best and median
 exact bias, the number of exact mixers that share the core, and the spec of the
 best one. No scoring happens here (CLAUDE.md); this is only a compact view of
@@ -13,10 +13,13 @@ Writes: viz/constellation32.json
 import csv
 import json
 import statistics
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import explored32_io  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "results" / "explored32.csv"
 OUT = ROOT / "viz" / "constellation32.json"
 MASK = 0xFFFF
 
@@ -24,7 +27,7 @@ MASK = 0xFFFF
 def main():
     groups = {}
     n_rows = 0
-    with open(SRC, newline="") as f:
+    with explored32_io.open_all() as f:
         for row in csv.DictReader(f):
             if (row["s0"], row["s1"], row["s2"]) != ("16", "15", "15"):
                 continue
@@ -52,7 +55,7 @@ def main():
 
     data = {
         "template": "16/15/15",
-        "source": "results/explored32.csv",
+        "source": "results/explored32/",
         "rows": n_rows,
         "cores": len(points),
         "best": {"bias": points[0][2], "spec": points[0][5]},

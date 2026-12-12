@@ -1,7 +1,9 @@
 """Collect every exactly-scored 2-round 32-bit xmx mixer found under results/.
 
 Writes
-  results/explored32.csv        one row per distinct spec (exact bias only)
+  results/explored32/explored32_<band>.csv
+                                one row per distinct spec (exact bias only), one
+                                file per 0.01 bias band (explored32_io.py)
   results/explored32_edges.csv  race lineage: incumbent -> accepted successor
   viz/explored32.json           compact copy for viz/explorer.html (with --json)
   viz/constellation32.json      16/15/15 constant map for viz/constellation32.html
@@ -28,6 +30,9 @@ import math
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import explored32_io  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "results"
@@ -189,13 +194,10 @@ def main():
             read_txt(p)
 
     out = sorted(rows.items(), key=lambda kv: kv[1]["bias"])
-    with open(RES / "explored32.csv", "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["spec", "s0", "m0", "s1", "m1", "s2", "bias", "n_sources", "sources"])
-        for spec, r in out:
-            s0, m0, s1, m1, s2 = SPEC.search(spec).groups()
-            w.writerow([spec, s0, m0, s1, m1, s2, repr(r["bias"]), len(r["sources"]),
-                        ";".join(sorted(r["sources"]))])
+    explored32_io.write(
+        [spec, *SPEC.search(spec).groups(), repr(r["bias"]), len(r["sources"]),
+         ";".join(sorted(r["sources"]))]
+        for spec, r in out)
     seen = set()
     uniq = [e for e in edges if (e[0], e[1]) not in seen and not seen.add((e[0], e[1]))]
     with open(RES / "explored32_edges.csv", "w", newline="") as f:
@@ -233,8 +235,7 @@ def main():
         (ROOT / "viz").mkdir(exist_ok=True)
         (ROOT / "viz" / "explored32.json").write_text(json.dumps(data, separators=(",", ":")))
         print("wrote viz/explored32.json")
-        # the constant map (viz/constellation32.html) is built from the CSV just written
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        # the constant map (viz/constellation32.html) is built from the bands just written
         import make_constellation32
         make_constellation32.main()
 

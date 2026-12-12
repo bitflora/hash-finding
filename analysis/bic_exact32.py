@@ -28,6 +28,9 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import explored32_io  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 EXE = ".exe" if os.name == "nt" else ""
 MIXLAB = Path(os.environ.get("MIXLAB", ROOT / "harness" / "target-bic" / "release" / f"mixlab{EXE}"))
@@ -78,7 +81,7 @@ def score(args):
     path = out / "exact_bic.csv"
     done = set(load_scored([path])) if path.exists() else set()
     specs = []
-    with open(ROOT / "results" / "explored32.csv", newline="") as f:
+    with explored32_io.open_all() as f:
         for r in csv.DictReader(f):
             if float(r["bias"]) < args.below or template(r["spec"]) != "16/15/15":
                 specs.append((float(r["bias"]), r["spec"]))
