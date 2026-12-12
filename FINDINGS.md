@@ -4807,6 +4807,79 @@ by races, so this is conditional on race selection):
 - Limits: labels exist only for cores races had reached. The known cores were
   descended from one start each.
 
+### F83. Sweeping all 256 even8 c0 words against the best m1 words of three good c1 cores finds no c0 that beats the record with 34d7; 2ab3 and its negation are alone. 32cb/ca5d reaches 0.09683 (fourth best known, 0.0020 under F82's best for that core). 33 of 48 descended cores get a new best. A one-stage pre-pass ranks c0 words only loosely (Spearman +0.41 to +0.49) (solid for the descended words, exploratory for the pre-pass: 768 c0 x m1 pairs, 48 descents, about 1.25 million exact specs)
+
+2026-12-11. `analysis/byte2_search.py c0sweep`, summary
+`analysis/c0sweep_analysis.py`; results in `results/byte2_search/` (`c0sweep.log`,
+`c0sweep_analysis.txt`, `good.csv`, and per m1 word `c0sweep_<m1>/` with
+`sweep.csv`, `prepass/scores.csv.zst` and one descent dir per c0). About 16 h.
+
+**Method.** F82 suggested sweeping c0 against c1 34d7, 35a3 and 4a69. For each
+c1, m1 is fixed at its best known full word: `d1ca34d7` (the record's),
+`c7a8ca5d` (ca5d = -35a3) and `d159b597` (b597 = -4a69, F66's). Each of the 256
+even8 c0 words (both signs) is scored in a pre-pass: all 256 byte-2 values of
+m0 at the 4 top bytes 0xc7 + 0x25*i (F80's stage 1 at K = 4), 1,024 exact specs
+per word. The c0's pre-pass score is its best spec. The 16 best words by
+pre-pass then get F80's full exact descent over both high halves, starting from
+their pre-pass best. Only one sign of each c1 was swept; the m1 low half never
+changes.
+
+**Results** (best descended c0 words per c1; "known" = best 16/15/15 spec for
+the folded core before this sweep):
+
+| c1 (m1) | pre-pass rank | c0 | descended | known (folded) | spec |
+|---|---:|---|---:|---:|---|
+| 34d7 (`d1ca34d7`) | 0 | 2ab3 | **0.09424** | 0.09424 | record, rebuilt |
+| | 1 | d54d | 0.09600 | 0.09424 | low-corr record, rebuilt |
+| | 14 | cacb | 0.10104 | 0.09539 | `[16 1403cacb 15 a6ca34d7 15]` |
+| | 3 | 2acb | 0.10139 | 0.10299 | `[16 93012acb 15 b1ca34d7 15]` |
+| | 4 | d535 | 0.10228 | 0.10299 | `[16 c3fcd535 15 d1ca34d7 15]` |
+| 35a3 (`c7a8ca5d`) | 0 | 32cb | **0.09683** | 0.09878 | `[16 230332cb 15 c7a8ca5d 15]` |
+| | 1 | cd35 | 0.09878 | 0.09878 | F82's, rebuilt |
+| | 2 | cccb | 0.10040 | 0.10040 | F81's, rebuilt |
+| | 13 | cd4b | 0.10182 | 0.11680 | `[16 1e06cd4b 15 cba8ca5d 15]` |
+| 4a69 (`d159b597`) | 6 | ccd3 | 0.09714 | 0.09714 | F66's, rebuilt |
+| | 11 | cd2d | 0.09836 | 0.09836 | rebuilt |
+| | 0 | 4cd3 | 0.09847 | 0.10140 | `[16 ac034cd3 15 7159b597 15]` |
+| | 1 | 32d3 | 0.09851 | 0.09836 | `[16 bf0332d3 15 b159b597 15]` |
+| | 14 | 4cb3 | 0.09926 | never seen | `[16 b43c4cb3 15 ac59b597 15]` |
+| | 3 | 3335 | 0.09966 | 0.10180 | `[16 cff93335 15 ac59b597 15]` |
+
+- **No new record. The record's c0 is alone with 34d7.** Only 2ab3 and its
+  negation d54d end below 0.100. Every other descended c0 ends at 0.101-0.114.
+  F82's 3535 (0.09539) was pre-pass rank 16 and so was not descended; its
+  negation cacb ends at 0.10104.
+- **`[16 230332cb 15 c7a8ca5d 15]` = 0.09682975931880677**, the fourth best
+  16/15/15 mixer known (after 0.09424, 0.09539, 0.09600). It is the other sign
+  of F82's 32cb/35a3 core: F82 descended only c0 = cd35 and reached 0.09878.
+- **c1 4a69 has the deepest bench.** Six c0 words end below 0.100 against
+  b597, against three for 34d7 and 35a3 together. 4cd3, 4cb3 and 3335 are new
+  sub-0.100 cores. None comes within 0.0029 of the record.
+- **Sign pairs.** A word and its negation often both rank high (2ab3/d54d and
+  32cb/cd35 take pre-pass ranks 0 and 1), but their descended scores differ by
+  0.0018-0.0020. The sign of c0 matters about as much as F70 found for m1.
+- **33 of 48 descended cores get a new best** over every known spec for that
+  exact (c0, c1) pair, and 6 of them were never seen at all.
+- **The pre-pass ranks c0 loosely.** Spearman between pre-pass and descended
+  scores is +0.41 (34d7), +0.49 (35a3) and +0.45 (4a69). The pre-pass found all
+  4 known sub-0.100 c0 words for 4a69 within its top 12, but for 35a3 it put
+  b2cb and 4d35 (F81's 0.09920 core, other m1 sign) at ranks 72 and 75. With
+  m1 fixed at one word, a c0 whose best m1 high half is far from it scores badly
+  (3535 wants `a6ca34d7`, not `d1ca34d7`).
+- **One descent stalled:** 2ad3/34d7 never moved from its start (0.11389).
+- **Sub-0.10704 mixers: 2,761 new.** `collect_explored32.py`: 589,695 exact
+  specs (17,255 below 0.10704), up from 565,415 (14,494).
+
+**Takeaways.**
+- With these three c1 words, no other even8 c0 gets close to the record. Their
+  best c0 words are now settled up to the pre-pass cut.
+- The pre-pass is a weak filter. Before calling a c1 settled, descend deeper
+  (ranks 16-47), or run the pre-pass against 2-3 m1 high halves.
+- The swept m1 signs are only half the picture: cb29 (-34d7), +35a3 and +4a69
+  were not tried.
+- Limits: one m1 high half in the pre-pass; 16 descents per c1; one start each;
+  even8 c0 words only.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the

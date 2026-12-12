@@ -19,6 +19,7 @@ Usage (repository root):
   python analysis/byte2_search.py descend NAME M0 M1       # start spec [16 M0 15 M1 15]
   python analysis/byte2_search.py test [--n 6]             # F80 held-out test
   python analysis/byte2_search.py rank [--na 30] [--nb 12] [--spread 0 --deep 2000]  # F81/F82 core ranking (resumable)
+  python analysis/byte2_search.py c0sweep --m1 d1ca34d7 [--top 16]  # F83: all even8 c0 words vs one m1 (resumable)
 Output: results/byte2_search/NAME/ (scores.csv = every exact spec, steps.csv).
 """
 import csv, os, subprocess, sys, time
@@ -200,10 +201,55 @@ def write_rank(jobs):
             f.write(f"{i},{src},{name[:9]},{ref!r},{ss},{sb!r},{es},{b!r}\n")
 
 
+def c0_sweep():
+    """F83: every even8 c0 word (both signs, 256) against one fixed full m1 word.
+    prepass  m0 = t<<24 | b<<16 | c0 for all 256 byte-2 values b and the 4 top bytes
+             t = 0xc7 + 0x25*i (stage 1 of search_high at K=4, start at the record's top byte),
+             m1 fixed; a c0's prepass score is its best (1,024 exact specs per c0).
+    descend  the --top best c0 words by prepass, F80's full descent from the prepass-best spec.
+    Resumable (cached exact scores; finished descents are not rerun).
+    Writes results/byte2_search/c0sweep_<m1>/ (prepass/scores.csv, sweep.csv)."""
+    from core_gen import shape_words
+    m1 = int(sys.argv[sys.argv.index("--m1") + 1], 16)
+    top = int(sys.argv[sys.argv.index("--top") + 1]) if "--top" in sys.argv else 16
+    base = R / f"c0sweep_{m1:08x}"
+    score = Scorer(base / "prepass")
+    tops = [(0xC7 + STEP * i) & 255 for i in range(4)]
+    words = shape_words("even8")
+    best = {}
+    for i in range(0, len(words), 16):
+        t = time.time()
+        chunk = words[i:i + 16]
+        s = score([spec(t8 << 24 | b << 16 | c, m1) for c in chunk for b in range(256) for t8 in tops])
+        for c in chunk:
+            k = min((x for x in s if int(x.split()[1], 16) & 0xFFFF == c), key=s.get)
+            best[c] = (s[k], k)
+        print(f"prepass {i + len(chunk)}/{len(words)} [{time.time() - t:.0f}s]", flush=True)
+    order = sorted(words, key=lambda c: best[c][0])
+    rows = []
+    for r, c in enumerate(order):
+        e = None
+        if r < top:
+            m0 = int(best[c][1].split()[1], 16)
+            name = f"c0sweep_{m1:08x}/{c:04x}"
+            e = endpoint(name)
+            if e is None:
+                descend(name, m0, m1)
+                e = endpoint(name)
+        rows.append((r, c, best[c], e))
+        with open(base / "sweep.csv", "w", newline="\n") as f:
+            f.write("prepass_rank,c0,fold_c0,prepass_spec,prepass_bias,end_spec,end_bias\n")
+            for rr, cc, (pb, ps), ee in rows:
+                f.write(f"{rr},{cc:04x},{fold(cc):04x},{ps},{pb!r},"
+                        f"{ee[1]['spec'] if ee else ''},{ee[1]['bias'] if ee else ''}\n")
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "descend":
         descend(sys.argv[2], int(sys.argv[3], 16), int(sys.argv[4], 16))
     elif sys.argv[1] == "rank":
         rank_cores()
+    elif sys.argv[1] == "c0sweep":
+        c0_sweep()
     else:
         test()

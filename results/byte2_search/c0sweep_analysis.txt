@@ -1,0 +1,63 @@
+== m1 c7a8ca5d (c1 ca5d, folded 35a3)
+rank   c0  prepass  descent known(exact) known(fold)  end spec
+   0 32cb  0.10371  0.09683          nan     0.09878  [16 230332cb 15 c7a8ca5d 15] NEW-BEST-CORE
+   1 cd35  0.10437  0.09878      0.09878     0.09878  [16 72f8cd35 15 c7a8ca5d 15]
+   2 cccb  0.10851  0.10040      0.10040     0.10040  [16 faf8cccb 15 6ba8ca5d 15]
+  13 cd4b  0.11455  0.10182          nan     0.11680  [16 1e06cd4b 15 cba8ca5d 15] NEW-BEST-CORE
+   5 cacb  0.11020  0.10244          nan     0.11267  [16 16f8cacb 15 2f68ca5d 15] NEW-BEST-CORE
+   4 4acb  0.10989  0.10275      0.11953     0.11953  [16 99034acb 15 aea8ca5d 15] NEW-BEST-CORE
+   9 b533  0.11216  0.10305          nan         nan  [16 ac04b533 15 d3a8ca5d 15] NEW-BEST-CORE
+   7 b54b  0.11082  0.10352      0.12579     0.12579  [16 51c3b54b 15 b0a8ca5d 15] NEW-BEST-CORE
+  14 352d  0.11467  0.10368          nan     0.12028  [16 6803352d 15 d3a8ca5d 15] NEW-BEST-CORE
+  15 3535  0.11488  0.10426      0.11267     0.11267  [16 d8fc3535 15 cea8ca5d 15] NEW-BEST-CORE
+   6 3335  0.11044  0.10536      0.10331     0.10040  [16 9ef73335 15 13a8ca5d 15]
+  11 4acd  0.11420  0.10580          nan         nan  [16 60fb4acd 15 d3a8ca5d 15] NEW-BEST-CORE
+   8 b535  0.11186  0.10583      0.12223     0.11953  [16 e0c3b535 15 cea8ca5d 15] NEW-BEST-CORE
+   3 4ab5  0.10966  0.10649          nan     0.12579  [16 37bc4ab5 15 cfa8ca5d 15] NEW-BEST-CORE
+  12 354b  0.11449  0.10786          nan     0.11901  [16 13c1354b 15 2f58ca5d 15] NEW-BEST-CORE
+  10 cab3  0.11246  0.10801          nan         nan  [16 1bc4cab3 15 cea8ca5d 15] NEW-BEST-CORE
+Spearman(prepass, descent) over 16: +0.49
+prepass rank of c0 words whose folded core was known below 0.100: 32cb@0 (0.09878), cd35@1 (0.09878), b2cb@72 (0.09920), 4d35@75 (0.09920)
+
+== m1 d159b597 (c1 b597, folded 4a69)
+rank   c0  prepass  descent known(exact) known(fold)  end spec
+   6 ccd3  0.10534  0.09714      0.09714     0.09714  [16 d3fcccd3 15 d159b597 15]
+  11 cd2d  0.10716  0.09836      0.09836     0.09836  [16 00fccd2d 15 9159b597 15]
+   0 4cd3  0.10117  0.09847      0.10140     0.10140  [16 ac034cd3 15 7159b597 15] NEW-BEST-CORE
+   1 32d3  0.10288  0.09851      0.09851     0.09836  [16 bf0332d3 15 b159b597 15]
+  14 4cb3  0.10864  0.09926          nan         nan  [16 b43c4cb3 15 ac59b597 15] NEW-BEST-CORE
+   3 3335  0.10473  0.09966      0.10180     0.10180  [16 cff93335 15 ac59b597 15] NEW-BEST-CORE
+   7 b32d  0.10591  0.10087          nan     0.10140  [16 7004b32d 15 7159b597 15] NEW-BEST-CORE
+   2 332d  0.10360  0.10094      0.10094     0.09714  [16 1c03332d 15 d159b597 15]
+   9 ccd5  0.10667  0.10134      0.10134     0.10134  [16 6408ccd5 15 f159b597 15]
+  10 332b  0.10669  0.10206      0.11353     0.10134  [16 0ff7332b 15 f159b597 15]
+   4 cccb  0.10499  0.10209      0.10445     0.10180  [16 2406cccb 15 2c59b597 15]
+   5 4ccb  0.10533  0.10247          nan     0.11202  [16 ec114ccb 15 7459b597 15] NEW-BEST-CORE
+   8 cb2d  0.10630  0.10380          nan     0.13197  [16 d40ecb2d 15 3159b597 15] NEW-BEST-CORE
+  15 ccb3  0.10920  0.10490      0.10490     0.10490  [16 1404ccb3 15 e459b597 15]
+  12 4cd5  0.10770  0.10590      0.12166     0.12166  [16 f4034cd5 15 3159b597 15] NEW-BEST-CORE
+  13 3333  0.10840  0.10722      0.12206     0.12206  [16 54033333 15 b459b597 15] NEW-BEST-CORE
+Spearman(prepass, descent) over 16: +0.45
+prepass rank of c0 words whose folded core was known below 0.100: 32d3@1 (0.09836), 332d@2 (0.09714), ccd3@6 (0.09714), cd2d@11 (0.09836)
+
+== m1 d1ca34d7 (c1 34d7, folded 34d7)
+rank   c0  prepass  descent known(exact) known(fold)  end spec
+   0 2ab3  0.09424  0.09424      0.09424     0.09424  [16 c7032ab3 15 d1ca34d7 15]
+   1 d54d  0.10452  0.09600      0.09600     0.09424  [16 30fcd54d 15 d1ca34d7 15]
+  14 cacb  0.11412  0.10104      0.12203     0.09539  [16 1403cacb 15 a6ca34d7 15]
+   3 2acb  0.10889  0.10139      0.10968     0.10299  [16 93012acb 15 b1ca34d7 15] NEW-BEST-CORE
+   4 d535  0.11039  0.10228      0.11330     0.10299  [16 c3fcd535 15 d1ca34d7 15] NEW-BEST-CORE
+   9 4acb  0.11214  0.10339      0.12646     0.12646  [16 a0fd4acb 15 c6ca34d7 15] NEW-BEST-CORE
+   7 354b  0.11169  0.10354      0.10421     0.10375  [16 9303354b 15 56b634d7 15] NEW-BEST-CORE
+  13 cab3  0.11408  0.10490      0.10668     0.10668  [16 1480cab3 15 8eb634d7 15] NEW-BEST-CORE
+   2 2ab5  0.10879  0.10525      0.12572     0.11905  [16 c7012ab5 15 c14a34d7 15] NEW-BEST-CORE
+  11 2b53  0.11341  0.10580      0.12339     0.11826  [16 8de32b53 15 46ca34d7 15] NEW-BEST-CORE
+  10 3533  0.11329  0.10581          nan         nan  [16 82ff3533 15 b6ca34d7 15] NEW-BEST-CORE
+  15 d353  0.11413  0.10722          nan         nan  [16 843cd353 15 66ca34d7 15] NEW-BEST-CORE
+   5 d52b  0.11052  0.10744      0.11914     0.11253  [16 e6fcd52b 15 634a34d7 15] NEW-BEST-CORE
+   8 354d  0.11184  0.10796          nan     0.10668  [16 2103354d 15 a14a34d7 15]
+   6 2cd3  0.11141  0.10939          nan     0.11999  [16 d1032cd3 15 2ada34d7 15] NEW-BEST-CORE
+  12 2ad3  0.11389  0.11389      0.11580     0.11403  [16 ec032ad3 15 d1ca34d7 15] NEW-BEST-CORE
+Spearman(prepass, descent) over 16: +0.41
+prepass rank of c0 words whose folded core was known below 0.100: 2ab3@0 (0.09424), d54d@1 (0.09424), cacb@14 (0.09539), 3535@16 (0.09539)
+

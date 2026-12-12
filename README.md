@@ -11,7 +11,9 @@ Avalanche bias: **0.09423718413467064**
 beats F61's `[16 c7032ab3 15 2e35cb29 15]` = 0.09601662154314489 by 0.00178.
 The best low-correlation mixer is `[16 30fcd54d 15 d1ca34d7 15]` =
 **0.09600395938603984** at max |corr| 0.3336, only 0.00034 above the
-16/15/15 floor of 0.33328 (F70). By bias it is second, F61 third, then F66's
+16/15/15 floor of 0.33328 (F70). By bias the runners-up are F82's
+`[16 90ff3535 15 a6ca34d7 15]` = 0.09539213365447897, then the low-correlation
+mixer, F61, F83's `[16 230332cb 15 c7a8ca5d 15]` = 0.09682975931880677, F66's
 `[16 d3fcccd3 15 d159b597 15]` = 0.09714037910919636 and F65's
 `[16 bf0332d3 15 b159b597 15]` = 0.09850600728469938.)
 
