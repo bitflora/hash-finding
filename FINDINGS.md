@@ -4880,6 +4880,106 @@ the folded core before this sweep):
 - Limits: one m1 high half in the pre-pass; 16 descents per c1; one start each;
   even8 c0 words only.
 
+### F84. F83's c0 sweep over the other sign of each c1, and 34d7 descended to pre-pass rank 47: +35a3 gives `[16 a30332cb 15 385735a3 15]` = 0.09587, third best known; which c1 sign is better depends on the core (35a3 favours +, 34d7 and b597 the F83 sign); 34d7 has no fourth good c0 through rank 47; no new record (solid for the descended words: 3 x 256 pre-pass words, 80 descents, about 1.6 million exact specs)
+
+2026-12-12. `analysis/byte2_search.py c0sweep` as F83; results in
+`results/byte2_search/` (`c0sweep2.log`, `c0sweep_analysis.txt` (all six sweeps),
+`good.csv`, `c0sweep_<m1>/`). About 20 h.
+
+**Method.** F83's pre-pass and descent, run on:
+- **34d7 deeper:** pre-pass ranks 16-47 of the F83 `d1ca34d7` sweep (32 more
+  descents, 48 in all).
+- **The other sign of each c1,** m1 fixed at its best known full word, 256
+  pre-pass words and 16 descents each: `2e35cb29` (cb29 = -34d7, F61's),
+  `945735a3` (+35a3) and `2ea64a69` (+4a69 = -d159b597).
+
+**34d7 to rank 47.** 3535 (rank 16) descends from its pre-pass start to exactly
+F82's `[16 90ff3535 15 a6ca34d7 15]` = 0.09539. Ranks 17-47 give nothing below
+0.100: the best are 32cb 0.10048 (rank 19), b535 0.10057 (rank 25) and b54d
+0.10086 (rank 33). So with 34d7 exactly three c0 words end below 0.100: 2ab3,
+3535 and d54d.
+
+**Best descended c0 words for the new signs:**
+
+| m1 | pre-pass rank | c0 | descended | spec |
+|---|---:|---|---:|---|
+| +35a3 (`945735a3`) | 1 | 32cb | **0.09587** | `[16 a30332cb 15 385735a3 15]` |
+| | 3 | cd35 | 0.09816 | `[16 81fccd35 15 385735a3 15]` |
+| | 5 | b2cb | 0.09834 | `[16 6508b2cb 15 549735a3 15]` |
+| | 0 | cccb | 0.09906 | `[16 b5f8cccb 15 945735a3 15]` |
+| cb29 (`2e35cb29`) | 0 | 2ab3 | 0.09602 | F61's, rebuilt |
+| | 1 | d54d | 0.09979 | `[16 70fcd54d 15 2e35cb29 15]` |
+| | 7 | 3535 | 0.10009 | `[16 8f013535 15 5935cb29 15]` |
+| +4a69 (`2ea64a69`) | 1 | 3335 | 0.10105 | `[16 b3f93335 15 53a64a69 15]` |
+| | 3 | ccd3 | 0.10154 | `[16 cf00ccd3 15 4ea64a69 15]` |
+| | 0 | 32d3 | 0.10159 | `[16 bf0332d3 15 4ea64a69 15]` |
+
+- **`[16 a30332cb 15 385735a3 15]` = 0.09586902436619069** is the third best
+  16/15/15 mixer known, after the record (0.09424) and 3535/34d7 (0.09539), and
+  just ahead of the low-correlation record (0.09600). Its m1 `385735a3` is
+  exactly -`c7a8ca5d`, F83's m1 for this core. F83's best for 32cb was 0.09683.
+- **Which sign of c1 is better depends on the core** (same c0 descended with
+  both signs):
+
+| c1 pair | c0 words in both | second sign better | median change | best, F83 sign / this sign |
+|---|---:|---:|---:|---|
+| 34d7 / cb29 | 16 | 3 | +0.0018 | 0.09424 / 0.09602 |
+| ca5d / +35a3 | 7 | 4 | -0.0006 | 0.09683 / 0.09587 |
+| b597 / +4a69 | 14 | 0 | +0.0030 | 0.09714 / 0.10105 |
+
+  The sign F83 took (the one the races had found best) is right for 34d7 and
+  b597 and wrong for 35a3. The 35a3 races had reached both signs, but did not
+  polish +35a3.
+- **The good c0 words stay the same across signs.** For cb29 the top three are
+  the record's 2ab3, d54d and 3535, as for 34d7. For +35a3 the top four (32cb,
+  cd35, b2cb, cccb) are the same as F83's best ca5d words, plus b2cb, which
+  F83's ca5d pre-pass had put at rank 72.
+- **Pre-pass vs descent Spearman:** +0.23 (cb29), +0.69 (+35a3), +0.59
+  (+4a69), +0.46 (34d7 over 48). Still loose.
+- **Sub-0.10704 mixers: 3,239 new** (with F85's races, which add none).
+  `collect_explored32.py`: 622,770 exact specs (20,494 below 0.10704), up
+  from 589,695 (17,255).
+
+**Takeaways.**
+- Six c1 words (three cores, both signs) now have their c0 words swept. The
+  record's core is still alone below 0.0954. The best other cores are
+  3535/34d7 (0.09539) and 32cb/+35a3 (0.09587).
+- Race the other sign before calling a core settled: the sign of c1 can be
+  worth 0.001-0.005 either way, and races do not polish both.
+- Limits: as F83 (one m1 high half in the pre-pass, 16 descents per c1 except
+  34d7, one start each, even8 c0 only).
+
+### F85. 144 races from the 16 best descended endpoints all return their start unchanged: every exact descent endpoint below 0.0991 is also a race optimum, so races find no core move from there (solid: 16 endpoints x 9 seeds, all exact at the end)
+
+2026-12-12/13. `analysis/endpoint_races.py`; results in
+`results/endpoint_races_2026_12_12/` (per endpoint `s<seed>.{csv,log}`,
+`races.csv`) and `results/endpoint_races_2026_12_12.log`. About 30 min.
+
+**Method.** F80-F84's descents only move the high halves; races move every
+bit. The 16 best descended endpoints, one per exact (c0, c1) pair (0.09424 to
+0.09906), each got 9 `mixlab race --fix-shifts` runs from the endpoint: seeds
+1-6 at 96 neighbours per iteration (F74's settings) and seeds 7-9 at 256. A
+race neighbour flips 1-3 random bits (1 to 31) of one multiplier. Any winner on
+a new core below 0.105 would have been descended.
+
+**Results.**
+- **All 144 races return their start.** Each stops after 6 iterations with no
+  improvement, in about 11 s. Every candidate that reached the exact check was
+  worse. No new core, so nothing to descend.
+- **The descended endpoints are also race optima.** Over 9 seeds an endpoint
+  sees about 8,000 neighbour draws: enough to cover all 62 single-bit flips
+  many times over and most (about 90%) of the 930 two-flip moves within one
+  word.
+  None improves. That includes F84's 32cb/+35a3 and F82's 3535/34d7, whose
+  high halves no race had seen before.
+
+**Takeaways.**
+- From the best known points, the race neighbourhood holds no better core.
+  New cores have to come from farther away: races from generated or distant
+  starts (F73/F74), or wider core sweeps (F83/F84), each followed by a descent.
+- Limits: 1-3 bit flips within one word only; moves that change both words at
+  once, or more bits, are not sampled.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
