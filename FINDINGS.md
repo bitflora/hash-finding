@@ -5040,6 +5040,50 @@ F80 to three rounds, from the seven best three-round basins.
 - Limits: one descent per variant; high halves only, each multiplier
   separately; 2% cut on variants.
 
+### F87. Three rounds: ILS with sign kicks finds nothing below its four starts; a sign kick mostly lands on one of the start's few sign twins, so it cycles between known points (exact; 600 ILS iterations, one seed per start)
+
+2026-12-13. `analysis/triple32_descent.py ils --kick signmixed`, queue
+`analysis/queue_triple32_sign.sh`; results in
+`results/triple32_memetic/descent/ils12_sign_*/` and
+`results/triple32_memetic/descent_queue12.log` (paused once and resumed; the
+resumed runs replayed from cached scores). About 3.5 h of compute.
+
+**Method.** F86 suggested adding sign escapes to F50's ILS. The new `sign`
+kick negates m0, m2 or both (never m1, which costs 10-15%), then flips 0-2
+random bits; `signmixed` picks a sign kick or F50's 3-6 bit flip kick with
+equal odds. Each kick is followed by F50's bit-flip/shift descent and accepted
+if no worse. There were 150 iterations from each of four starts: the record
+and the three basins F86 improved.
+
+**Results.**
+
+| Start | Best end other than start | Ends below `triple32` | Median end: sign / bits kicks |
+|---|---|---:|---|
+| record `[17 88bb3153 13 238e8679 17 7da6b66b 17]` 0.019134 | `[17 7744cead 13 238e8679 17 7da6b66b 17]` 0.019380 | 124 | 0.02016 / 0.02071 |
+| `[18 1daac69b 10 404c9af9 15 0edd44d9 15]` 0.019414 | `[18 1daac69b 10 404c9af9 15 f122bb27 15]` 0.019489 | 120 | 0.01955 / 0.02077 |
+| `[16 914ccd2d 13 23ce8271 17 9e9b4995 17]` 0.019442 | none | 112 | 0.02002 / 0.02077 |
+| `[17 2ad915a3 13 32ef5ecd 17 8588b32d 17]` 0.019796 | none | 97 | 0.02012 / 0.02088 |
+
+- **No start improved.** Every best end is the start itself, or an F86 point
+  that is a sign twin of it.
+- **Sign kicks cycle.** Their ends are better than bit-kick ends (median
+  0.0196-0.0202 against 0.0207-0.0209), but they mostly land on a sign twin
+  of the start: the most common sign-kick end of each run is a known point
+  (15 to 17 times per run). For the record the commonest is
+  `[17 7744cead 13 238e8679 17 82594995 17]` (both outer words negated),
+  0.019914.
+- The round added 146,365 exact scores. The descent runs now hold 1,379,842
+  distinct exact scores, 29,228 below `triple32`.
+
+**Takeaways.**
+- Sign escapes are a one-shot move: F86 got their whole gain. In ILS they
+  only revisit the same few twins.
+- Around these four basins the three-round search looks exhausted under every
+  move type tried so far (bit flips, arithmetic, windows, shifts, high halves,
+  signs). New three-round gains would need a new basin, which F50's random
+  restarts reached only at about 0.0201.
+- Limits: one seed per start; kicks never negate m1.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the

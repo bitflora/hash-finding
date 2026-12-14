@@ -21,7 +21,9 @@ A step flips one of bits 1-31 of a multiplier or moves one shift by one
 k = 1..31, which changes a run of bits when the carry propagates.
 ILS kicks (`--kick`): `bits` (random bit flips), `arith` (random m +- 2^k),
 `window` (randomise a contiguous 4-8 bit window of a multiplier), `shift`
-(move one or two shifts by 1 or 2), or `mixed` (one of those at random).
+(move one or two shifts by 1 or 2), or `mixed` (one of those at random);
+`sign` negates m0, m2 or both, then flips 0-2 random bits (F86), and
+`signmixed` picks `sign` or `bits` at random.
 Descent scores shuffled neighbours in chunks and moves to the best improving
 neighbour of the first chunk that has one; it stops when all neighbours are
 no better. All exact scores go to RUN/exact.csv (resumable) and every
@@ -185,6 +187,10 @@ def restarts(args, score, log):
 
 
 def kick(c, kind, k, rng):
+    if kind == "sign":
+        # F86: negate m0, m2 or both (negating m1 costs 10-15%), then k bit flips
+        c = negate(c, rng.choice((1, 4, 5)))
+        kind = "bits"
     for _ in range(k):
         if kind == "shift":
             while True:
@@ -227,7 +233,11 @@ def ils(args, score, log):
     inc_b = score([inc])[inc]
     for it in range(args.iters):
         kind = rng.choice(["bits", "arith", "window", "shift"]) if args.kick == "mixed" else args.kick
-        if kind == "window":
+        if args.kick == "signmixed":
+            kind = rng.choice(["sign", "bits"])
+        if kind == "sign":
+            k = rng.choice((0, 1, 2))
+        elif kind == "window":
             k = rng.choice((1, 2))
         elif kind == "shift":
             k = rng.choice((1, 2))
@@ -447,7 +457,7 @@ def main():
     i.add_argument("--kick-max", type=int, default=6)
     i.add_argument("--seed", type=int, default=1)
     i.add_argument("--fix-shifts", action="store_true")
-    i.add_argument("--kick", choices=["bits", "arith", "window", "shift", "mixed"], default="bits")
+    i.add_argument("--kick", choices=["bits", "arith", "window", "shift", "mixed", "sign", "signmixed"], default="bits")
     i.add_argument("--moves", choices=["xor", "arith"], default="xor")
     pr = sub.add_parser("probe")
     pr.add_argument("--start", default=RECORD)
