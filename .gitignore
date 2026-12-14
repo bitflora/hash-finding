@@ -69,3 +69,6 @@ results/generated_cores_2026_12_07/*/followup_*/**/step*_k[0-9].race.txt
 results/core_class_exhaust/chunks/
 results/core_class_exhaust/pairs.csv
 results/m1_high_scan/*/scan.csv
+# F86: committed as .csv.zst; the plain copies are local caches for triple32_descent.py
+results/triple32_memetic/descent/high11/exact.csv
+results/triple32_memetic/descent/high11/highscan_m*.csv

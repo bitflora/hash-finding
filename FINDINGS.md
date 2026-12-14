@@ -4980,6 +4980,66 @@ a new core below 0.105 would have been descended.
 - Limits: 1-3 bit flips within one word only; moves that change both words at
   once, or more bits, are not sampled.
 
+### F86. Three rounds: F80's high-half search and F70's sign escape leave the record `[17 88bb3153 13 238e8679 17 7da6b66b 17]` = 0.019134 unchanged, and it is the exact optimum over each multiplier's 65,536 high halves; sign escapes move two other basins to 0.019414 and 0.019442, now second and third best (solid: 3 x 65,536 exact scans, 18 exact descents)
+
+2026-12-13. `analysis/triple32_descent.py` modes `high` and `highscan`, queue
+`analysis/queue_triple32_high.sh`; results in
+`results/triple32_memetic/descent/high11/` (`exact.csv.zst`, `high_steps.csv`,
+`descents.csv`, `highscan_m{0,1,2}.csv.zst`) and
+`results/triple32_memetic/descent_queue11.log`. About 5.3 h at 0.053 s per
+exact three-round score.
+
+**Method.** Round eleven of F50 applies the 2-round tools of F70, F77/F78 and
+F80 to three rounds, from the seven best three-round basins.
+- *Sign variants.* Negate any subset of the three multipliers (7 variants per
+  basin). Every variant within 2% of its start is descended.
+- *Descent.* Alternate F50's bit-flip/shift descent with F80's byte-2-first
+  search of each multiplier's high half (bits 16-23 at 8 top bytes, then all
+  top bytes for the 4 best byte-2 values; about 3,000 exact specs per
+  multiplier), until a full pass moves nothing.
+- *Full scans.* All 65,536 high halves of each of the record's three
+  multipliers, the others fixed.
+
+**Results.**
+- **Negating the middle multiplier always costs 10-15%; the outer two are
+  near-symmetries.** Over the seven basins, negating m0, m2 or both changes
+  bias by -0.6% to +4.9%, while any variant that negates m1 costs +9.9% to
+  +15.2%. F12's 2-round near-symmetry holds only for the outer words here.
+- **The record holds.** Its descent and its m0-negated descent (0.019380)
+  move nothing. In each full scan the record's own high half is rank 0 of
+  65,536, and the byte-2-first search ends there too. Runners-up: m0
+  `48bb3153` 0.019499, m1 `32968679` 0.020024, m2 `3da6b66b` 0.019362. So the
+  record is an exact coordinate-wise optimum over all 48 high bits, as F77/F78
+  found for the 2-round record, and F80's search reaches the scan optimum in
+  3 of 3 three-round scans.
+- **Sign escapes improve three other basins; high-half search alone barely
+  moves anything.** Without a sign change, the only gain was 0.020059 ->
+  0.020035 (`c236395b` -> `d156395b`). With one:
+
+| Basin start | Variant | End | Change |
+|---|---|---|---:|
+| `[18 1daac69b 10 404c9af9 15 f122bb27 15]` 0.019489 | -m2 | `[18 1daac69b 10 404c9af9 15 0edd44d9 15]` **0.0194140** | -0.39% |
+| `[16 eeb332d3 13 23ce8271 17 4ae4b66b 17]` 0.019766 | -m0, -m2 | `[16 914ccd2d 13 23ce8271 17 9e9b4995 17]` **0.0194416** | -1.64% |
+| `[17 5526ea5d 13 32ef5ecd 17 7a774cd3 17]` 0.020117 | -m0, -m2 | `[17 2ad915a3 13 32ef5ecd 17 8588b32d 17]` 0.0197957 | -1.60% |
+
+  The first is the bare negation: its descent moves nothing. In the other two
+  the first step after the negation flips bit 31 of the negated m0 (as in
+  F14's 2-round escape), and in the second F80's search then moves m2's high
+  half (`b51b` -> `9e9b`). These are now the second- and third-best basins
+  found, 1.5% and 1.6% above the record (ignoring the record's own one-step
+  neighbours).
+- The round added 359,657 exact scores, 8,927 below `triple32`. The descent
+  runs now hold 1,233,477 distinct exact scores, 25,866 below `triple32`.
+
+**Takeaways.**
+- The record's high bits are settled; any gain there needs low-bit or shift
+  changes, which F50's rounds five to ten already searched around it.
+- Sign escapes are cheap (7 scores) and moved two of six other basins by about
+  1.6%, so they belong in the three-round ILS kick set. F50's ILS never tried
+  them.
+- Limits: one descent per variant; high halves only, each multiplier
+  separately; 2% cut on variants.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the

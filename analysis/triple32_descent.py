@@ -12,6 +12,9 @@ Modes:
   windows    score every setting of each W-bit window of each multiplier,
              then descend the best few
   probe      one descent from START with the chosen move set
+  high       F80's byte-2-first high-half search per multiplier, alternated
+             with bit-flip descent, from START and its sign variants (F70)
+  highscan   all 65,536 high halves of one multiplier of START (F77/F78)
 
 A step flips one of bits 1-31 of a multiplier or moves one shift by one
 (`--moves xor`, the default). `--moves arith` also allows m +- 2^k for
@@ -30,6 +33,7 @@ import csv
 import random
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -295,6 +299,104 @@ def windows(args, score, log):
         log("windows", label, c, s[c], end, eb, steps)
 
 
+K_TOPS, T_BYTE2, STEP = 8, 4, 0x25
+
+
+def search_high(score, c, i):
+    """F80's byte-2-first search of multiplier i's high half (bits 16-31), the
+    rest of c fixed: all 256 byte-2 values at 8 top bytes t0 + 0x25*k, then all
+    256 top bytes for the 4 best byte-2 values. About 3,000 exact specs."""
+    low, t0 = c[i] & 0xFFFF, c[i] >> 24
+    mk = lambda h: replace(c, i, h << 16 | low)
+    tops = [(t0 + STEP * k) & 255 for k in range(K_TOPS)]
+    s1 = score([mk(t << 8 | b) for b in range(256) for t in tops])
+    best_b = sorted(range(256), key=lambda b: min(s1[mk(t << 8 | b)] for t in tops))[:T_BYTE2]
+    s2 = score([mk(t << 8 | b) for b in best_b for t in range(256)] + [c])
+    end = min(s2, key=s2.get)
+    return end, s2[end]
+
+
+def high_descent(score, start, rng, log_steps):
+    """Alternate a bit-flip/shift descent with byte-2-first searches of each
+    multiplier's high half until a full pass moves nothing."""
+    cur = start
+    b = score([cur])[cur]
+    log_steps("start", cur, b)
+    while True:
+        moved = False
+        nxt, nb, steps = descend(score, cur, rng)
+        if nb < b:
+            cur, b, moved = nxt, nb, True
+        log_steps(f"flips({steps})", cur, b)
+        for i in reversed(MULTIPLIERS):
+            nxt, nb = search_high(score, cur, i)
+            if nb < b:
+                cur, b, moved = nxt, nb, True
+            log_steps(f"high m{MULTIPLIERS.index(i)}", cur, b)
+        if not moved:
+            return cur, b
+
+
+def negate(c, mask):
+    for k, i in enumerate(MULTIPLIERS):
+        if mask >> k & 1:
+            c = replace(c, i, -c[i] & 0xFFFFFFFF)
+    return c
+
+
+def high(args, score, log):
+    """High-half descent from START and from its sign variants (negating any
+    subset of the multipliers, the F70 escape) within --within of START."""
+    center = parse(args.start)
+    variants = {mask: negate(center, mask) for mask in range(8)}
+    s = score(list(variants.values()))
+    b0 = s[center]
+    jobs = [(m, c) for m, c in variants.items() if m == 0 or s[c] <= b0 * (1 + args.within)]
+    print(f"{fmt(center)} {b0:.8f}: sign variants " +
+          " ".join(f"{m}:{s[c] / b0 - 1:+.3%}" for m, c in variants.items() if m) +
+          f"; descending masks {[m for m, _ in jobs]}", flush=True)
+    done = done_labels(log, "high")
+    rng = random.Random(args.seed)
+    for mask, c in jobs:
+        label = f"{fmt(center)}^neg{mask}"
+        if label in done:
+            continue
+        t = time.time()
+        steps_path = score.run / "high_steps.csv"
+        fresh = not steps_path.exists()
+        with steps_path.open("a", newline="") as stream:
+            w = csv.writer(stream)
+            if fresh:
+                w.writerow(("label", "step", "spec", "bias"))
+
+            def log_steps(step, cand, bias):
+                w.writerow((label, step, fmt(cand), bias))
+                stream.flush()
+                print(f"  {label} {step}: {fmt(cand)} {bias:.8f} [{time.time() - t:.0f}s]", flush=True)
+
+            end, eb = high_descent(score, c, rng, log_steps)
+        log("high", label, c, s[c], end, eb, 0)
+
+
+def highscan(args, score, log):
+    """Every 16-bit high half of one multiplier of START (65,536 exact specs),
+    the rest fixed: the F77/F78 check, and ground truth for search_high."""
+    center = parse(args.start)
+    i = MULTIPLIERS[args.index]
+    hood = [replace(center, i, h << 16 | (center[i] & 0xFFFF)) for h in range(1 << 16)]
+    s = score(hood)
+    ranked = sorted(hood, key=s.get)
+    with (score.run / f"highscan_m{args.index}.csv").open("w", newline="") as stream:
+        w = csv.writer(stream)
+        w.writerow(("rank", "spec", "bias"))
+        for r, c in enumerate(ranked):
+            w.writerow((r, fmt(c), s[c]))
+    heur, hb = search_high(score, center, i)
+    rank = ranked.index(heur)
+    print(f"m{args.index}: centre rank {ranked.index(center)} ({s[center]:.8f}); best {fmt(ranked[0])} "
+          f"{s[ranked[0]]:.8f}; byte-2-first search ends at rank {rank} ({hb:.8f})", flush=True)
+
+
 def schedules(args, score, log):
     lo, hi = (int(x) for x in args.range.split(".."))
     donors = [parse(s) for s in args.donors]
@@ -366,6 +468,13 @@ def main():
     s.add_argument("--donors", nargs="+", default=[RECORD])
     s.add_argument("--top", type=int, default=20)
     s.add_argument("--seed", type=int, default=1)
+    hi = sub.add_parser("high")
+    hi.add_argument("--start", default=RECORD)
+    hi.add_argument("--within", type=float, default=0.02)
+    hi.add_argument("--seed", type=int, default=1)
+    hs = sub.add_parser("highscan")
+    hs.add_argument("--start", default=RECORD)
+    hs.add_argument("--index", type=int, choices=[0, 1, 2], required=True)
     args = p.parse_args()
     args.run.mkdir(parents=True, exist_ok=True)
     # One writer per run directory: two concurrent copies interleave exact.csv.
@@ -385,7 +494,8 @@ def run(args):
     print(f"cache: {score.prior} prior exact scores, {score.new} from this run", flush=True)
     log = Log(args.run)
     try:
-        {"restarts": restarts, "ils": ils, "radius2": radius2, "schedules": schedules, "windows": windows, "probe": probe}[args.mode](args, score, log)
+        {"restarts": restarts, "ils": ils, "radius2": radius2, "schedules": schedules, "windows": windows, "probe": probe,
+         "high": high, "highscan": highscan}[args.mode](args, score, log)
     finally:
         score.close()
     print(f"done; {score.new} exact scores in this run", flush=True)

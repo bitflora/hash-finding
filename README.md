@@ -56,7 +56,10 @@ F66's d3fc is below both at lower bias.)
 
 Avalanche bias: **0.019134091125396723**
 
-(FINDINGS F50; [campaign results](results/triple32_memetic/README.md))
+(FINDINGS F50; [campaign results](results/triple32_memetic/README.md). F86: an exact
+coordinate-wise optimum over each multiplier's 65,536 high halves. Next best basins:
+`[18 1daac69b 10 404c9af9 15 0edd44d9 15]` = 0.019413959491382860 and
+`[16 914ccd2d 13 23ce8271 17 9e9b4995 17]` = 0.019441614464832592.)
 
 
 ## Current best two-round 64-bit hash
