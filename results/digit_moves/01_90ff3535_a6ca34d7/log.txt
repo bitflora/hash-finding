@@ -1,0 +1,5 @@
+01_90ff3535_a6ca34d7: start [16 90ff3535 15 a6ca34d7 15] 0.09539213365447897
+  single: 817 moves, best [16 90ff3535 15 26ca34d7 15] 0.095660 (m1 +2^31) [36s]
+  pairs: 10816 candidates
+  pairs: none better [487s]
+01_90ff3535_a6ca34d7: end [16 90ff3535 15 a6ca34d7 15] 0.09539213365447897 (start 0.09539213365447897, 11634 scored here)

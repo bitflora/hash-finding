@@ -1,0 +1,9 @@
+21_70fcd54d_2e35cb29: start [16 70fcd54d 15 2e35cb29 15] 0.09978729281680353
+  single: 813 moves, best [16 70fcd54d 15 d1ca34d7 15] 0.098351 (m1 cmphi1) [40s]
+  -> [16 70fcd54d 15 d1ca34d7 15] 0.09835058292649848  (m1 cmphi1)
+  single: 813 moves, best [16 30fcd54d 15 d1ca34d7 15] 0.096004 (m0 -2^30) [39s]
+  -> [16 30fcd54d 15 d1ca34d7 15] 0.09600395938603984  (m0 -2^30)
+  single: 813 moves, best [16 30fcd54d 15 51ca34d7 15] 0.096494 (m1 neghi29) [38s]
+  pairs: 10920 candidates
+  pairs: none better [558s]
+21_70fcd54d_2e35cb29: end [16 30fcd54d 15 d1ca34d7 15] 0.09600395938603984 (start 0.09978729281680353, 13161 scored here)

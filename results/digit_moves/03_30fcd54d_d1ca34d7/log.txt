@@ -1,0 +1,5 @@
+03_30fcd54d_d1ca34d7: start [16 30fcd54d 15 d1ca34d7 15] 0.09600395938603984
+  single: 813 moves, best [16 30fcd54d 15 51ca34d7 15] 0.096494 (m1 neghi29) [36s]
+  pairs: 10920 candidates
+  pairs: none better [491s]
+03_30fcd54d_d1ca34d7: end [16 30fcd54d 15 d1ca34d7 15] 0.09600395938603984 (start 0.09600395938603984, 11734 scored here)

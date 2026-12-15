@@ -1,0 +1,5 @@
+23_87c0cab5_62b9ad19: start [16 87c0cab5 15 62b9ad19 15] 0.10017823874581408
+  single: 804 moves, best [16 87c0cab5 15 e2b9ad19 15] 0.100234 (m1 neghi30) [40s]
+  pairs: 10197 candidates
+  pairs: none better [524s]
+23_87c0cab5_62b9ad19: end [16 87c0cab5 15 62b9ad19 15] 0.10017823874581408 (start 0.10017823874581408, 11002 scored here)

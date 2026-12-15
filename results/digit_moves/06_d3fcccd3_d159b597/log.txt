@@ -1,0 +1,5 @@
+06_d3fcccd3_d159b597: start [16 d3fcccd3 15 d159b597 15] 0.09714037910919636
+  single: 841 moves, best [16 d3fcccd3 15 5159b597 15] 0.097710 (m1 neghi29) [38s]
+  pairs: 11235 candidates
+  pairs: none better [506s]
+06_d3fcccd3_d159b597: end [16 d3fcccd3 15 d159b597 15] 0.09714037910919636 (start 0.09714037910919636, 12077 scored here)

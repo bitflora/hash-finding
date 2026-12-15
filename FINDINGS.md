@@ -5084,6 +5084,63 @@ and the three basins F86 improved.
   restarts reached only at about 0.0201.
 - Limits: one seed per start; kicks never negate m1.
 
+### F88. Signed-digit moves from the 30 best endpoints: no new record and no new basin; every start that moves reaches a better known point by a sign flip (exact; 30 deterministic descents, about 303,000 distinct exact specs)
+
+2026-12-15. `analysis/digit_moves.py batch --n 30`; results in
+`results/digit_moves/` (`batch.csv`, `good.csv` = every sub-0.10704 spec,
+per start `log.txt`, `result.csv`, `scores.csv.zst`, `polish_*/`). About 5 h.
+
+**Why.** Races and high-half descents move multipliers by XOR bit flips
+(F85: 1-3 flips in one word). Good multipliers are described by their signed
+digits (F71/F72/F79), and the one large move that paid off, negation
+(F70/F86), is a single signed-digit operation. So: search with moves that are
+small in signed-digit terms, many of them far apart in bits.
+
+**Method.** Moves on one odd word m: `m +- 2^k` (every one-digit change:
+moving a NAF digit one place, flipping its sign, inserting or deleting one),
+moving one NAF digit to any other position, negating the digits above k
+(`2(m mod 2^k) - m`), negating the digits below k, and
+complementing bits k..31 (k = 1 is -m). About 400 moves per word. Each start: best-improvement
+descent over all single-word moves of both words (~810 specs), then the
+cross-word pairs of the cheap moves (~10,600 specs, one move on each word at
+once, which F85 never sampled), then F80's byte-2-first polish of both high
+halves; any improvement restarts the loop. Starts: the 30 best descended
+endpoints (one per exact core, 0.09424-0.10072).
+
+**Results.**
+- **The record holds** against all 11,419 neighbours. Its closest is
+  `[16 c7032ab3 15 51ca34d7 15]` = 0.094854 (negate m1's digits above bit 29).
+- **24 of 30 starts never move.** No cross-word pair move improved any start
+  (33 pair stages, all empty).
+- **The 6 that move all reach a known better point through a sign flip**
+  (every one by `m1 cmphi1`, which is exactly m1 -> -m1, then at most one
+  `+-2^k` step on m0 or a polish):
+
+  | start | bias | end | bias |
+  |---|---:|---|---:|
+  | `[16 c7032ab3 15 2e35cb29 15]` (F61) | 0.09602 | record | 0.09424 |
+  | `[16 230332cb 15 c7a8ca5d 15]` (F83) | 0.09683 | `[16 a30332cb 15 385735a3 15]` | 0.09587 |
+  | `[16 72f8cd35 15 c7a8ca5d 15]` | 0.09878 | `[16 81fccd35 15 385735a3 15]` | 0.09816 |
+  | `[16 6508b2cb 15 ab68ca5d 15]` | 0.09920 | `[16 6508b2cb 15 549735a3 15]` | 0.09834 |
+  | `[16 70fcd54d 15 2e35cb29 15]` | 0.09979 | `[16 30fcd54d 15 d1ca34d7 15]` | 0.09600 |
+  | `[16 8f013535 15 5935cb29 15]` | 0.10009 | `[16 90ff3535 15 a6ca34d7 15]` | 0.09539 |
+
+  So 6 of the 30 "best endpoints" were sign twins of better ones: the endpoint
+  list double counts basins, and there are about 24 distinct ones.
+- 1,954 sub-0.10704 mixers not previously in `explored32` (7,841 in
+  `good.csv`), all near known endpoints.
+
+**Takeaways.**
+- Around the best basins, signed-digit moves (single and paired across both
+  words) find nothing beyond the sign twins that F70/F84/F86 already used.
+  With F44, F77/F78, F85 and F87, the known 16/15/15 basins look exhausted
+  under every local move type tried (bit flips, high halves, signs, signed
+  digits, cross-word pairs).
+- A cheap sign-twin check (negate / complement each word) should be run on
+  every new endpoint before counting it as a basin.
+- Limits: deterministic descent, radius 1 per word plus one cross-word pair of
+  cheap moves; digit relocations were not paired.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the

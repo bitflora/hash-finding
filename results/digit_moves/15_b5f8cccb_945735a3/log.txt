@@ -1,0 +1,5 @@
+15_b5f8cccb_945735a3: start [16 b5f8cccb 15 945735a3 15] 0.09905787783506818
+  single: 835 moves, best [16 b5f8cccb 15 d45735a3 15] 0.100093 (m1 +2^30) [37s]
+  pairs: 10812 candidates
+  pairs: none better [488s]
+15_b5f8cccb_945735a3: end [16 b5f8cccb 15 945735a3 15] 0.09905787783506818 (start 0.09905787783506818, 11648 scored here)

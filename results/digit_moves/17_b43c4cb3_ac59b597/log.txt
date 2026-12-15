@@ -1,0 +1,5 @@
+17_b43c4cb3_ac59b597: start [16 b43c4cb3 15 ac59b597 15] 0.09925525243198689
+  single: 841 moves, best [16 f43c4cb3 15 ac59b597 15] 0.099714 (m0 +2^30) [38s]
+  pairs: 10815 candidates
+  pairs: none better [486s]
+17_b43c4cb3_ac59b597: end [16 b43c4cb3 15 ac59b597 15] 0.09925525243198689 (start 0.09925525243198689, 11657 scored here)

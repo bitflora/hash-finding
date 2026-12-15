@@ -1,0 +1,5 @@
+26_3b0332cb_4aca34d7: start [16 3b0332cb 15 4aca34d7 15] 0.10047621822348626
+  single: 829 moves, best [16 3b0332cb 15 8aca34d7 15] 0.100706 (m1 +2^30) [50s]
+  pairs: 10712 candidates
+  pairs: none better [691s]
+26_3b0332cb_4aca34d7: end [16 3b0332cb 15 4aca34d7 15] 0.10047621822348626 (start 0.10047621822348626, 11542 scored here)

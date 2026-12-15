@@ -1,0 +1,5 @@
+18_cff93335_ac59b597: start [16 cff93335 15 ac59b597 15] 0.09966370009477221
+  single: 823 moves, best [16 cff93335 15 2c59b597 15] 0.099711 (m1 +2^31) [37s]
+  pairs: 11235 candidates
+  pairs: none better [511s]
+18_cff93335_ac59b597: end [16 cff93335 15 ac59b597 15] 0.09966370009477221 (start 0.09966370009477221, 12059 scored here)

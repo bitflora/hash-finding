@@ -1,0 +1,11 @@
+22_8f013535_5935cb29: start [16 8f013535 15 5935cb29 15] 0.10008670607232059
+  single: 810 moves, best [16 8f013535 15 a6ca34d7 15] 0.099528 (m1 cmphi1) [40s]
+  -> [16 8f013535 15 a6ca34d7 15] 0.09952834957992061  (m1 cmphi1)
+  single: 811 moves, best [16 0f013535 15 a6ca34d7 15] 0.099913 (m0 +2^31) [39s]
+  pairs: 10296 candidates
+  pairs: none better [526s]
+  polish -> [16 90ff3535 15 a6ca34d7 15] 0.09539213365447897
+  single: 817 moves, best [16 90ff3535 15 26ca34d7 15] 0.095660 (m1 +2^31) [40s]
+  pairs: 10816 candidates
+  pairs: none better [533s]
+22_8f013535_5935cb29: end [16 90ff3535 15 a6ca34d7 15] 0.09539213365447897 (start 0.10008670607232059, 22878 scored here)

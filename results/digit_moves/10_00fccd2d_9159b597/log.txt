@@ -1,0 +1,5 @@
+10_00fccd2d_9159b597: start [16 00fccd2d 15 9159b597 15] 0.09836273029283647
+  single: 779 moves, best [16 00fccd2d 15 d159b597 15] 0.098845 (m1 +2^30) [35s]
+  pairs: 9991 candidates
+  pairs: none better [449s]
+10_00fccd2d_9159b597: end [16 00fccd2d 15 9159b597 15] 0.09836273029283647 (start 0.09836273029283647, 10771 scored here)

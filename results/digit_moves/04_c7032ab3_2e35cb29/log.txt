@@ -1,0 +1,7 @@
+04_c7032ab3_2e35cb29: start [16 c7032ab3 15 2e35cb29 15] 0.09601662154314489
+  single: 810 moves, best [16 c7032ab3 15 d1ca34d7 15] 0.094237 (m1 cmphi1) [36s]
+  -> [16 c7032ab3 15 d1ca34d7 15] 0.09423718413467064  (m1 cmphi1)
+  single: 810 moves, best [16 c7032ab3 15 51ca34d7 15] 0.094854 (m1 neghi29) [35s]
+  pairs: 10608 candidates
+  pairs: none better [472s]
+04_c7032ab3_2e35cb29: end [16 c7032ab3 15 d1ca34d7 15] 0.09423718413467064 (start 0.09601662154314489, 12094 scored here)

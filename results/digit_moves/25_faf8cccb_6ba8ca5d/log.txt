@@ -1,0 +1,5 @@
+25_faf8cccb_6ba8ca5d: start [16 faf8cccb 15 6ba8ca5d 15] 0.10039681440146804
+  single: 811 moves, best [16 3af8cccb 15 6ba8ca5d 15] 0.100854 (m0 neghi29) [52s]
+  pairs: 10816 candidates
+  pairs: none better [689s]
+25_faf8cccb_6ba8ca5d: end [16 faf8cccb 15 6ba8ca5d 15] 0.10039681440146804 (start 0.10039681440146804, 11628 scored here)

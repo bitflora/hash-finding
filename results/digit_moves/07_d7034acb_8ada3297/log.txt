@@ -1,0 +1,5 @@
+07_d7034acb_8ada3297: start [16 d7034acb 15 8ada3297 15] 0.09784581455542282
+  single: 831 moves, best [16 d7034acb 15 bada3297 15] 0.098222 (m1 reloc28>30) [37s]
+  pairs: 10403 candidates
+  pairs: none better [468s]
+07_d7034acb_8ada3297: end [16 d7034acb 15 8ada3297 15] 0.09784581455542282 (start 0.09784581455542282, 11235 scored here)

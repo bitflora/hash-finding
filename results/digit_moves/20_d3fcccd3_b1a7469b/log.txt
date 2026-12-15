@@ -1,0 +1,5 @@
+20_d3fcccd3_b1a7469b: start [16 d3fcccd3 15 b1a7469b 15] 0.09974407155167865
+  single: 833 moves, best [16 13fcccd3 15 b1a7469b 15] 0.099820 (m0 +2^30) [41s]
+  pairs: 11128 candidates
+  pairs: none better [573s]
+20_d3fcccd3_b1a7469b: end [16 d3fcccd3 15 b1a7469b 15] 0.09974407155167865 (start 0.09974407155167865, 11962 scored here)

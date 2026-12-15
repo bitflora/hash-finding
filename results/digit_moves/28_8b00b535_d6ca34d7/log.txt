@@ -1,0 +1,5 @@
+28_8b00b535_d6ca34d7: start [16 8b00b535 15 d6ca34d7 15] 0.10057451695291099
+  single: 806 moves, best [16 8700b535 15 d6ca34d7 15] 0.101465 (m0 -2^26) [49s]
+  pairs: 10290 candidates
+  pairs: none better [661s]
+28_8b00b535_d6ca34d7: end [16 8b00b535 15 d6ca34d7 15] 0.10057451695291099 (start 0.10057451695291099, 11097 scored here)

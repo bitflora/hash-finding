@@ -1,0 +1,11 @@
+14_72f8cd35_c7a8ca5d: start [16 72f8cd35 15 c7a8ca5d 15] 0.09877952083868217
+  single: 830 moves, best [16 72f8cd35 15 385735a3 15] 0.098584 (m1 cmphi1) [37s]
+  -> [16 72f8cd35 15 385735a3 15] 0.09858381234203813  (m1 cmphi1)
+  single: 830 moves, best [16 72f8cd35 15 b85735a3 15] 0.098619 (m1 +2^31) [36s]
+  pairs: 10816 candidates
+  pairs: none better [482s]
+  polish -> [16 81fccd35 15 385735a3 15] 0.09815643720320427
+  single: 783 moves, best [16 81fccd35 15 345735a3 15] 0.099452 (m1 -2^26) [35s]
+  pairs: 10296 candidates
+  pairs: none better [466s]
+14_72f8cd35_c7a8ca5d: end [16 81fccd35 15 385735a3 15] 0.09815643720320427 (start 0.09877952083868217, 23416 scored here)

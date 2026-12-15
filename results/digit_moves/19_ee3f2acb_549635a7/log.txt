@@ -1,0 +1,5 @@
+19_ee3f2acb_549635a7: start [16 ee3f2acb 15 549635a7 15] 0.0997378131444157
+  single: 817 moves, best [16 ae3f2acb 15 549635a7 15] 0.099904 (m0 -2^30) [41s]
+  pairs: 11024 candidates
+  pairs: none better [569s]
+19_ee3f2acb_549635a7: end [16 ee3f2acb 15 549635a7 15] 0.0997378131444157 (start 0.0997378131444157, 11842 scored here)

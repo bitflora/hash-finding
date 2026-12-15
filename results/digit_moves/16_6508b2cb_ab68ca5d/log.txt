@@ -1,0 +1,7 @@
+16_6508b2cb_ab68ca5d: start [16 6508b2cb 15 ab68ca5d 15] 0.09920448128111807
+  single: 852 moves, best [16 6508b2cb 15 549735a3 15] 0.098340 (m1 cmphi1) [38s]
+  -> [16 6508b2cb 15 549735a3 15] 0.09834017249578292  (m1 cmphi1)
+  single: 852 moves, best [16 6508b2cb 15 ab68ca5d 15] 0.099204 (m1 cmphi1) [37s]
+  pairs: 10504 candidates
+  pairs: none better [468s]
+16_6508b2cb_ab68ca5d: end [16 6508b2cb 15 549735a3 15] 0.09834017249578292 (start 0.09920448128111807, 12075 scored here)

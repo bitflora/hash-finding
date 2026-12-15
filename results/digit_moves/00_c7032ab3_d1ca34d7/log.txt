@@ -1,0 +1,5 @@
+record: start [16 c7032ab3 15 d1ca34d7 15] 0.09423718413467064
+  single: 810 moves, best [16 c7032ab3 15 51ca34d7 15] 0.094854 (m1 neghi29) [36s]
+  pairs: 10608 candidates
+  pairs: none better [477s]
+record: end [16 c7032ab3 15 d1ca34d7 15] 0.09423718413467064 (start 0.09423718413467064, 11419 scored here)
