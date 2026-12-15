@@ -82,3 +82,20 @@ fn exact_dispatch_uses_fast16_counts() {
     let b = mixlab::fast16::exact_xmx(&x);
     assert_eq!((a.n, &a.bins), (b.n, &b.bins));
 }
+
+/// exhaust2_table at 10 bits holds the full exact bias of every odd pair,
+/// at index (m0 >> 1) * 2^(bits-1) + (m1 >> 1).
+#[test]
+fn exhaust2_table_matches_brute_force() {
+    let bits = 10;
+    let shifts = [5u32, 4, 5];
+    let t = mixlab::fast16::exhaust2_table(bits, shifts, |_| {});
+    assert_eq!(t.len(), 1 << (2 * (bits - 1)));
+    for m0 in (1..1u64 << bits).step_by(2) {
+        for m1 in (1..1u64 << bits).step_by(2) {
+            let x = Xmx::new(bits, shifts.to_vec(), vec![m0, m1]).unwrap();
+            let want = (1000.0 * mixlab::fast32::exact_xmx(&x, false).ms().sqrt()) as f32;
+            assert_eq!(t[((m0 >> 1) << (bits - 1) | (m1 >> 1)) as usize], want);
+        }
+    }
+}

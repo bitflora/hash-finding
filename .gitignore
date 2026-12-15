@@ -72,3 +72,6 @@ results/m1_high_scan/*/scan.csv
 # F86: committed as .csv.zst; the plain copies are local caches for triple32_descent.py
 results/triple32_memetic/descent/high11/exact.csv
 results/triple32_memetic/descent/high11/highscan_m*.csv
+
+# Full 16-bit exhaust tables (4 GiB f32 each); regenerate with mixlab exhaust --table
+results/exhaust16/tables/

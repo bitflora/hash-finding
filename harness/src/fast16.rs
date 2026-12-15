@@ -299,6 +299,28 @@ pub fn exact_ms_bounded(x: &Xmx, limit_ms: f64) -> Option<f64> {
     (ms <= limit_ms).then_some(ms)
 }
 
+/// Exact bias (`1000 * sqrt(ms)`, as f32) of every 2-round mixer
+/// `[s0 m0 s1 m1 s2]` at width `bits` (9..=16): all odd m0 x all odd m1.
+/// Entry `(m0 >> 1) * 2^(bits-1) + (m1 >> 1)` holds `[s0 m0 s1 m1 s2]`.
+/// Parallel over m0; `progress(done)` gets the number of m0 rows finished.
+pub fn exhaust2_table(bits: u32, shifts: [u32; 3], progress: impl Fn(u64) + Sync) -> Vec<f32> {
+    use rayon::prelude::*;
+    use std::sync::atomic::{AtomicU64, Ordering};
+    let done = AtomicU64::new(0);
+    let half = 1usize << (bits - 1);
+    let mut table = vec![0f32; half * half];
+    table.par_chunks_mut(half).enumerate().for_each(|(r, row)| {
+        let m0 = 2 * r as u64 + 1;
+        let mut x = Xmx::new(bits, shifts.to_vec(), vec![m0, 1]).expect("valid exhaust2_table shifts");
+        for (k, v) in row.iter_mut().enumerate() {
+            x.mults[1] = 2 * k as u64 + 1;
+            *v = (1000.0 * exact_xmx(&x).ms().sqrt()) as f32;
+        }
+        progress(done.fetch_add(1, Ordering::Relaxed) + 1);
+    });
+    table
+}
+
 /// Every 2-round mixer `[s0 m0 s1 m1 s2]` at width `bits` (9..=16) with the
 /// given shifts and odd multipliers `m0` in `m0s`, any odd `m1`, whose exact
 /// ms is at most `limit_ms`, as (m0, m1, ms) sorted by (m0, m1). Parallel over

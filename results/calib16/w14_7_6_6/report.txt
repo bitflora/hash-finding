@@ -1,0 +1,98 @@
+# calib16: 7/6/6 at 14 bits, table results/exhaust16/tables/w14_7_6_6.f32, seed 1
+
+## Landscape
+global optimum [7 019b 6 2c9b 6] = 14.01041
+distribution of all pairs: q0=14.0104  q0.001=17.3850  q0.01=19.4521  q0.1=24.7898  q0.5=44.7920  q0.9=149.5446
+top 10: [7 019b 6 2c9b 6]=14.0104, [7 019b 6 0c9b 6]=14.1106, [7 399b 6 1b27 6]=14.1440, [7 219b 6 0c9b 6]=14.1748, [7 219b 6 2c9b 6]=14.1853, [7 399b 6 2b27 6]=14.2188, [7 059b 6 0a6d 6]=14.3605, [7 3f6b 6 13db 6]=14.3613, [7 3ed3 6 2365 6]=14.3808, [7 199b 6 2b27 6]=14.3835
+  twin neg m0: [7 3e65 6 2c9b 6] = 16.44878 (rank 12840)
+  twin neg m1: [7 019b 6 1365 6] = 15.53145 (rank 1401)
+  twin neg both: [7 3e65 6 1365 6] = 17.76121 (rank 114892)
+1-flip local optima: 28652 (4.27e-04 of pairs); values q0=14.0104  q0.001=14.6317  q0.01=15.4464  q0.1=16.7770  q0.5=18.9182  q0.9=22.2788
+  best 10 local optima: 14.0104, 14.1440, 14.2188, 14.3605, 14.3613, 14.3808, 14.3931, 14.3953, 14.4207, 14.4635
+race-move local optima (1-3 flips in one word, 754 moves): 863; values q0=14.0104  q0.001=14.1256  q0.01=14.4755  q0.1=15.1823  q0.5=16.3902  q0.9=17.9226
+  global optimum is a race-move optimum: True
+  race-move optima within 1% of the global: 2
+  race-move optima within 2% of the global: 2
+  race-move optima within 5% of the global: 25
+  race-move optima within 10% of the global: 135
+  best race optima and their distance to the global (bits flipped in m0/m1):
+    [7 019b 6 2c9b 6] = 14.0104  dist G:0/0 -m0:13/0 -m1:0/13 -both:13/13
+    [7 399b 6 1b27 6] = 14.1440  dist G:3/10 -m0:10/10 -m1:3/3 -both:10/3
+    [7 059b 6 0a6d 6] = 14.3605  dist G:1/9 -m0:12/9 -m1:1/4 -both:12/4
+    [7 3f6b 6 13db 6] = 14.3613  dist G:9/7 -m0:4/7 -m1:9/6 -both:4/6
+    [7 3ed3 6 2365 6] = 14.3808  dist G:8/11 -m0:5/11 -m1:8/2 -both:5/2
+    [7 199b 6 14d9 6] = 14.3931  dist G:2/5 -m0:11/5 -m1:2/8 -both:11/8
+    [7 3b8b 6 04a5 6] = 14.3953  dist G:5/7 -m0:8/7 -m1:5/6 -both:8/6
+    [7 1b8b 6 2ca5 6] = 14.4207  dist G:4/5 -m0:9/5 -m1:4/8 -both:9/8
+    [7 341b 6 05a5 6] = 14.4635  dist G:5/8 -m0:8/8 -m1:5/5 -both:8/5
+    [7 19db 6 0a6d 6] = 14.4828  dist G:3/9 -m0:10/9 -m1:3/4 -both:10/4
+    [7 34ab 6 24a7 6] = 14.4840  dist G:6/5 -m0:7/5 -m1:6/8 -both:7/8
+    [7 05db 6 3359 6] = 14.4980  dist G:2/8 -m0:11/8 -m1:2/5 -both:11/5
+
+## Cores (low 7 bits of each word)
+exact best of every core pair (4096 cores): q0=14.0104  q0.001=14.3819  q0.01=15.0978  q0.1=17.2110  q0.5=27.1102  q0.9=102.2078
+global optimum's core c0=1b c1=1b is rank 0 by core best
+screen = median over 16 fixed random high pairs: Spearman(screen, core best) = 0.965
+  inside the screen's top 1% (40 cores): Spearman(screen, core best) = 0.222
+  inside the screen's top 5% (204 cores): Spearman(screen, core best) = 0.575
+  global optimum's core ranks 9 of 4096 by screen (top 0.24%)
+  best core among screen top 0.1% (4 cores): 14.1440  (global in it: False)
+  best core among screen top 1.0% (40 cores): 14.0104  (global in it: True)
+  best core among screen top 5.0% (204 cores): 14.0104  (global in it: True)
+  best core among screen top 10.0% (409 cores): 14.0104  (global in it: True)
+  variance of log(core best): c0 main 0.403, c1 main 0.565
+high-half coordinate descent from one random high pair per core reaches the core's exact best on 0.732 of cores; median excess 0.0000
+  on the global optimum's core: end 14.9970 vs best 14.0104
+  best 81 cores, 1 random-restart descents: reach the core best on 0.617; max excess 0.1483
+  best 81 cores, 2 random-restart descents: reach the core best on 0.852; max excess 0.1483
+  best 81 cores, 4 random-restart descents: reach the core best on 0.951; max excess 0.0283
+  best 81 cores, 8 random-restart descents: reach the core best on 0.988; max excess 0.0017
+  best 81 cores, 16 random-restart descents: reach the core best on 1.000; max excess 0.0000
+
+## Greedy descents from uniform random starts
+best-improvement 1-flip descent: P(end = global) = 9.74e-04; P(end in top 10 pairs) = 4.19e-03; ends q0=14.0104  q0.01=14.4980  q0.1=15.3852  q0.5=16.8820
+best-improvement race-move descent (1-3 flips in a word): P(end = global) = 1.37e-02; P(end in top 10 pairs) = 7.28e-02; ends q0=14.0104  q0.01=14.0104  q0.1=14.4635  q0.5=15.2210
+
+## Races (1-3 flips in one word, p=.6/.3/.1; 96 neighbours/iteration; best improving accepted; patience 6; max 25 iterations)
+4000 races from uniform random starts: P(end = global) = 3.50e-03; P(end in top 10 pairs) = 2.25e-02; ends q0=14.0104  q0.01=14.1440  q0.1=14.7254  q0.5=15.9098
+  median exact lookups per race 1152
+  same starts, no iteration cap: P(end = global) = 5.25e-03; P(end in top 10 pairs) = 2.17e-02; ends q0=14.0104  q0.01=14.1440  q0.1=14.7255  q0.5=15.8915
+4000 races from screen top-1% cores with random high halves: P(end = global) = 7.00e-03; P(end in top 10 pairs) = 5.10e-02; ends q0=14.0104  q0.01=14.1440  q0.1=14.4980  q0.5=15.3966
+
+## Pipeline: race -> high-half descent -> sign escapes -> descent
+[random-start races]
+  after race: P(end = global) = 3.50e-03; P(end in top 10 pairs) = 2.25e-02; ends q0=14.0104  q0.01=14.1440  q0.1=14.7254  q0.5=15.9098
+  + high-half descent: P(end = global) = 6.00e-03; P(end in top 10 pairs) = 3.80e-02; ends q0=14.0104  q0.01=14.1440  q0.1=14.5649  q0.5=15.6342
+  + sign escapes: P(end = global) = 1.65e-02; P(end in top 10 pairs) = 9.55e-02; ends q0=14.0104  q0.01=14.0104  q0.1=14.3953  q0.5=15.1173
+  + race and descent again: P(end = global) = 1.70e-02; P(end in top 10 pairs) = 9.98e-02; ends q0=14.0104  q0.01=14.0104  q0.1=14.3953  q0.5=15.1097
+  descent from the race end reaches its core's exact best on 0.610 of runs (0.623 of the 1954 runs whose core is in the best 2%)
+  expected pipeline runs to find the global: 59
+  median pipeline end is 7.8% above the global; best 1% end is 0.0% above
+[good-core races]
+  after race: P(end = global) = 7.00e-03; P(end in top 10 pairs) = 5.10e-02; ends q0=14.0104  q0.01=14.1440  q0.1=14.4980  q0.5=15.3966
+  + high-half descent: P(end = global) = 1.32e-02; P(end in top 10 pairs) = 1.02e-01; ends q0=14.0104  q0.01=14.0104  q0.1=14.3808  q0.5=15.1397
+  + sign escapes: P(end = global) = 2.85e-02; P(end in top 10 pairs) = 1.72e-01; ends q0=14.0104  q0.01=14.0104  q0.1=14.1440  q0.5=14.9974
+  + race and descent again: P(end = global) = 2.88e-02; P(end in top 10 pairs) = 1.76e-01; ends q0=14.0104  q0.01=14.0104  q0.1=14.1440  q0.5=14.9974
+  descent from the race end reaches its core's exact best on 0.591 of runs (0.602 of the 3153 runs whose core is in the best 2%)
+  expected pipeline runs to find the global: 35
+  median pipeline end is 7.0% above the global; best 1% end is 0.0% above
+
+## Signed-digit (NAF) moves and partial negation
+digit neighbours per word: median 36, max 36
+(every single-bit flip of bits 1..W-1 is itself a digit move, so the digit set contains the 1-flip set)
+best-improvement digit-move descent: P(end = global) = 4.25e-03; P(end in top 10 pairs) = 2.91e-02; ends q0=14.0104  q0.01=14.1440  q0.1=14.6294  q0.5=15.6981
+of the best 863 race-move local optima, 0.276 have an improving digit move; descent from them reaches the global from 0.0023
+  [7 019b 6 2c9b 6] = 14.0104 -> [7 019b 6 2c9b 6] = 14.0104
+  [7 399b 6 1b27 6] = 14.1440 -> [7 399b 6 1b27 6] = 14.1440
+  [7 059b 6 0a6d 6] = 14.3605 -> [7 059b 6 0a6d 6] = 14.3605
+  [7 3f6b 6 13db 6] = 14.3613 -> [7 3f6b 6 13db 6] = 14.3613
+  [7 3ed3 6 2365 6] = 14.3808 -> [7 3ed3 6 2365 6] = 14.3808
+  [7 199b 6 14d9 6] = 14.3931 -> [7 399b 6 1b27 6] = 14.1440
+  [7 3b8b 6 04a5 6] = 14.3953 -> [7 3b8b 6 04a5 6] = 14.3953
+  [7 1b8b 6 2ca5 6] = 14.4207 -> [7 1b8b 6 2ca5 6] = 14.4207
+  [7 341b 6 05a5 6] = 14.4635 -> [7 341b 6 05a5 6] = 14.4635
+  [7 19db 6 0a6d 6] = 14.4828 -> [7 19db 6 0a6d 6] = 14.4828
+[random-start races] race + high descent + digit descent: P(end = global) = 6.75e-03; P(end in top 10 pairs) = 4.85e-02; ends q0=14.0104  q0.01=14.1440  q0.1=14.5096  q0.5=15.4170
+[good-core races] race + high descent + digit descent: P(end = global) = 1.82e-02; P(end in top 10 pairs) = 1.21e-01; ends q0=14.0104  q0.01=14.0104  q0.1=14.3613  q0.5=15.1097
+
+(done in 21s)

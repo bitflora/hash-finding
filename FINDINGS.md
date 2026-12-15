@@ -5141,6 +5141,99 @@ endpoints (one per exact core, 0.09424-0.10072).
 - Limits: deterministic descent, radius 1 per word plus one cross-word pair of
   cheap moves; digit relocations were not paired.
 
+### F89. Calibration where the answer is known: at 10-16 bits our pipeline finds the exact global optimum in 2-38% of runs, sign escapes are its most valuable stage, and one high-half descent reaches a core's true best only about 60% of the time (8 restarts: 95-99%); signed-digit moves do not beat race moves (solid: full exact tables, 2^30 pairs at 16 bits; one simulation seed per table)
+
+2026-12-15. `mixlab exhaust --bits B --shifts S0/S1/S2 --table F.f32` (new:
+f32 bias of every odd pair, test `exhaust2_table_matches_brute_force`);
+`analysis/calib16.py` replays our search methods by table lookup (no scoring
+in Python). Reports in `results/calib16/<table>/report.txt`. The tables
+themselves (4 GiB each at 16 bits, ~106 min each) are local only, in
+`results/exhaust16/tables/` (gitignored).
+
+**Why.** Since F85-F88 no search has moved the 32-bit record. Either nothing
+better exists or our methods cannot reach it. At 16 bits every one of the
+2^30 pairs of a shift triple can be scored exactly, so the global optimum is
+known and the pipeline can be measured against it.
+
+**Tables.** The scaled 16/15/15 template at widths 10-16 (W/2, W/2-1, W/2-1:
+5/4/4, 6/5/5, 7/6/6, 8/7/7), plus 8/7/9 (TheIronBorn's triple, F49). Every
+global optimum matches F49's exhaust where one exists (8/7/9 `a3d3/4b2d`
+7.25294, 8/7/7 `dc53/64d3` 7.56300).
+
+**Simulated methods** (exact lookups only). *Race*: like `mixlab race
+--fix-shifts` (1-3 flips in one word, p = .6/.3/.1, 96 neighbours per
+iteration, best improving one accepted, patience 6, at most 25 iterations as
+in F43). *High-half descent*: alternate exhaustive scans of m1's and m0's high
+W/2 bits, core fixed (the F77/F78/F80 analogue). *Sign escapes*: negate m0, m1
+or both, then descend (F70). *Pipeline*: race -> descent -> sign escapes ->
+race and descent again. *Digit moves*: every one-digit NAF change (move a
+digit one place, flip, insert, delete) plus complementing bits k..W-1, about
+42 per word at 16 bits. Every single-bit flip is one of these. "Good-core"
+starts take cores from the top 1% of a screen (median over 16 fixed random
+high pairs) with random high halves (the F72/F73 analogue).
+
+| width / shifts | race-move optima | within 2% of global | P(global): race | pipeline (random / good-core starts) | race-move descent | digit descent |
+|---|---:|---:|---:|---:|---:|---:|
+| 10, 5/4/4 | 86 | 4 | 0.046 | 0.162 / 0.377 | 0.059 | 0.045 |
+| 12, 6/5/5 | 201 | 3 | 0.036 | 0.084 / 0.144 | 0.050 | 0.035 |
+| 14, 7/6/6 | 863 | 2 | 0.0035 | 0.017 / 0.029 | 0.014 | 0.0043 |
+| 16, 8/7/7 | 2,706 | 2 | 0.0025 | 0.017 / 0.019 | 0.016 | 0.011 |
+| 16, 8/7/9 | 2,180 | 1 | 0.0095 | 0.052 / 0.066 | 0.033 | 0.030 |
+
+(P(global) = share of 4,000 runs, or of 10^5-10^6 descents, that end exactly on
+the global optimum. "Race-move optima": pairs with no better neighbour among
+all 1-3 flips within one word.)
+
+**Results.**
+- **The pipeline works, but only one run in 6 to 60 finds the optimum.** At 16
+  bits that is about 15-60 runs. Each stage adds hits. At 8/7/7 the hit rate
+  goes race 0.3% -> +descent 0.6% -> +sign escapes 1.8%. At 8/7/9 it goes
+  0.95% -> 1.6% -> 4.0% -> 5.2%. **Sign escapes roughly triple the hit rate at
+  every width**, the same role they played at 32 bits (F70, F86, F88).
+- **One high-half descent often misses the core's best high pair.** On the
+  best 2% of cores, one descent from a random high pair reaches the core's
+  exact best (min over all 2^W high pairs) on 0.57-0.62 of cores at 14-16
+  bits. With 2, 4, 8 and 16 restarts that becomes 0.75-0.85, 0.89-0.95,
+  0.95-0.99 and 0.99-1.00, and the worst miss shrinks from 15-19% to under 1%.
+  Descending from the race endpoint instead (the 32-bit practice) is no
+  better: 0.52-0.62 at 12-16 bits. So a coordinate-wise optimum (F77/F78) is
+  the core's best only about 60% of the time.
+- **Core screens find the right cores but do not rank them.** The global
+  optimum's core is always the best core by exact core best, and its screen
+  rank is in the top 0.08-1.1%. But inside the screen's top 1%, Spearman
+  between screen and core best is only -0.15 to 0.39, as F76 found at 32 bits.
+  At 8/7/7 the optimum's core ranks 184th and is not in the screen's top 1%.
+- **Signed-digit moves do not beat race moves.** Digit descent ends on the
+  global less often than race-move descent at every width (0.011 vs 0.016 at
+  8/7/7). Of the race-move optima, 17-39% have an improving digit move, but
+  descent from them almost never reaches the global (0.2-2%). Replacing the
+  sign-escape stage with digit descent lowers the pipeline's hit rate. This
+  agrees with F88's 32-bit result.
+- **The top is sparse at 16 bits.** Only 1-2 race optima lie within 2% of the
+  global, and the runner-up basin is 0.8-4% worse. The count of race optima
+  grows about 3x per 2 bits (86 -> 2,706).
+- **Width scaling is not clean.** The pipeline's hit rate falls from 10 to 14
+  bits and is flat from 14 to 16. That is too little to extrapolate to 32
+  bits. At 32 bits, F43's race-end 1% quantile is 19% above the record. At 16
+  bits it is 2-5% above the global. The 32-bit landscape is much wider, so
+  the 16-bit hit rates are an upper bound for 32 bits, not an estimate.
+
+**Takeaways for the 32-bit search.**
+- F80-F84 descended each core once, from its best known spec. By this
+  calibration about 40% of those cores have a better high-half pair that one
+  descent cannot reach. **Next: 4-8 random-restart high-half descents on the
+  best ~30 cores, record core (2ab3/34d7) first.** This is the cheapest
+  untried move with a measured payoff.
+- Keep sign escapes in every pipeline. Drop digit moves as a main search (F88
+  agrees).
+- Single-seed claims about "the best of a core" (F77/F78/F81/F82) should be
+  read as "best found from one descent".
+- Limits: one simulation seed per table. The race is a lookup model of
+  `mixlab race`: it accepts the best improving neighbour where the real race
+  accepts the first one proven better, and it has no seen-set. The 32-bit
+  byte-2-first descent moves bit windows, not whole-half scans, so its miss
+  rate may differ.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the

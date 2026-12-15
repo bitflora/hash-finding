@@ -22,6 +22,7 @@ USAGE:
                                                               # --bic adds exact BIC: bic_rms (1000*rms corr), bic_max, worst cell, bic_exact_pairs
   mixlab exhaust --bits B --shifts S0/S1/S2 --max-score X [--m0 LO:HI] --out F.csv
                 # every 2-round [S0 m0 S1 m1 S2] at 9..=16 bits with exact bias <= X (fast16, pruned); CSV spec,bias
+  mixlab exhaust --bits B --shifts S0/S1/S2 --table F.f32                 # f32 bias of every odd pair, index (m0>>1)*2^(B-1)+(m1>>1)
   mixlab feed   --bits 32|64 --spec SPEC [--mode counter|rotate|reverse|complement|weyl] [--rot R] [--count N]
                 # binary stream mix(input(i)), i = 0, 1, ... for PractRand (stdin32 / stdin64), little-endian;
                 # RRC-style inputs after Evensen; runs until stdout closes or N words
@@ -371,6 +372,35 @@ fn exhaust_cmd(a: &Args) {
     let shifts: [u32; 3] = sh.try_into().unwrap_or_else(|_| die("--shifts needs three values"));
     if shifts.iter().any(|&s| s == 0 || s >= bits) {
         die("shifts must be in 1..bits");
+    }
+    if let Some(path) = a.get("table") {
+        // Full table: f32 little-endian bias of every odd pair, row-major in m0.
+        let n_m0 = 1u64 << (bits - 1);
+        let t = Instant::now();
+        let table = mixlab::fast16::exhaust2_table(bits, shifts, |d| {
+            if d % 256 == 0 || d == n_m0 {
+                let el = t.elapsed().as_secs_f64();
+                eprint!("\r{d}/{n_m0} m0  [{el:.0}s, eta {:.0}s]   ", el / d as f64 * (n_m0 - d) as f64);
+            }
+        });
+        let mut w = BufWriter::new(File::create(path).unwrap_or_else(|e| die(&format!("create {path}: {e}"))));
+        for v in &table {
+            w.write_all(&v.to_le_bytes()).unwrap();
+        }
+        w.flush().unwrap();
+        let (i, best) = table.iter().enumerate().fold((0, f32::INFINITY), |b, (i, &v)| if v < b.1 { (i, v) } else { b });
+        let half = 1usize << (bits - 1);
+        eprintln!(
+            "\n{}/{}/{}: {} pairs, best m0 {:x} m1 {:x} = {best}  [{:.0}s]",
+            shifts[0],
+            shifts[1],
+            shifts[2],
+            table.len(),
+            2 * (i / half) + 1,
+            2 * (i % half) + 1,
+            t.elapsed().as_secs_f64()
+        );
+        return;
     }
     let max: f64 = a.get("max-score").unwrap_or_else(|| die("need --max-score X")).parse().unwrap_or_else(|_| die("bad --max-score"));
     let limit_ms = (max / 1000.0).powi(2);
