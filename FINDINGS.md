@@ -5234,6 +5234,59 @@ all 1-3 flips within one word.)
   byte-2-first descent moves bit windows, not whole-half scans, so its miss
   rate may differ.
 
+### F90. Random-restart high-half descents at 32 bits: 98 of 108 descents from uniform random high halves end at their core's best known mixer, and none finds better; F89's 60% one-descent rate does not carry to 32 bits, so F80-F84's per-core bests stand (solid for these 14 cores: 108 exact descents, about 1.36 million exact specs)
+
+2026-12-16. `analysis/byte2_search.py restarts --cores 30 --starts 8`; results in
+`results/byte2_search/restarts/` (`restarts.csv` one row per descent, `restarts.log`,
+`good.csv` = every spec below 0.115, per descent `steps.csv` and `scores.csv.zst`).
+Stopped after 14 of 30 cores (about 17 h) to free the machine for a c1 sweep.
+
+**Method.** F89 found that at 16 bits one high-half descent reaches a core's exact
+best only about 60% of the time. Here: the best folded 16/15/15 cores in
+`explored32.csv` (the record's core included), each descended with F80's
+byte-2-first descent (up to 8 rounds) from 8 uniform random high-half pairs
+(seed 90 + folded core). Starts are 0.15-0.39.
+
+| core | best known | restarts ending there | other endpoints |
+|---|---:|---:|---|
+| 2ab3/34d7 (record) | 0.09424 | 8/8 | - |
+| 3535/34d7 | 0.09539 | 8/8 | - |
+| 32cb/35a3 | 0.09587 | 7/8 | 0.10235 |
+| ccd3/b597 | 0.09714 | 8/8 | - |
+| 4acb/3297 | 0.09785 | 6/8 | 0.10372 |
+| b2cb/35a3 | 0.09834 | 8/8 | - |
+| cd2d/b597 | 0.09836 | 7/8 | 0.10140 |
+| 4cd3/b597 | 0.09847 | 7/8 | 0.10140 |
+| 32d3/3597 | 0.09873 | 8/8 | - |
+| cccb/35a3 | 0.09906 | 8/8 | - |
+| 4cb3/b597 | 0.09926 | 5/8 | 0.10156, 0.10488 |
+| 3335/b597 | 0.09966 | 7/8 | 0.10180 |
+| 2acb/35a7 | 0.09974 | 8/8 | - |
+| ccd3/469b | 0.09974 | 3/4 | 0.10653 |
+
+**Results.**
+- **One descent finds the core's best 91% of the time (98/108),** against about
+  60% in F89's 16-bit tables. 7 of 14 cores reach it from all 8 starts.
+- **No core improves,** so the best known mixer of each of these cores (mostly
+  from F80-F84's single descents) is what random restarts also find. The record
+  is reached from all 8 starts.
+- **Misses are far off:** 0.003-0.007 worse than the core's best, never close.
+  So a second descent that lands on the same point is strong confirmation, and
+  one that lands elsewhere is obviously a miss.
+- **Sub-0.10704 mixers: 3,877 new** (from the descents' stage scans).
+  `collect_explored32.py`: 656,863 exact specs (26,325 below 0.10704), up from
+  624,724 (22,448).
+
+**Takeaways.**
+- For good 32-bit cores the high halves are effectively solved by one descent
+  (two to be safe). The 16-bit landscape has more competing high-half basins
+  per core than the 32-bit one; F89's rate was pessimistic here.
+- What remains is the choice of core. c0 has been swept exhaustively against six
+  c1 words (F83/F84); c1, which matters three times as much (F82), has never
+  been swept.
+- Limits: 14 cores, all among the best known; worse cores may have more basins.
+  One seed of 8 starts per core.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the

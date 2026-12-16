@@ -20,6 +20,7 @@ Usage (repository root):
   python analysis/byte2_search.py test [--n 6]             # F80 held-out test
   python analysis/byte2_search.py rank [--na 30] [--nb 12] [--spread 0 --deep 2000]  # F81/F82 core ranking (resumable)
   python analysis/byte2_search.py c0sweep --m1 d1ca34d7 [--top 16]  # F83: all even8 c0 words vs one m1 (resumable)
+  python analysis/byte2_search.py restarts --cores 30 --starts 8 [--first 2ab3/34d7]  # F90: random-restart descents (resumable)
 Output: results/byte2_search/NAME/ (scores.csv = every exact spec, steps.csv).
 """
 import csv, os, subprocess, sys, time
@@ -247,6 +248,38 @@ def c0_sweep():
                         f"{ee[1]['spec'] if ee else ''},{ee[1]['bias'] if ee else ''}\n")
 
 
+def restarts():
+    """F90 (from F89: one high-half descent reaches a 16-bit core's best only ~60% of the
+    time, 8 restarts 95-99%): for the --cores best known folded 16/15/15 cores (anchors
+    included; best spec per core over explored32), run --starts descents from uniform
+    random high halves (seed 90 + core index), up to 8 rounds. --first puts one core first.
+    Resumable. Writes results/byte2_search/restarts/restarts.csv (one row per descent)."""
+    import random
+    arg = lambda o, d: sys.argv[sys.argv.index(o) + 1] if o in sys.argv else d
+    nc, ns = int(arg("--cores", 30)), int(arg("--starts", 8))
+    cores = known_cores(nc, set())
+    if "--first" in sys.argv:
+        a, b = (int(x, 16) for x in arg("--first", "").split("/"))
+        k = [i for i, (_, m0, m1) in enumerate(cores) if (fold(m0), fold(m1)) == (fold(a), fold(b))]
+        cores.insert(0, cores.pop(k[0]))
+    rows = []
+    for ci, (kb, m0, m1) in enumerate(cores):
+        c0, c1 = m0 & 0xFFFF, m1 & 0xFFFF
+        rng = random.Random(90 + (fold(c0) << 16 | fold(c1)))
+        for i in range(ns):
+            h0, h1 = rng.getrandbits(16), rng.getrandbits(16)
+            name = f"restarts/{c0:04x}_{c1:04x}/r{i}"
+            if endpoint(name) is None:
+                descend(name, h0 << 16 | c0, h1 << 16 | c1, rounds=8)
+            st, en = endpoint(name)
+            rows.append((ci, f"{c0:04x}_{c1:04x}", kb, spec(m0, m1), i, st, en, len(Scorer(R / name).s)))
+            with open(R / "restarts" / "restarts.csv", "w", newline="\n") as f:
+                f.write("core_rank,core,known_bias,known_spec,start,start_spec,start_bias,end_spec,end_bias,scored\n")
+                for r in rows:
+                    f.write(f"{r[0]},{r[1]},{r[2]!r},{r[3]},{r[4]},{r[5]['spec']},{r[5]['bias']},"
+                            f"{r[6]['spec']},{r[6]['bias']},{r[7]}\n")
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "descend":
         descend(sys.argv[2], int(sys.argv[3], 16), int(sys.argv[4], 16))
@@ -254,5 +287,7 @@ if __name__ == "__main__":
         rank_cores()
     elif sys.argv[1] == "c0sweep":
         c0_sweep()
+    elif sys.argv[1] == "restarts":
+        restarts()
     else:
         test()
