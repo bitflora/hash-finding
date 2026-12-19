@@ -5287,6 +5287,67 @@ byte-2-first descent (up to 8 rounds) from 8 uniform random high-half pairs
 - Limits: 14 cores, all among the best known; worse cores may have more basins.
   One seed of 8 starts per core.
 
+### F91. Sweeping all 1,920 w7:14 c1 words against the record's m0 `c7032ab3`: no c1 beats 34d7 or its negation cb29; 2ab3's next best partner is cb27 at 0.09901 (prior best for that core 0.11324), and 18 of the 20 cores reached set a new best; no new record (solid for the descended words, exploratory for the screen: 1,920 x 1,024 screen specs, 30 descents, about 2.3 million exact specs)
+
+2026-12-19. `analysis/byte2_search.py c1sweep --m0 c7032ab3 --top 30`; results in
+`results/byte2_search/c1sweep_c7032ab3/` (`sweep.csv`, `sweep.log`, `good.csv` =
+every spec below 0.115, `prepass/scores.csv.zst`, per-word descent dirs). About
+35 h of compute, spread over three days with two pauses.
+
+**Method.** F83 with the roles swapped. F82 found the c1 word explains three times
+as much of a core's quality as c0, but c1 had never been swept; every good c1 we
+knew came from races. m0 is fixed at the record's full word `c7032ab3`.
+- **Screen:** every w7:14 c1 word, both signs (1,920; closed under negation), with
+  m1 = t<<24 | b<<16 | c1 over all 256 byte-2 values b and 4 top bytes
+  t = 0xd1 + 0x25*i. A word's screen score is its best (1,024 exact specs).
+- **Descend:** the 30 best words by screen, F80's exact descent (up to 8 rounds)
+  from the screen-best spec. F90 says one descent reaches a good core's best
+  about 91% of the time.
+
+**Results** (best known for the folded c1 with c0 2ab3, from `explored32.csv`
+before this sweep):
+
+| screen rank | c1 | exact best | spec | before |
+|---:|---|---:|---|---:|
+| 0 | 34d7 | 0.09424 | `[16 c7032ab3 15 d1ca34d7 15]` | record |
+| 1 | cb29 | 0.09602 | `[16 c7032ab3 15 2e35cb29 15]` | (same core, F61) |
+| 2 | cb27 | **0.09901** | `[16 c4032ab3 15 9129cb27 15]` | 0.11324 |
+| 18 | 4b25 | **0.10070** | `[16 f3032ab3 15 29c94b25 15]` | 0.11522 |
+| 28 | b597 | **0.10148** | `[16 c0432ab3 15 b4a1b597 15]` | 0.10272 |
+| 7 | b537 | **0.10152** | `[16 e6fd2ab3 15 cc51b537 15]` | none |
+| 8 | b635 | **0.10210** | `[16 67bf2ab3 15 cc6eb635 15]` | none |
+| 3 | 34d9 | 0.10253 | `[16 e8032ab3 15 6ed634d9 15]` | (same core as cb27) |
+| 5 | 4b29 | 0.10264 | `[16 76032ab3 15 b1ca4b29 15]` | 0.10201 |
+
+- **The record's c0 has no better c1.** The screen finds the record from scratch
+  at rank 0, and its negation cb29 at rank 1. No other word comes within 0.0047.
+- **cb27 is 2ab3's third-best c1 family** (after 34d7 and its sign twin): 0.09901,
+  0.014 better than anything races found for that core. The sign matters again
+  (F84): 34d9, the other sign, ends at 0.10253.
+- **18 of the 20 cores reached set a new best** (the 30 words fold to 20 cores
+  with c0 2ab3; only 34d7 and 4b29 do not improve). 9 of them had no prior
+  spec. Every descended word ends below 0.1169.
+- **The screen ranks loosely,** as in F83/F84: Spearman between screen and
+  descended best over the 30 is +0.48. Rank 18 (4b25) and rank 28 (b597) descend
+  to the 4th and 5th best words; ranks below 30 were not descended.
+- **F82's lead holds weakly.** Words with c1 = 7 or 9 mod 16 (two lowest NAF
+  digits 3 apart) have a better screen median (0.1526 vs 0.1601 over 640 and
+  1,280 words) and are 14 of the screen top 30 and 44 of the top 100, against a
+  third expected; the top 4 are all in this group.
+- **Sub-0.10704 mixers: 866 new.** `collect_explored32.py`: 667,629 exact specs
+  (27,191 below 0.10704), up from 656,863 (26,325).
+
+**Takeaways.**
+- With F83/F84 this closes the record's core in both directions: no even8 c0
+  beats 2ab3 with 34d7, and no w7:14 c1 beats 34d7 with 2ab3 (to screen rank 30).
+  A better 16/15/15 mixer, if one exists, needs both words to change, or a c1
+  outside w7:14.
+- The same sweep against the second- and third-best m0 words (3535's
+  `90ff3535`, 32cb's `a30332cb`) costs about 30 h each and is the direct follow-up;
+  a cheaper screen (2 top bytes) would halve it, at some risk given +0.48.
+- Limits: one m0 word; the screen fixes 4 top bytes per c1, so a c1 that needs a
+  very different top byte can rank low; one descent per word.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the

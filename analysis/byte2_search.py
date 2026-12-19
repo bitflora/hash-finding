@@ -20,6 +20,7 @@ Usage (repository root):
   python analysis/byte2_search.py test [--n 6]             # F80 held-out test
   python analysis/byte2_search.py rank [--na 30] [--nb 12] [--spread 0 --deep 2000]  # F81/F82 core ranking (resumable)
   python analysis/byte2_search.py c0sweep --m1 d1ca34d7 [--top 16]  # F83: all even8 c0 words vs one m1 (resumable)
+  python analysis/byte2_search.py c1sweep --m0 c7032ab3 [--top 30]  # F91: all w7:14 c1 words vs one m0 (resumable)
   python analysis/byte2_search.py restarts --cores 30 --starts 8 [--first 2ab3/34d7]  # F90: random-restart descents (resumable)
 Output: results/byte2_search/NAME/ (scores.csv = every exact spec, steps.csv).
 """
@@ -248,6 +249,53 @@ def c0_sweep():
                         f"{ee[1]['spec'] if ee else ''},{ee[1]['bias'] if ee else ''}\n")
 
 
+def c1_sweep():
+    """F91: F83's sweep with the roles swapped. c1 matters three times as much as c0 (F82)
+    but had never been swept. Every w7:14 c1 word (both signs, 1,920) against one fixed
+    full m0 word.
+    prepass  m1 = t<<24 | b<<16 | c1 for all 256 byte-2 values b and the 4 top bytes
+             t = 0xd1 + 0x25*i (the record m1's top byte), m0 fixed; a c1's prepass score
+             is its best (1,024 exact specs per c1). Words with c1 = 7 or 9 mod 16 (two
+             lowest NAF digits 3 apart, F82's lead) go first.
+    descend  the --top best c1 words by prepass, F80's full descent (8 rounds) from the
+             prepass-best spec.
+    Resumable. Writes results/byte2_search/c1sweep_<m0>/ (prepass/scores.csv, sweep.csv)."""
+    from core_gen import shape_words
+    m0 = int(sys.argv[sys.argv.index("--m0") + 1], 16)
+    top = int(sys.argv[sys.argv.index("--top") + 1]) if "--top" in sys.argv else 30
+    base = R / f"c1sweep_{m0:08x}"
+    score = Scorer(base / "prepass")
+    tops = [(0xD1 + STEP * i) & 255 for i in range(4)]
+    words = sorted(shape_words("w7:14"), key=lambda c: (c % 16 not in (7, 9), c))
+    best = {}
+    for i in range(0, len(words), 16):
+        t = time.time()
+        chunk = words[i:i + 16]
+        s = score([spec(m0, t8 << 24 | b << 16 | c) for c in chunk for b in range(256) for t8 in tops])
+        for c in chunk:
+            k = min((x for x in s if int(x.split()[3], 16) & 0xFFFF == c), key=s.get)
+            best[c] = (s[k], k)
+        print(f"prepass {i + len(chunk)}/{len(words)} best so far "
+              f"{min(v[0] for v in best.values()):.5f} [{time.time() - t:.0f}s]", flush=True)
+    order = sorted(words, key=lambda c: best[c][0])
+    rows = []
+    for r, c in enumerate(order):
+        e = None
+        if r < top:
+            m1 = int(best[c][1].split()[3], 16)
+            name = f"c1sweep_{m0:08x}/{c:04x}"
+            e = endpoint(name)
+            if e is None:
+                descend(name, m0, m1, rounds=8)
+                e = endpoint(name)
+        rows.append((r, c, best[c], e))
+        with open(base / "sweep.csv", "w", newline="\n") as f:
+            f.write("prepass_rank,c1,fold_c1,prepass_spec,prepass_bias,end_spec,end_bias\n")
+            for rr, cc, (pb, ps), ee in rows:
+                f.write(f"{rr},{cc:04x},{fold(cc):04x},{ps},{pb!r},"
+                        f"{ee[1]['spec'] if ee else ''},{ee[1]['bias'] if ee else ''}\n")
+
+
 def restarts():
     """F90 (from F89: one high-half descent reaches a 16-bit core's best only ~60% of the
     time, 8 restarts 95-99%): for the --cores best known folded 16/15/15 cores (anchors
@@ -287,6 +335,8 @@ if __name__ == "__main__":
         rank_cores()
     elif sys.argv[1] == "c0sweep":
         c0_sweep()
+    elif sys.argv[1] == "c1sweep":
+        c1_sweep()
     elif sys.argv[1] == "restarts":
         restarts()
     else:
