@@ -40,8 +40,12 @@ R = ROOT / "results" / "byte2_search"
 K, T, STEP = 8, 4, 0x25
 
 
+SHIFTS = (16, 15, 15)  # F92: other templates set this (byte2_search.SHIFTS = ...) before descending
+
+
 def spec(m0, m1):
-    return f"[16 {m0:08x} 15 {m1:08x} 15]"
+    a, b, c = SHIFTS
+    return f"[{a} {m0:08x} {b} {m1:08x} {c}]"
 
 
 class Scorer:

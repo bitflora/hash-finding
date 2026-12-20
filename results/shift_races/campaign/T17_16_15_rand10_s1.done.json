@@ -1,0 +1,11 @@
+{
+ "id": "T17_16_15_rand10_s1",
+ "campaign": "T17_16_15",
+ "args": "--fix-shifts",
+ "start": "[17 d69cdc91 16 d4873d53 15]",
+ "best": "[17 4ebe5a53 16 96d7395d 15]",
+ "bias": 0.1968208414,
+ "parts": [],
+ "start_bias": 3.2127761926,
+ "seconds": 5
+}

@@ -5348,6 +5348,65 @@ before this sweep):
 - Limits: one m0 word; the screen fixes 4 top bytes per c1, so a c1 that needs a
   very different top byte can rank low; one descent per word.
 
+### F92. Races plus exact descents on the seven clean shift triples next to 16/15/15: none comes within 0.0109 of the record; 17/15/15 (0.10516) and 15/15/15 (0.10708) are the only competitive neighbours and both get their best from transplanted 16/15/15 cores; every triple with s1 != 15 stays above 0.120 (solid as a ranking of templates under this budget: 343 races, 21 descents, about 0.19 million descent specs; not a proof that no better mixer exists at other shifts)
+
+2026-12-19. `analysis/shift_races.py` (jobs, then `campaign.py run`, then
+`descend --per 3`, then `summary`); results in `results/shift_races/`
+(`campaign/` race logs, `descents/<triple>/<core>/` steps.csv and
+scores.csv.zst, `descents/good.csv` = every descent spec below 0.115,
+`summary.csv`). Races took 43 min, descents 2.4 h.
+
+**Why.** 97% of all exact 32-bit scores (about 649,000) are at 16/15/15. F34 picked
+that template on 6 short races per template on 2026-11-25, before races were
+exact and before F80's descent. This re-runs the comparison with today's pipeline.
+
+**Method.** Seven templates, all clean under F37 (no shift-forced exact pair) and
+with s2 >= 15: 17/15/15, 15/15/15, 17/16/15, 16/14/15, 16/16/15, 15/16/15,
+16/16/16 (18/15/15 and 14/15/15 are forced). Each gets 49 `--fix-shifts` races
+(campaign.py defaults) from: the template's best known spec, the 16 best folded
+16/15/15 cores with the shifts swapped in, 16 CoreGen pairs (seed 92) and 16
+uniform random odd pairs. Then F80's exact descent (up to 8 rounds) from each
+template's 3 best race winners on distinct folded cores.
+
+**Results** (before = best for the template in `explored32.csv` before this run):
+
+| triple | before | race best | race median | descent best | spec |
+|---|---:|---:|---:|---:|---|
+| 16/15/15 | 0.09424 | | | (record) | `[16 c7032ab3 15 d1ca34d7 15]` |
+| 17/15/15 | 0.11111 | **0.10516** | 0.1341 | 0.10516 | `[17 4c032ab3 15 9129cb27 15]` |
+| 15/15/15 | 0.11277 | **0.10708** | 0.1410 | 0.10708 | `[15 43034cd3 15 b159b597 15]` |
+| 17/16/15 | 0.13568 | 0.12881 | 0.1814 | **0.12036** | `[17 900daacb 16 0eb635a7 15]` |
+| 16/14/15 | 0.14081 | 0.13298 | 0.1748 | **0.12861** | `[16 9a0272b3 14 15232517 15]` |
+| 16/16/15 | 0.14024 | 0.14024 | 0.1824 | **0.13260** | `[16 c78daacb 16 ad7635a7 15]` |
+| 16/16/16 | 0.15790 | 0.15028 | 0.1765 | **0.13944** | `[16 ffb9552b 16 daceb25d 16]` |
+| 15/16/15 | 0.15074 | 0.14531 | 0.1808 | **0.14188** | `[15 6061ccd3 16 549735a3 15]` |
+
+- **16/15/15 stays best by a wide margin.** The best other triple, 17/15/15, is
+  0.0109 behind the record; every template got a new best, but none closes in.
+- **The two near neighbours borrow 16/15/15 cores.** 17/15/15's best is the F91
+  core 2ab3/cb27 (0.09901 at 16/15/15) with s0 moved to 17; its next are
+  3535/34d7 (0.10718 after descent) and d2b3/34d7 (0.10918). 15/15/15's best is
+  4cd3/b597. Generated and random starts never lead at these two triples, so
+  good cores transfer across s0 +-1 but lose about 0.006-0.01.
+- **Changing s1 or s2 costs much more** than changing s0: every s1 = 14 or 16
+  template, and 16/16/16, ends above 0.120, and their race medians are 0.04
+  worse than 17/15/15's.
+- **Descents only help the weak templates.** At 17/15/15 and 15/15/15 the race
+  winner is already a descent fixed point (0 of 3 improve the best; 3535/34d7 at
+  17/15/15 does improve, 0.10916 to 0.10718). At the others descents take
+  0.004-0.011 off, as F81/F82 saw for unpolished 16/15/15 cores.
+- **Sub-0.10704 mixers:** 23 from the descents (all 17/15/15; races added none below it).
+  `collect_explored32.py`: 672,915 exact specs (27,214 below 0.10704), up from
+  667,629 (27,191).
+
+**Takeaways.**
+- F34's choice of 16/15/15 holds under exact races and descents; the other
+  clean templates are not where the next record is. s1 = 15 seems essential.
+- 17/15/15 is the only plausible second template; a c1 or c0 sweep there
+  (F83/F91-style) would cost about 30 h for a template 0.011 behind.
+- Limits: 49 races per template, 3 descents per template; the starts lean on
+  16/15/15 cores, so a family native to another template could be missed.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the
