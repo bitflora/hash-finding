@@ -1,0 +1,11 @@
+{
+ "id": "T16_15_13_core6_s1",
+ "campaign": "T16_15_13",
+ "args": "--fix-shifts",
+ "start": "[16 00fccd2d 15 9159b597 13]",
+ "best": "[16 7af4cd2d 15 2eda3397 13]",
+ "bias": 0.16325336,
+ "parts": [],
+ "start_bias": 0.6592853173,
+ "seconds": 10
+}

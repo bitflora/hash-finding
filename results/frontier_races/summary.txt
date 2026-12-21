@@ -1,0 +1,22 @@
+== 16/15/14: 42 races, best 0.12931, median 0.14758
+   [16 300f532d 15 6d91e573 14]  bias 0.13407  max|corr| 0.0795
+   [16 eef0caad 15 26521a93 14]  bias 0.13404  max|corr| 0.0816
+   [16 4a0f3553 15 c5b21a93 14]  bias 0.13068  max|corr| 0.0816
+   [16 760f3553 15 c5b21a93 14]  bias 0.12939  max|corr| 0.0816
+   [16 e5c0d54d 15 138524d7 14]  bias 0.12690  max|corr| 0.1236
+   [16 91c0d54d 15 138524d7 14]  bias 0.12629  max|corr| 0.1236
+   [16 1e812ab3 15 138524d7 14]  bias 0.12463  max|corr| 0.1236
+   [16 8d812ab3 15 138524d7 14]  bias 0.12046  max|corr| 0.1236
+== 16/15/13: 41 races, best 0.13109, median 0.16302
+   [16 9eff2ab3 15 6dd5c537 13]  bias 0.16195  max|corr| 0.0252
+   [16 dcff2ab3 15 ad722d37 13]  bias 0.13249  max|corr| 0.0252
+   [16 dcff2ab3 15 69b22d37 13]  bias 0.13136  max|corr| 0.0347
+   [16 0c3f2ab3 15 8e4dd2c9 13]  bias 0.12949  max|corr| 0.0464
+   [16 dcff2ab3 15 71b22d37 13]  bias 0.12881  max|corr| 0.0484
+   [16 dcff2ab3 15 d9322d37 13]  bias 0.12641  max|corr| 0.0487
+== 16/15/12: 44 races, best 0.15083, median 0.20479
+   [16 f83cd553 15 9acb1ad9 12]  bias 0.21218  max|corr| 0.0084
+   [16 a408b335 15 c990b597 12]  bias 0.16379  max|corr| 0.0101
+   [16 f0094ccb 15 c990b597 12]  bias 0.15680  max|corr| 0.0115
+   [16 fbf73335 15 c990b597 12]  bias 0.14805  max|corr| 0.0127
+   [16 2ff73335 15 c990b597 12]  bias 0.14772  max|corr| 0.0127

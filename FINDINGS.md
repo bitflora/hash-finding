@@ -5407,6 +5407,86 @@ template's 3 best race winners on distinct folded cores.
 - Limits: 49 races per template, 3 descents per template; the starts lean on
   16/15/15 cores, so a family native to another template could be missed.
 
+### F93. The low-s2 frontier with today's pipeline: exact descents and one sign escape move every s2 = 12-14 point but the lowest; `[16 8d812ab3 15 138524d7 14]` = 0.12046 at max |corr| 0.1236, `[16 dcff2ab3 15 69b22d37 13]` = 0.13136 at 0.0347, `[16 2ff73335 15 c990b597 12]` = 0.14772 at 0.0127 (exact bias and BIC over 2^32; races are one run per seed)
+
+2026-12-20/21. `analysis/frontier_races.py` (jobs, then `campaign.py run`, then
+`descend`, `bic`, `summary`); results in `results/frontier_races/` (`campaign/`
+race logs, `descents/<triple>/<tag>_<core>/` steps.csv and scores.csv.zst,
+`bic.csv` = exact bias and BIC of every race winner, descent step and descent
+spec below 0.135/0.140/0.160 at s2 = 14/13/12, 3,656 specs; `summary.txt`).
+Races took 16 min, descents 7.2 h (60 descents), BIC 46 min.
+
+**Why.** The README's low-|corr| points (s2 = 12-14) were last moved by F55/F60
+on 2026-11-30, before F70's sign escape, F80's exact descent and the cores of
+F82-F91. F92 saw descents take 0.004-0.011 off templates whose race winners were
+never polished.
+
+**Method.** At 16/15/14, 16/15/13 and 16/15/12, `--fix-shifts` races (campaign.py
+defaults, seed 1, unconstrained bias) from the README frontier points at that s2
+(2/1/4; they were also each template's best known bias), the 32 best folded
+16/15/15 cores with s2 swapped in, and 8 CoreGen pairs (seed 93): 127 races.
+Then F80's exact descent (up to 8 rounds) from each template's 4 best race
+winners on distinct folded cores and from every frontier point, plus both sign
+twins (-m0, -m1) of each endpoint. Everything descended was scored with
+`mixlab exact --bic`; the frontier is the bias/max |corr| Pareto set of `bic.csv`.
+
+**Results.** New frontier (all templates together; exact over 2^32):
+
+| Mixer | Exact bias | max \|corr\| | Worst cell (in → j,k) | rms ×1000 | Came from | Replaces |
+|---|---:|---:|---|---:|---|---|
+| **`[16 8d812ab3 15 138524d7 14]`** | **0.12046** | 0.1236 | 26 → 4,18 | 4.38 | race from 16/15/15 core 28 (`c0432ab3/b4a1b597`) to `a3812ab3/f48524d7` 0.13132, then descent | `750732cb` 0.12931 / 0.1389 |
+| `[16 dcff2ab3 15 d9322d37 13]` | 0.12641 | 0.0487 | 13 → 13,20 | 1.61 | descent of the F60 point `efbf2ab3/69b22d37` | `760f3553` 0.12990 / 0.0816 (s2 = 14) |
+| **`[16 dcff2ab3 15 69b22d37 13]`** | **0.13136** | 0.0347 | 26 → 13,20 | 1.55 | same descent, first m0 step | `efbf2ab3` 0.13414 / 0.0347 |
+| `[16 dcff2ab3 15 ad722d37 13]` | 0.13249 | 0.0252 | 16 → 7,20 | 1.21 | same descent's m1 scan | new point |
+| **`[16 2ff73335 15 c990b597 12]`** | **0.14772** | 0.0127 | 4 → 8,20 | 0.59 | descent of the -m0 twin of `7008cccb/c990b597` | `7008cccb` 0.15083 / 0.0131, `f0094ccb/2e90b597` 0.16254 / 0.01305, `7470aaad` 0.20469 / 0.0124 |
+| `[16 f0094ccb 15 c990b597 12]` | 0.15680 | 0.0115 | 7 → 1,20 | 0.56 | descent of F60's `f0094ccb/2e90b597` | new point |
+| `[16 a408b335 15 c990b597 12]` | 0.16379 | 0.0101 | 7 → 1,20 | 0.56 | descent of the -m0 twin of `f0094ccb` | new point |
+| `[16 f83cd553 15 9acb1ad9 12]` | 0.21218 | 0.0084 | 5 → 8,20 | 0.52 | unchanged (F54) | |
+
+Exact biases: 0.12046473558461329, 0.1264121639170546, 0.13136251702629195,
+0.1324899522068484, 0.14771879784186576, 0.15680322569280344,
+0.16378887498722994. Also on the Pareto set but within 0.002 of a listed
+point in |corr|: `[16 dcff2ab3 15 71b22d37 13]` 0.12881 / 0.0484 and
+`[16 0c3f2ab3 15 8e4dd2c9 13]` 0.12949 / 0.0464 (from the -m1 twin's descent).
+No spec has a shift-forced exact pair (`bic_exact_pairs` = 0 throughout).
+
+- **Descents did the work, not races.** Races from the frontier points moved
+  three of seven: `efbf2ab3` (0.13414 to 0.13109, now beaten by its own
+  descent) and the two weakest s2 = 12 points (`7470aaad` 0.20469 to 0.20145,
+  `f83cd553` 0.21218 to 0.20573, both at higher |corr| than the 0.0084 point,
+  so neither is on the frontier); the other four were already race optima. Transplanted cores raced to 0.13132 / 0.14512 / 0.15624
+  at best and generated cores never led (best 0.13407 / 0.15932 / 0.2088), as
+  in F92. Descents then took 0.003-0.011 off: 0.0109 for the s2 = 14 core-28
+  winner, 0.0047 (0.13109 to 0.12641) for the `efbf2ab3` race winner, and 0.0057 for `f0094ccb`.
+- **The sign escape moved s2 = 12.** `7008cccb/c990b597` is a descent fixed
+  point (0.15083, unchanged); its -m0 twin `8ff73335/c990b597` descends to
+  0.14772 at a *lower* worst |corr| (0.0127 vs 0.0131). As at 16/15/15 (F70,
+  F88), a sign flip reaches what races and high-half descents miss.
+- **At s2 = 13 the bias/|corr| trade is steep inside one descent.** One
+  descent from `efbf2ab3/69b22d37` gives four frontier points: m1 high halves
+  alone trade 0.0252 → 0.0487 in |corr| for 0.1325 → 0.1264 in bias, all on
+  core 2ab3/2d37.
+- **s2 = 14 is now dominated below |corr| 0.12.** The old s2 = 14 point at
+  0.0816 (`760f3553`, now 0.12939 after descent with m1 `c5b21a93`) is beaten
+  by s2 = 13's 0.12641 at 0.0487. The only remaining s2 = 14 point is the new
+  0.12046 at 0.1236, between s2 = 13 and the 16/15/15 floor of 0.333.
+- **Sub-0.10704 mixers:** none (every s2 <= 14 mixer is above 0.120).
+  `collect_explored32.py`: 677,947 exact specs (27,214 below 0.10704), up from
+  672,915; the raw descent scores are committed as `.zst` and only `bic.csv`
+  is collected.
+
+**Takeaways.**
+- The low-s2 frontier was under-polished, like the 16/15/15 cores below race
+  rank 30 in F82. Race, descent, sign twin, descent is the pipeline that moves it.
+- Limits: one race seed per start; descents only for 4 race winners per
+  template plus the frontier points; only m0/m1 single sign flips; descents
+  minimise bias with no |corr| cap, so the frontier below each point's |corr|
+  is only what descents passed through. Each frontier start was descended twice
+  (as a frontier point and as its own race winner), about 1/3 of the 7.2 h.
+- Next, if wanted: a |corr|-capped descent (a `--max-bic-corr`-style filter in
+  the harness) from these endpoints, and re-descending the new endpoints' sign
+  twins until no twin improves.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the

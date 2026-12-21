@@ -38,15 +38,18 @@ a steep cost; the new point removes most of it:
 | `[16 9c013335 15 335a2d97 15]` | 0.10207 | 0.4000 |
 | `[16 1300d52d 15 3cadcb47 15]` (F65) | 0.10243 | 0.3346 |
 | `[16 21f0aaad 15 735a2d97 15]` (TheIronBorn) | 0.10704 | 0.3334 |
-| `[16 750732cb 15 42d72537 14]` | 0.12931 | 0.1389 |
-| `[16 760f3553 15 26521a93 14]` | 0.12990 | 0.0816 |
-| `[16 efbf2ab3 15 69b22d37 13]` | 0.13414 | 0.0347 |
-| `[16 7008cccb 15 c990b597 12]` | 0.15083 | 0.0131 |
-| `[16 f0094ccb 15 2e90b597 12]` | 0.16254 | 0.01305 |
-| `[16 7470aaad 15 3e521593 12]` | 0.20469 | 0.0124 |
+| `[16 8d812ab3 15 138524d7 14]` (F93) | 0.12046 | 0.1236 |
+| `[16 dcff2ab3 15 d9322d37 13]` (F93) | 0.12641 | 0.0487 |
+| `[16 dcff2ab3 15 69b22d37 13]` (F93) | 0.13136 | 0.0347 |
+| `[16 dcff2ab3 15 ad722d37 13]` (F93) | 0.13249 | 0.0252 |
+| `[16 2ff73335 15 c990b597 12]` (F93) | 0.14772 | 0.0127 |
+| `[16 f0094ccb 15 c990b597 12]` (F93) | 0.15680 | 0.0115 |
+| `[16 a408b335 15 c990b597 12]` (F93) | 0.16379 | 0.0101 |
 | `[16 f83cd553 15 9acb1ad9 12]` | 0.21218 | 0.0084 |
 
-(F60 moved the s2 = 13 and s2 = 12 points by racing the race ends again.
+(F93 moved every s2 = 12-14 point but the last by exact descents of race
+winners and, at s2 = 12, of a sign twin; the s2 = 14 point at 0.0816 is now
+dominated by s2 = 13. F60 had moved them by racing the race ends again.
 F65's bf03 ties F30's worst pair to 7 digits, 0.60294 for both;
 F66's d3fc is below both at lower bias.)
 

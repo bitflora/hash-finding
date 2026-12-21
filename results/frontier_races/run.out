@@ -1,0 +1,1064 @@
+[2026-12-20 22:17:45] runner start (pid 40012, hours=None, jobs=None)
+[2026-12-20 22:17:45] start T16_15_14_front0_s1 (T16_15_14, [16 750732cb 15 42d72537 14] --fix-shifts)
+[2026-12-20 22:17:50] done T16_15_14_front0_s1: [16 750732cb 15 42d72537 14] 0.1293056894 (5 s)
+[2026-12-20 22:17:50] start T16_15_13_front0_s1 (T16_15_13, [16 efbf2ab3 15 69b22d37 13] --fix-shifts)
+[2026-12-20 22:17:55] done T16_15_13_front0_s1: [16 6fbf2ab3 15 d9322d37 13] 0.1310940655 (5 s)
+[2026-12-20 22:17:55] start T16_15_12_front0_s1 (T16_15_12, [16 7008cccb 15 c990b597 12] --fix-shifts)
+[2026-12-20 22:18:00] done T16_15_12_front0_s1: [16 7008cccb 15 c990b597 12] 0.1508309599 (5 s)
+[2026-12-20 22:18:00] start T16_15_14_front1_s1 (T16_15_14, [16 760f3553 15 26521a93 14] --fix-shifts)
+[2026-12-20 22:18:05] done T16_15_14_front1_s1: [16 760f3553 15 26521a93 14] 0.1299004752 (5 s)
+[2026-12-20 22:18:05] start T16_15_13_core0_s1 (T16_15_13, [16 c7032ab3 15 d1ca34d7 13] --fix-shifts)
+[2026-12-20 22:18:15] done T16_15_13_core0_s1: [16 d4032ab3 15 b8ca1497 13] 0.1581855129 (10 s)
+[2026-12-20 22:18:15] start T16_15_12_front1_s1 (T16_15_12, [16 f0094ccb 15 2e90b597 12] --fix-shifts)
+[2026-12-20 22:18:20] done T16_15_12_front1_s1: [16 f0094ccb 15 2e90b597 12] 0.1625405397 (5 s)
+[2026-12-20 22:18:20] start T16_15_14_core0_s1 (T16_15_14, [16 c7032ab3 15 d1ca34d7 14] --fix-shifts)
+[2026-12-20 22:18:30] done T16_15_14_core0_s1: [16 5f032ab3 15 25d914c7 14] 0.1565350229 (10 s)
+[2026-12-20 22:18:30] start T16_15_13_core1_s1 (T16_15_13, [16 90ff3535 15 a6ca34d7 13] --fix-shifts)
+[2026-12-20 22:18:35] done T16_15_13_core1_s1: [16 7cef3535 15 68ca14d7 13] 0.1640719382 (5 s)
+[2026-12-20 22:18:35] start T16_15_12_front2_s1 (T16_15_12, [16 7470aaad 15 3e521593 12] --fix-shifts)
+[2026-12-20 22:18:40] done T16_15_12_front2_s1: [16 7470aaad 15 c6521593 12] 0.2014473139 (5 s)
+[2026-12-20 22:18:40] start T16_15_14_core1_s1 (T16_15_14, [16 90ff3535 15 a6ca34d7 14] --fix-shifts)
+[2026-12-20 22:18:45] done T16_15_14_core1_s1: [16 28bf3535 15 d6ea1693 14] 0.1668512012 (5 s)
+[2026-12-20 22:18:45] start T16_15_13_core2_s1 (T16_15_13, [16 a30332cb 15 385735a3 13] --fix-shifts)
+[2026-12-20 22:18:50] done T16_15_13_core2_s1: [16 620332cb 15 549715a3 13] 0.1626623128 (5 s)
+[2026-12-20 22:18:50] start T16_15_12_front3_s1 (T16_15_12, [16 f83cd553 15 9acb1ad9 12] --fix-shifts)
+[2026-12-20 22:18:55] done T16_15_12_front3_s1: [16 f80cd553 15 9adb1ad9 12] 0.2057264896 (5 s)
+[2026-12-20 22:18:55] start T16_15_14_core2_s1 (T16_15_14, [16 a30332cb 15 385735a3 14] --fix-shifts)
+[2026-12-20 22:19:00] done T16_15_14_core2_s1: [16 fb0132cb 15 1a6f2597 14] 0.1480134924 (5 s)
+[2026-12-20 22:19:00] start T16_15_13_core3_s1 (T16_15_13, [16 d3fcccd3 15 d159b597 13] --fix-shifts)
+[2026-12-20 22:19:05] done T16_15_13_core3_s1: [16 0ffcccd3 15 9959f197 13] 0.1563644756 (5 s)
+[2026-12-20 22:19:05] start T16_15_12_core0_s1 (T16_15_12, [16 c7032ab3 15 d1ca34d7 12] --fix-shifts)
+[2026-12-20 22:19:15] done T16_15_12_core0_s1: [16 f7032ab3 15 37ca34d7 12] 0.2247644500 (10 s)
+[2026-12-20 22:19:15] start T16_15_14_core3_s1 (T16_15_14, [16 d3fcccd3 15 d159b597 14] --fix-shifts)
+[2026-12-20 22:19:25] done T16_15_14_core3_s1: [16 effcccd3 15 3d18a597 14] 0.1473075702 (10 s)
+[2026-12-20 22:19:25] start T16_15_13_core4_s1 (T16_15_13, [16 d7034acb 15 8ada3297 13] --fix-shifts)
+[2026-12-20 22:19:35] done T16_15_13_core4_s1: [16 cf0bcacb 15 9ada3397 13] 0.1671333490 (10 s)
+[2026-12-20 22:19:35] start T16_15_12_core1_s1 (T16_15_12, [16 90ff3535 15 a6ca34d7 12] --fix-shifts)
+[2026-12-20 22:19:45] done T16_15_12_core1_s1: [16 2cbf3535 15 b6c8b8d7 12] 0.1903430596 (10 s)
+[2026-12-20 22:19:45] start T16_15_14_core4_s1 (T16_15_14, [16 d7034acb 15 8ada3297 14] --fix-shifts)
+[2026-12-20 22:19:50] done T16_15_14_core4_s1: [16 d2034a4b 15 d2ea2691 14] 0.1704040626 (5 s)
+[2026-12-20 22:19:50] start T16_15_13_core5_s1 (T16_15_13, [16 6508b2cb 15 549735a3 13] --fix-shifts)
+[2026-12-20 22:20:00] done T16_15_13_core5_s1: [16 7108cacb 15 44d714a3 13] 0.1566011222 (10 s)
+[2026-12-20 22:20:00] start T16_15_12_core2_s1 (T16_15_12, [16 a30332cb 15 385735a3 12] --fix-shifts)
+[2026-12-20 22:20:10] done T16_15_12_core2_s1: [16 7b13b2cb 15 5b5d1ca3 12] 0.2048664119 (10 s)
+[2026-12-20 22:20:10] start T16_15_14_core5_s1 (T16_15_14, [16 6508b2cb 15 549735a3 14] --fix-shifts)
+[2026-12-20 22:20:15] done T16_15_14_core5_s1: [16 4f02b2cb 15 96c7b5b3 14] 0.1863939845 (5 s)
+[2026-12-20 22:20:15] start T16_15_13_core6_s1 (T16_15_13, [16 00fccd2d 15 9159b597 13] --fix-shifts)
+[2026-12-20 22:20:25] done T16_15_13_core6_s1: [16 7af4cd2d 15 2eda3397 13] 0.1632533600 (10 s)
+[2026-12-20 22:20:25] start T16_15_12_core3_s1 (T16_15_12, [16 d3fcccd3 15 d159b597 12] --fix-shifts)
+[2026-12-20 22:20:30] done T16_15_12_core3_s1: [16 dbfcccd3 15 f2653c97 12] 0.1911907216 (5 s)
+[2026-12-20 22:20:30] start T16_15_14_core6_s1 (T16_15_14, [16 00fccd2d 15 9159b597 14] --fix-shifts)
+[2026-12-20 22:20:40] done T16_15_14_core6_s1: [16 6afccd2d 15 3b51e4b3 14] 0.1587382065 (10 s)
+[2026-12-20 22:20:40] start T16_15_13_core7_s1 (T16_15_13, [16 ac034cd3 15 7159b597 13] --fix-shifts)
+[2026-12-20 22:20:50] done T16_15_13_core7_s1: [16 140b4cd3 15 51691593 13] 0.1896490336 (10 s)
+[2026-12-20 22:20:50] start T16_15_12_core4_s1 (T16_15_12, [16 d7034acb 15 8ada3297 12] --fix-shifts)
+[2026-12-20 22:21:00] done T16_15_12_core4_s1: [16 dc012acb 15 d2463697 12] 0.1921635097 (10 s)
+[2026-12-20 22:21:00] start T16_15_14_core7_s1 (T16_15_14, [16 ac034cd3 15 7159b597 14] --fix-shifts)
+[2026-12-20 22:21:10] done T16_15_14_core7_s1: [16 f4034cd3 15 6a5cf597 14] 0.1344779561 (10 s)
+[2026-12-20 22:21:10] start T16_15_13_core8_s1 (T16_15_13, [16 4b0332d3 15 549a3597 13] --fix-shifts)
+[2026-12-20 22:21:20] done T16_15_13_core8_s1: [16 af0332d3 15 d29a2d95 13] 0.1620865795 (10 s)
+[2026-12-20 22:21:20] start T16_15_12_core5_s1 (T16_15_12, [16 6508b2cb 15 549735a3 12] --fix-shifts)
+[2026-12-20 22:21:30] done T16_15_12_core5_s1: [16 7108b2cb 15 56d31ca3 12] 0.2151290958 (10 s)
+[2026-12-20 22:21:30] start T16_15_14_core8_s1 (T16_15_14, [16 4b0332d3 15 549a3597 14] --fix-shifts)
+[2026-12-20 22:21:40] done T16_15_14_core8_s1: [16 910b32d3 15 1592f497 14] 0.1364676128 (10 s)
+[2026-12-20 22:21:40] start T16_15_13_core9_s1 (T16_15_13, [16 c4032ab3 15 9129cb27 13] --fix-shifts)
+[2026-12-20 22:21:50] done T16_15_13_core9_s1: [16 ff832ab3 15 5129cba7 13] 0.1630243062 (10 s)
+[2026-12-20 22:21:50] start T16_15_12_core6_s1 (T16_15_12, [16 00fccd2d 15 9159b597 12] --fix-shifts)
+[2026-12-20 22:21:55] done T16_15_12_core6_s1: [16 b2fc4d2d 15 3970b597 12] 0.1781273543 (5 s)
+[2026-12-20 22:21:55] start T16_15_14_core9_s1 (T16_15_14, [16 c4032ab3 15 9129cb27 14] --fix-shifts)
+[2026-12-20 22:22:05] done T16_15_14_core9_s1: [16 cc432ab3 15 4d49d365 14] 0.1597820886 (10 s)
+[2026-12-20 22:22:05] start T16_15_13_core10_s1 (T16_15_13, [16 b5f8cccb 15 945735a3 13] --fix-shifts)
+[2026-12-20 22:22:15] done T16_15_13_core10_s1: [16 15f8cccb 15 b65715b3 13] 0.1729019748 (10 s)
+[2026-12-20 22:22:15] start T16_15_12_core7_s1 (T16_15_12, [16 ac034cd3 15 7159b597 12] --fix-shifts)
+[2026-12-20 22:22:26] done T16_15_12_core7_s1: [16 7f0b4cd3 15 f919bc97 12] 0.2085421028 (10 s)
+[2026-12-20 22:22:26] start T16_15_14_core10_s1 (T16_15_14, [16 b5f8cccb 15 945735a3 14] --fix-shifts)
+[2026-12-20 22:22:36] done T16_15_14_core10_s1: [16 dcfecccb 15 b65311a7 14] 0.1400189715 (10 s)
+[2026-12-20 22:22:36] start T16_15_13_core11_s1 (T16_15_13, [16 b43c4cb3 15 ac59b597 13] --fix-shifts)
+[2026-12-20 22:22:41] done T16_15_13_core11_s1: [16 383c4cb3 15 3458ad95 13] 0.1551568660 (5 s)
+[2026-12-20 22:22:41] start T16_15_12_core8_s1 (T16_15_12, [16 4b0332d3 15 549a3597 12] --fix-shifts)
+[2026-12-20 22:22:51] done T16_15_12_core8_s1: [16 a30432d3 15 f5dcb597 12] 0.1838609870 (10 s)
+[2026-12-20 22:22:51] start T16_15_14_core11_s1 (T16_15_14, [16 b43c4cb3 15 ac59b597 14] --fix-shifts)
+[2026-12-20 22:22:56] done T16_15_14_core11_s1: [16 ec7cccb3 15 1d5b1cd7 14] 0.1421682534 (5 s)
+[2026-12-20 22:22:56] start T16_15_13_core12_s1 (T16_15_13, [16 cff93335 15 ac59b597 13] --fix-shifts)
+[2026-12-20 22:23:01] done T16_15_13_core12_s1: [16 0be93335 15 b469f197 13] 0.1794503127 (5 s)
+[2026-12-20 22:23:01] start T16_15_12_core9_s1 (T16_15_12, [16 c4032ab3 15 9129cb27 12] --fix-shifts)
+[2026-12-20 22:23:11] done T16_15_12_core9_s1: [16 0603aab3 15 4a394937 12] 0.2055577899 (10 s)
+[2026-12-20 22:23:11] start T16_15_14_core12_s1 (T16_15_14, [16 cff93335 15 ac59b597 14] --fix-shifts)
+[2026-12-20 22:23:16] done T16_15_14_core12_s1: [16 4f793335 15 e4c1a5b5 14] 0.1489960865 (5 s)
+[2026-12-20 22:23:16] start T16_15_13_core13_s1 (T16_15_13, [16 ee3f2acb 15 549635a7 13] --fix-shifts)
+[2026-12-20 22:23:21] done T16_15_13_core13_s1: [16 5fbf2acb 15 559631a7 13] 0.1663241036 (5 s)
+[2026-12-20 22:23:21] start T16_15_12_core10_s1 (T16_15_12, [16 b5f8cccb 15 945735a3 12] --fix-shifts)
+[2026-12-20 22:23:31] done T16_15_12_core10_s1: [16 45f2cccb 15 ae5376a3 12] 0.2149052437 (10 s)
+[2026-12-20 22:23:31] start T16_15_14_core13_s1 (T16_15_14, [16 ee3f2acb 15 549635a7 14] --fix-shifts)
+[2026-12-20 22:23:41] done T16_15_14_core13_s1: [16 ecbf2acb 15 12daf5a7 14] 0.1335574304 (10 s)
+[2026-12-20 22:23:41] start T16_15_13_core14_s1 (T16_15_13, [16 d3fcccd3 15 b1a7469b 13] --fix-shifts)
+[2026-12-20 22:23:46] done T16_15_13_core14_s1: [16 d3f4ccd3 15 d5a34693 13] 0.1554143527 (5 s)
+[2026-12-20 22:23:46] start T16_15_12_core11_s1 (T16_15_12, [16 b43c4cb3 15 ac59b597 12] --fix-shifts)
+[2026-12-20 22:23:51] done T16_15_12_core11_s1: [16 b03cccb3 15 af563d97 12] 0.2043251095 (5 s)
+[2026-12-20 22:23:51] start T16_15_14_core14_s1 (T16_15_14, [16 d3fcccd3 15 b1a7469b 14] --fix-shifts)
+[2026-12-20 22:24:01] done T16_15_14_core14_s1: [16 83dc2cd3 15 dcaf6693 14] 0.1587418928 (10 s)
+[2026-12-20 22:24:01] start T16_15_13_core15_s1 (T16_15_13, [16 87c0cab5 15 62b9ad19 13] --fix-shifts)
+[2026-12-20 22:24:06] done T16_15_13_core15_s1: [16 6de0caa5 15 b2b9ad19 13] 0.1550879426 (5 s)
+[2026-12-20 22:24:06] start T16_15_12_core12_s1 (T16_15_12, [16 cff93335 15 ac59b597 12] --fix-shifts)
+[2026-12-20 22:24:16] done T16_15_12_core12_s1: [16 6ef93335 15 19e8b597 12] 0.2025453860 (10 s)
+[2026-12-20 22:24:16] start T16_15_14_core15_s1 (T16_15_14, [16 87c0cab5 15 62b9ad19 14] --fix-shifts)
+[2026-12-20 22:24:21] done T16_15_14_core15_s1: [16 81c0cab5 15 4a33ad5d 14] 0.1659578524 (5 s)
+[2026-12-20 22:24:21] start T16_15_13_core16_s1 (T16_15_13, [16 d703354b 15 8dda3597 13] --fix-shifts)
+[2026-12-20 22:24:26] done T16_15_13_core16_s1: [16 db03354b 15 28da1597 13] 0.1758602689 (5 s)
+[2026-12-20 22:24:26] start T16_15_12_core13_s1 (T16_15_12, [16 ee3f2acb 15 549635a7 12] --fix-shifts)
+[2026-12-20 22:24:31] done T16_15_12_core13_s1: [16 f0372acb 15 75b635a7 12] 0.1835658524 (5 s)
+[2026-12-20 22:24:31] start T16_15_14_core16_s1 (T16_15_14, [16 d703354b 15 8dda3597 14] --fix-shifts)
+[2026-12-20 22:24:36] done T16_15_14_core16_s1: [16 0303354b 15 a8b23495 14] 0.2038105902 (5 s)
+[2026-12-20 22:24:36] start T16_15_13_core17_s1 (T16_15_13, [16 3b0332cb 15 4aca34d7 13] --fix-shifts)
+[2026-12-20 22:24:46] done T16_15_13_core17_s1: [16 7d03b2cb 15 6eca34d7 13] 0.1795848253 (10 s)
+[2026-12-20 22:24:46] start T16_15_12_core14_s1 (T16_15_12, [16 d3fcccd3 15 b1a7469b 12] --fix-shifts)
+[2026-12-20 22:24:56] done T16_15_12_core14_s1: [16 33e0ccd3 15 15af4699 12] 0.2211475760 (10 s)
+[2026-12-20 22:24:56] start T16_15_14_core17_s1 (T16_15_14, [16 3b0332cb 15 4aca34d7 14] --fix-shifts)
+[2026-12-20 22:25:06] done T16_15_14_core17_s1: [16 f9c2b2cb 15 6c94f4d9 14] 0.1432248426 (10 s)
+[2026-12-20 22:25:06] start T16_15_13_core18_s1 (T16_15_13, [16 17c0d54b 15 9926b969 13] --fix-shifts)
+[2026-12-20 22:25:11] done T16_15_13_core18_s1: [16 07c0d54b 15 d166b969 13] 0.1563691976 (5 s)
+[2026-12-20 22:25:11] start T16_15_12_core15_s1 (T16_15_12, [16 87c0cab5 15 62b9ad19 12] --fix-shifts)
+[2026-12-20 22:25:16] done T16_15_12_core15_s1: [16 87c0caa5 15 56bb259d 12] 0.2191790871 (5 s)
+[2026-12-20 22:25:16] start T16_15_14_core18_s1 (T16_15_14, [16 17c0d54b 15 9926b969 14] --fix-shifts)
+[2026-12-20 22:25:21] done T16_15_14_core18_s1: [16 3740d54b 15 9b869949 14] 0.1705611291 (5 s)
+[2026-12-20 22:25:21] start T16_15_13_core19_s1 (T16_15_13, [16 8b00b535 15 d6ca34d7 13] --fix-shifts)
+[2026-12-20 22:25:26] done T16_15_13_core19_s1: [16 6300b535 15 84ca14d7 13] 0.1568801143 (5 s)
+[2026-12-20 22:25:26] start T16_15_12_core16_s1 (T16_15_12, [16 d703354b 15 8dda3597 12] --fix-shifts)
+[2026-12-20 22:25:31] done T16_15_12_core16_s1: [16 f703354b 15 2de8b597 12] 0.2295045753 (5 s)
+[2026-12-20 22:25:31] start T16_15_14_core19_s1 (T16_15_14, [16 8b00b535 15 d6ca34d7 14] --fix-shifts)
+[2026-12-20 22:25:36] done T16_15_14_core19_s1: [16 8f08b535 15 e6eb1299 14] 0.1355857783 (5 s)
+[2026-12-20 22:25:36] start T16_15_13_core20_s1 (T16_15_13, [16 f3032ab3 15 29c94b25 13] --fix-shifts)
+[2026-12-20 22:25:41] done T16_15_13_core20_s1: [16 21012ab3 15 f9c94725 13] 0.1451238089 (5 s)
+[2026-12-20 22:25:41] start T16_15_12_core17_s1 (T16_15_12, [16 3b0332cb 15 4aca34d7 12] --fix-shifts)
+[2026-12-20 22:25:51] done T16_15_12_core17_s1: [16 cf0332cb 15 4dda38d7 12] 0.2047062146 (10 s)
+[2026-12-20 22:25:51] start T16_15_14_core20_s1 (T16_15_14, [16 f3032ab3 15 29c94b25 14] --fix-shifts)
+[2026-12-20 22:26:01] done T16_15_14_core20_s1: [16 ddc32ab3 15 31d15b31 14] 0.1635615675 (10 s)
+[2026-12-20 22:26:01] start T16_15_13_core21_s1 (T16_15_13, [16 70fcd533 15 4e6a4697 13] --fix-shifts)
+[2026-12-20 22:26:11] done T16_15_13_core21_s1: [16 fafad533 15 1c6a4697 13] 0.1517881144 (10 s)
+[2026-12-20 22:26:11] start T16_15_12_core18_s1 (T16_15_12, [16 17c0d54b 15 9926b969 12] --fix-shifts)
+[2026-12-20 22:26:16] done T16_15_12_core18_s1: [16 57c8d54b 15 46263969 12] 0.1935624555 (5 s)
+[2026-12-20 22:26:16] start T16_15_14_core21_s1 (T16_15_14, [16 70fcd533 15 4e6a4697 14] --fix-shifts)
+[2026-12-20 22:26:21] done T16_15_14_core21_s1: [16 70fcd533 15 9a6c529b 14] 0.1441065965 (5 s)
+[2026-12-20 22:26:21] start T16_15_13_core22_s1 (T16_15_13, [16 17f73335 15 335a2d97 13] --fix-shifts)
+[2026-12-20 22:26:31] done T16_15_13_core22_s1: [16 64ff3335 15 b35a2d95 13] 0.1635611575 (10 s)
+[2026-12-20 22:26:31] start T16_15_12_core19_s1 (T16_15_12, [16 8b00b535 15 d6ca34d7 12] --fix-shifts)
+[2026-12-20 22:26:36] done T16_15_12_core19_s1: [16 5f08b535 15 d6ca3cd7 12] 0.2001147364 (5 s)
+[2026-12-20 22:26:36] start T16_15_14_core22_s1 (T16_15_14, [16 17f73335 15 335a2d97 14] --fix-shifts)
+[2026-12-20 22:26:41] done T16_15_14_core22_s1: [16 93ff3335 15 935a25af 14] 0.1392701376 (5 s)
+[2026-12-20 22:26:41] start T16_15_13_core23_s1 (T16_15_13, [16 98c0b54d 15 8eb634d7 13] --fix-shifts)
+[2026-12-20 22:26:51] done T16_15_13_core23_s1: [16 9880b54d 15 ccb63ca7 13] 0.1906323378 (10 s)
+[2026-12-20 22:26:51] start T16_15_12_core20_s1 (T16_15_12, [16 f3032ab3 15 29c94b25 12] --fix-shifts)
+[2026-12-20 22:26:56] done T16_15_12_core20_s1: [16 53012ab3 15 b5894b25 12] 0.2283601105 (5 s)
+[2026-12-20 22:26:56] start T16_15_14_core23_s1 (T16_15_14, [16 98c0b54d 15 8eb634d7 14] --fix-shifts)
+[2026-12-20 22:27:06] done T16_15_14_core23_s1: [16 75c0b54d 15 6ca2f4d7 14] 0.1377677048 (10 s)
+[2026-12-20 22:27:06] start T16_15_13_core24_s1 (T16_15_13, [16 24fcd535 15 2e35cb29 13] --fix-shifts)
+[2026-12-20 22:27:16] done T16_15_13_core24_s1: [16 7efd5535 15 8eb5c729 13] 0.1579394181 (10 s)
+[2026-12-20 22:27:16] start T16_15_12_core21_s1 (T16_15_12, [16 70fcd533 15 4e6a4697 12] --fix-shifts)
+[2026-12-20 22:27:21] done T16_15_12_core21_s1: [16 defcd533 15 dd2264b7 12] 0.1988919041 (5 s)
+[2026-12-20 22:27:21] start T16_15_14_core24_s1 (T16_15_14, [16 24fcd535 15 2e35cb29 14] --fix-shifts)
+[2026-12-20 22:27:26] done T16_15_14_core24_s1: [16 cefed535 15 6d15da6d 14] 0.1649903896 (5 s)
+[2026-12-20 22:27:26] start T16_15_13_core25_s1 (T16_15_13, [16 f8fcd54b 15 c89635a7 13] --fix-shifts)
+[2026-12-20 22:27:36] done T16_15_13_core25_s1: [16 e43cd54b 15 8c5631a7 13] 0.1538830236 (10 s)
+[2026-12-20 22:27:36] start T16_15_12_core22_s1 (T16_15_12, [16 17f73335 15 335a2d97 12] --fix-shifts)
+[2026-12-20 22:27:41] done T16_15_12_core22_s1: [16 9bf33335 15 66523997 12] 0.1806404973 (5 s)
+[2026-12-20 22:27:41] start T16_15_14_core25_s1 (T16_15_14, [16 f8fcd54b 15 c89635a7 14] --fix-shifts)
+[2026-12-20 22:27:51] done T16_15_14_core25_s1: [16 f0bc554b 15 b09b2527 14] 0.1493668324 (10 s)
+[2026-12-20 22:27:51] start T16_15_13_core26_s1 (T16_15_13, [16 33ec3335 15 e31a4b97 13] --fix-shifts)
+[2026-12-20 22:28:01] done T16_15_13_core26_s1: [16 8fecb335 15 6e9a4b97 13] 0.1642580940 (10 s)
+[2026-12-20 22:28:01] start T16_15_12_core23_s1 (T16_15_12, [16 98c0b54d 15 8eb634d7 12] --fix-shifts)
+[2026-12-20 22:28:06] done T16_15_12_core23_s1: [16 98c0b54d 15 36b73cd7 12] 0.2270649619 (5 s)
+[2026-12-20 22:28:06] start T16_15_14_core26_s1 (T16_15_14, [16 33ec3335 15 e31a4b97 14] --fix-shifts)
+[2026-12-20 22:28:16] done T16_15_14_core26_s1: [16 fbfcb335 15 c8b16cd7 14] 0.1352695270 (10 s)
+[2026-12-20 22:28:16] start T16_15_13_core27_s1 (T16_15_13, [16 6408ccd5 15 f159b597 13] --fix-shifts)
+[2026-12-20 22:28:21] done T16_15_13_core27_s1: [16 ec0cccd5 15 1169f197 13] 0.1579775313 (5 s)
+[2026-12-20 22:28:21] start T16_15_12_core24_s1 (T16_15_12, [16 24fcd535 15 2e35cb29 12] --fix-shifts)
+[2026-12-20 22:28:26] done T16_15_12_core24_s1: [16 98fed535 15 8ea5cb29 12] 0.2345505375 (5 s)
+[2026-12-20 22:28:26] start T16_15_14_core27_s1 (T16_15_14, [16 6408ccd5 15 f159b597 14] --fix-shifts)
+[2026-12-20 22:28:31] done T16_15_14_core27_s1: [16 fc08ccd5 15 11d16597 14] 0.1440920239 (5 s)
+[2026-12-20 22:28:31] start T16_15_13_core28_s1 (T16_15_13, [16 c0432ab3 15 b4a1b597 13] --fix-shifts)
+[2026-12-20 22:28:41] done T16_15_13_core28_s1: [16 e0432ab3 15 a627959b 13] 0.1614322239 (10 s)
+[2026-12-20 22:28:41] start T16_15_12_core25_s1 (T16_15_12, [16 f8fcd54b 15 c89635a7 12] --fix-shifts)
+[2026-12-20 22:28:51] done T16_15_12_core25_s1: [16 68305553 15 24e6bca7 12] 0.1562422330 (10 s)
+[2026-12-20 22:28:51] start T16_15_14_core28_s1 (T16_15_14, [16 c0432ab3 15 b4a1b597 14] --fix-shifts)
+[2026-12-20 22:29:01] done T16_15_14_core28_s1: [16 a3812ab3 15 f48524d7 14] 0.1313169427 (10 s)
+[2026-12-20 22:29:01] start T16_15_13_core29_s1 (T16_15_13, [16 e6fd2ab3 15 cc51b537 13] --fix-shifts)
+[2026-12-20 22:29:11] done T16_15_13_core29_s1: [16 9eff2ab3 15 6dd5c537 13] 0.1619486174 (10 s)
+[2026-12-20 22:29:11] start T16_15_12_core26_s1 (T16_15_12, [16 33ec3335 15 e31a4b97 12] --fix-shifts)
+[2026-12-20 22:29:16] done T16_15_12_core26_s1: [16 b3ee3335 15 895e5b97 12] 0.2024793186 (5 s)
+[2026-12-20 22:29:16] start T16_15_14_core29_s1 (T16_15_14, [16 e6fd2ab3 15 cc51b537 14] --fix-shifts)
+[2026-12-20 22:29:26] done T16_15_14_core29_s1: [16 a7bc2ab3 15 1652f537 14] 0.1476017441 (10 s)
+[2026-12-20 22:29:26] start T16_15_13_core30_s1 (T16_15_13, [16 1e06cd4b 15 cba8ca5d 13] --fix-shifts)
+[2026-12-20 22:29:36] done T16_15_13_core30_s1: [16 1206cd4b 15 ef28cd1d 13] 0.1625113885 (10 s)
+[2026-12-20 22:29:36] start T16_15_12_core27_s1 (T16_15_12, [16 6408ccd5 15 f159b597 12] --fix-shifts)
+[2026-12-20 22:29:46] done T16_15_12_core27_s1: [16 f408ccb5 15 f65cb597 12] 0.1986983537 (10 s)
+[2026-12-20 22:29:46] start T16_15_14_core30_s1 (T16_15_14, [16 1e06cd4b 15 cba8ca5d 14] --fix-shifts)
+[2026-12-20 22:29:56] done T16_15_14_core30_s1: [16 500ecd4b 15 2bb49a5d 14] 0.1391868235 (10 s)
+[2026-12-20 22:29:56] start T16_15_13_core31_s1 (T16_15_13, [16 e63f2ab3 15 748a3657 13] --fix-shifts)
+[2026-12-20 22:30:06] done T16_15_13_core31_s1: [16 2f2faab3 15 249a3a57 13] 0.1635739347 (10 s)
+[2026-12-20 22:30:06] start T16_15_12_core28_s1 (T16_15_12, [16 c0432ab3 15 b4a1b597 12] --fix-shifts)
+[2026-12-20 22:30:11] done T16_15_12_core28_s1: [16 e2432ab3 15 69b0b597 12] 0.1751130452 (5 s)
+[2026-12-20 22:30:11] start T16_15_14_core31_s1 (T16_15_14, [16 e63f2ab3 15 748a3657 14] --fix-shifts)
+[2026-12-20 22:30:16] done T16_15_14_core31_s1: [16 e63f2ab3 15 4d8b2c75 14] 0.1484479741 (5 s)
+[2026-12-20 22:30:16] start T16_15_13_gen0_s1 (T16_15_13, [16 e77fd54d 15 9c9dd48b 13] --fix-shifts)
+[2026-12-20 22:30:26] done T16_15_13_gen0_s1: [16 77eed54d 15 14a6f19b 13] 0.1873233483 (10 s)
+[2026-12-20 22:30:26] start T16_15_12_core29_s1 (T16_15_12, [16 e6fd2ab3 15 cc51b537 12] --fix-shifts)
+[2026-12-20 22:30:36] done T16_15_12_core29_s1: [16 8cff2ad3 15 9231b537 12] 0.1803015006 (10 s)
+[2026-12-20 22:30:36] start T16_15_14_gen0_s1 (T16_15_14, [16 e77fd54d 15 9c9dd48b 14] --fix-shifts)
+[2026-12-20 22:30:46] done T16_15_14_gen0_s1: [16 23bf554d 15 f6cdd693 14] 0.1475611070 (10 s)
+[2026-12-20 22:30:46] start T16_15_13_gen1_s1 (T16_15_13, [16 81ec3533 15 4d3931cb 13] --fix-shifts)
+[2026-12-20 22:30:56] done T16_15_13_gen1_s1: [16 d1bf2d33 15 4c3536cb 13] 0.1684969166 (10 s)
+[2026-12-20 22:30:56] start T16_15_12_core30_s1 (T16_15_12, [16 1e06cd4b 15 cba8ca5d 12] --fix-shifts)
+[2026-12-20 22:31:01] done T16_15_12_core30_s1: [16 1206cd4b 15 a86cea5d 12] 0.1991644448 (5 s)
+[2026-12-20 22:31:01] start T16_15_14_gen1_s1 (T16_15_14, [16 81ec3533 15 4d3931cb 14] --fix-shifts)
+[2026-12-20 22:31:11] done T16_15_14_gen1_s1: [16 13eeb533 15 213925cb 14] 0.1442185458 (10 s)
+[2026-12-20 22:31:11] start T16_15_13_gen2_s1 (T16_15_13, [16 240e4d2b 15 52895159 13] --fix-shifts)
+[2026-12-20 22:31:21] done T16_15_13_gen2_s1: [16 c31c4d2b 15 9e99b959 13] 0.1593196993 (10 s)
+[2026-12-20 22:31:21] start T16_15_12_core31_s1 (T16_15_12, [16 e63f2ab3 15 748a3657 12] --fix-shifts)
+[2026-12-20 22:31:31] done T16_15_12_core31_s1: [16 48374ab3 15 ce4a3657 12] 0.2176439267 (10 s)
+[2026-12-20 22:31:31] start T16_15_14_gen2_s1 (T16_15_14, [16 240e4d2b 15 52895159 14] --fix-shifts)
+[2026-12-20 22:31:41] done T16_15_14_gen2_s1: [16 0108cd2b 15 da8b1959 14] 0.1620669098 (10 s)
+[2026-12-20 22:31:41] start T16_15_13_gen3_s1 (T16_15_13, [16 e0482cab 15 44e2b519 13] --fix-shifts)
+[2026-12-20 22:31:51] done T16_15_13_gen3_s1: [16 a0c8acab 15 7432b74d 13] 0.1855476621 (10 s)
+[2026-12-20 22:31:51] start T16_15_12_gen0_s1 (T16_15_12, [16 e77fd54d 15 9c9dd48b 12] --fix-shifts)
+[2026-12-20 22:31:57] done T16_15_12_gen0_s1: [16 a37ed55d 15 39149c9b 12] 0.2257838427 (5 s)
+[2026-12-20 22:31:57] start T16_15_14_gen3_s1 (T16_15_14, [16 e0482cab 15 44e2b519 14] --fix-shifts)
+[2026-12-20 22:32:02] done T16_15_14_gen3_s1: [16 0c1c2cab 15 6562e519 14] 0.1764020551 (5 s)
+[2026-12-20 22:32:02] start T16_15_13_gen4_s1 (T16_15_13, [16 2603b54b 15 2d185197 13] --fix-shifts)
+[2026-12-20 22:32:07] done T16_15_13_gen4_s1: [16 f703b54b 15 69185395 13] 0.1770049480 (5 s)
+[2026-12-20 22:32:07] start T16_15_12_gen1_s1 (T16_15_12, [16 81ec3533 15 4d3931cb 12] --fix-shifts)
+[2026-12-20 22:32:17] done T16_15_12_gen1_s1: [16 20bc3533 15 693859cb 12] 0.2454019382 (10 s)
+[2026-12-20 22:32:17] start T16_15_14_gen4_s1 (T16_15_14, [16 2603b54b 15 2d185197 14] --fix-shifts)
+[2026-12-20 22:32:22] done T16_15_14_gen4_s1: [16 3703b54b 15 893c559d 14] 0.1805812196 (5 s)
+[2026-12-20 22:32:22] start T16_15_13_gen5_s1 (T16_15_13, [16 5007532d 15 cdc9c963 13] --fix-shifts)
+[2026-12-20 22:32:32] done T16_15_13_gen5_s1: [16 e0cf532d 15 ad48c963 13] 0.1632108533 (10 s)
+[2026-12-20 22:32:32] start T16_15_12_gen2_s1 (T16_15_12, [16 240e4d2b 15 52895159 12] --fix-shifts)
+[2026-12-20 22:32:42] done T16_15_12_gen2_s1: [16 b01eacab 15 52984a59 12] 0.2271396256 (10 s)
+[2026-12-20 22:32:42] start T16_15_14_gen5_s1 (T16_15_14, [16 5007532d 15 cdc9c963 14] --fix-shifts)
+[2026-12-20 22:32:52] done T16_15_14_gen5_s1: [16 300f532d 15 6d91e573 14] 0.1340719525 (10 s)
+[2026-12-20 22:32:52] start T16_15_13_gen6_s1 (T16_15_13, [16 79c04cb3 15 8aecb363 13] --fix-shifts)
+[2026-12-20 22:33:02] done T16_15_13_gen6_s1: [16 f6c24cb3 15 4466bb63 13] 0.1898205853 (10 s)
+[2026-12-20 22:33:02] start T16_15_12_gen3_s1 (T16_15_12, [16 e0482cab 15 44e2b519 12] --fix-shifts)
+[2026-12-20 22:33:07] done T16_15_12_gen3_s1: [16 50d8aca9 15 e6e6a51b 12] 0.2415355173 (5 s)
+[2026-12-20 22:33:07] start T16_15_14_gen6_s1 (T16_15_14, [16 79c04cb3 15 8aecb363 14] --fix-shifts)
+[2026-12-20 22:33:17] done T16_15_14_gen6_s1: [16 fd80cab3 15 0a645b23 14] 0.1373019884 (10 s)
+[2026-12-20 22:33:17] start T16_15_13_gen7_s1 (T16_15_13, [16 bfd3b34d 15 2b34399d 13] --fix-shifts)
+[2026-12-20 22:33:27] done T16_15_13_gen7_s1: [16 dbd3b34d 15 7c6cb9d5 13] 0.1937873030 (10 s)
+[2026-12-20 22:33:27] start T16_15_12_gen4_s1 (T16_15_12, [16 2603b54b 15 2d185197 12] --fix-shifts)
+[2026-12-20 22:33:32] done T16_15_12_gen4_s1: [16 ac40b54b 15 4d914597 12] 0.2461174553 (5 s)
+[2026-12-20 22:33:32] start T16_15_14_gen7_s1 (T16_15_14, [16 bfd3b34d 15 2b34399d 14] --fix-shifts)
+[2026-12-20 22:33:42] done T16_15_14_gen7_s1: [16 df41334d 15 2d746d9d 14] 0.1627499625 (10 s)
+[2026-12-20 22:33:42] start T16_15_12_gen5_s1 (T16_15_12, [16 5007532d 15 cdc9c963 12] --fix-shifts)
+[2026-12-20 22:33:47] done T16_15_12_gen5_s1: [16 f203532d 15 cce5db47 12] 0.2088006838 (5 s)
+[2026-12-20 22:33:47] start T16_15_12_gen6_s1 (T16_15_12, [16 79c04cb3 15 8aecb363 12] --fix-shifts)
+[2026-12-20 22:33:52] done T16_15_12_gen6_s1: [16 5fd04d33 15 5aea2347 12] 0.2431083676 (5 s)
+[2026-12-20 22:33:52] start T16_15_12_gen7_s1 (T16_15_12, [16 bfd3b34d 15 2b34399d 12] --fix-shifts)
+[2026-12-20 22:34:02] done T16_15_12_gen7_s1: [16 7f42b34d 15 6dd6b997 12] 0.2126002769 (10 s)
+[2026-12-20 22:34:02] all jobs done
+16/15/14 race: descend [16 750732cb 15 42d72537 14]
+scored 1 configs  [0.3s]
+16_15_14/race_32cb_2537: start [16 750732cb 15 42d72537 14] 0.12931
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.4s]
+  round 0 m1: [16 750732cb 15 0cd72537 14] 0.12409 [136s, 3040 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.3s]
+  round 0 m0: [16 750732cb 15 0cd72537 14] 0.12409 [136s, 6079 scored]
+16/15/14 raceN0: descend [16 8af8cd35 15 0cd72537 14]
+scored 1 configs  [0.2s]
+16_15_14/raceN0_cd35_2537: start [16 8af8cd35 15 0cd72537 14] 0.13232
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 8af8cd35 15 0cd72537 14] 0.13232 [136s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m0: [16 9cf8cd35 15 0cd72537 14] 0.12758 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 9cf8cd35 15 0cd72537 14] 0.12758 [135s, 9118 scored]
+16/15/14 raceN1: descend [16 750732cb 15 f328dac9 14]
+scored 1 configs  [0.3s]
+16_15_14/raceN1_32cb_dac9: start [16 750732cb 15 f328dac9 14] 0.13450
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 750732cb 15 f328dac9 14] 0.13450 [135s, 3040 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 750732cb 15 f328dac9 14] 0.13450 [135s, 6079 scored]
+16/15/14 race: descend [16 760f3553 15 26521a93 14]
+scored 1 configs  [0.2s]
+16_15_14/race_3553_1a93: start [16 760f3553 15 26521a93 14] 0.12990
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 760f3553 15 c5b21a93 14] 0.12939 [135s, 3040 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 760f3553 15 c5b21a93 14] 0.12939 [135s, 6079 scored]
+16/15/14 raceN0: descend [16 89f0caad 15 c5b21a93 14]
+scored 1 configs  [0.2s]
+16_15_14/raceN0_caad_1a93: start [16 89f0caad 15 c5b21a93 14] 0.14292
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 89f0caad 15 c5b21a93 14] 0.14292 [135s, 3040 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 eef0caad 15 c5b21a93 14] 0.13521 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 1 m1: [16 eef0caad 15 26521a93 14] 0.13404 [135s, 9118 scored]
+scored 2047 configs  [91.2s]
+scored 991 configs  [44.3s]
+  round 1 m0: [16 eef0caad 15 26521a93 14] 0.13404 [136s, 12156 scored]
+16/15/14 raceN1: descend [16 760f3553 15 3a4de56d 14]
+scored 1 configs  [0.2s]
+16_15_14/raceN1_3553_e56d: start [16 760f3553 15 3a4de56d 14] 0.14167
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 760f3553 15 3a4de56d 14] 0.14167 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m0: [16 4a0f3553 15 3a4de56d 14] 0.12922 [135s, 6079 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 4a0f3553 15 aa4de56d 14] 0.12901 [135s, 9118 scored]
+scored 2047 configs  [91.0s]
+scored 991 configs  [44.2s]
+  round 1 m0: [16 4a0f3553 15 aa4de56d 14] 0.12901 [135s, 12156 scored]
+16/15/14 race: descend [16 a3812ab3 15 f48524d7 14]
+scored 1 configs  [0.2s]
+16_15_14/race_2ab3_24d7: start [16 a3812ab3 15 f48524d7 14] 0.13132
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 a3812ab3 15 138524d7 14] 0.13071 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 8d812ab3 15 138524d7 14] 0.12046 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 8d812ab3 15 138524d7 14] 0.12046 [135s, 9118 scored]
+16/15/14 raceN0: descend [16 727ed54d 15 138524d7 14]
+scored 1 configs  [0.2s]
+16_15_14/raceN0_d54d_24d7: start [16 727ed54d 15 138524d7 14] 0.14403
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 727ed54d 15 138524d7 14] 0.14403 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m0: [16 0102d54d 15 138524d7 14] 0.12601 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 1 m1: [16 0102d54d 15 338524d7 14] 0.12596 [135s, 9118 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m0: [16 0102d54d 15 338524d7 14] 0.12596 [135s, 12157 scored]
+16/15/14 raceN1: descend [16 8d812ab3 15 ec7adb29 14]
+scored 1 configs  [0.3s]
+16_15_14/raceN1_2ab3_db29: start [16 8d812ab3 15 ec7adb29 14] 0.12634
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 8d812ab3 15 ec7adb29 14] 0.12634 [136s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 617f2ab3 15 ec7adb29 14] 0.12321 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 617f2ab3 15 547adb29 14] 0.12268 [135s, 9118 scored]
+scored 2047 configs  [90.9s]
+scored 991 configs  [44.1s]
+  round 1 m0: [16 e17f2ab3 15 547adb29 14] 0.12261 [135s, 12156 scored]
+scored 2047 configs  [90.9s]
+scored 991 configs  [44.1s]
+  round 2 m1: [16 e17f2ab3 15 547adb29 14] 0.12261 [135s, 15194 scored]
+16/15/14 race: descend [16 ecbf2acb 15 12daf5a7 14]
+scored 1 configs  [0.2s]
+16_15_14/race_2acb_f5a7: start [16 ecbf2acb 15 12daf5a7 14] 0.13356
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 ecbf2acb 15 2d1af5a7 14] 0.13095 [135s, 3040 scored]
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 ecbf2acb 15 2d1af5a7 14] 0.13095 [135s, 6079 scored]
+16/15/14 raceN0: descend [16 1340d535 15 2d1af5a7 14]
+scored 1 configs  [0.2s]
+16_15_14/raceN0_d535_f5a7: start [16 1340d535 15 2d1af5a7 14] 0.14658
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 1340d535 15 94daf5a7 14] 0.13714 [135s, 3040 scored]
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 4ec0d535 15 94daf5a7 14] 0.12856 [135s, 6079 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 4ec0d535 15 94daf5a7 14] 0.12856 [135s, 9118 scored]
+16/15/14 raceN1: descend [16 ecbf2acb 15 d2e50a59 14]
+scored 1 configs  [0.3s]
+16_15_14/raceN1_2acb_0a59: start [16 ecbf2acb 15 d2e50a59 14] 0.13639
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 ecbf2acb 15 d2e50a59 14] 0.13639 [135s, 3040 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 0cbf2acb 15 d2e50a59 14] 0.13403 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 0cbf2acb 15 52e50a59 14] 0.13402 [135s, 9118 scored]
+scored 2047 configs  [90.9s]
+scored 991 configs  [44.1s]
+  round 1 m0: [16 0cbf2acb 15 52e50a59 14] 0.13402 [135s, 12156 scored]
+16/15/14 front: descend [16 750732cb 15 42d72537 14]
+scored 1 configs  [0.2s]
+16_15_14/front_32cb_2537: start [16 750732cb 15 42d72537 14] 0.12931
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 750732cb 15 0cd72537 14] 0.12409 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m0: [16 750732cb 15 0cd72537 14] 0.12409 [135s, 6079 scored]
+16/15/14 frontN0: descend [16 8af8cd35 15 0cd72537 14]
+scored 1 configs  [0.2s]
+16_15_14/frontN0_cd35_2537: start [16 8af8cd35 15 0cd72537 14] 0.13232
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 8af8cd35 15 0cd72537 14] 0.13232 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 9cf8cd35 15 0cd72537 14] 0.12758 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 9cf8cd35 15 0cd72537 14] 0.12758 [135s, 9118 scored]
+16/15/14 frontN1: descend [16 750732cb 15 f328dac9 14]
+scored 1 configs  [0.2s]
+16_15_14/frontN1_32cb_dac9: start [16 750732cb 15 f328dac9 14] 0.13450
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 750732cb 15 f328dac9 14] 0.13450 [136s, 3040 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.3s]
+  round 0 m0: [16 750732cb 15 f328dac9 14] 0.13450 [136s, 6079 scored]
+16/15/14 front: descend [16 760f3553 15 26521a93 14]
+scored 1 configs  [0.3s]
+16_15_14/front_3553_1a93: start [16 760f3553 15 26521a93 14] 0.12990
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 760f3553 15 c5b21a93 14] 0.12939 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 760f3553 15 c5b21a93 14] 0.12939 [135s, 6079 scored]
+16/15/14 frontN0: descend [16 89f0caad 15 c5b21a93 14]
+scored 1 configs  [0.2s]
+16_15_14/frontN0_caad_1a93: start [16 89f0caad 15 c5b21a93 14] 0.14292
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 89f0caad 15 c5b21a93 14] 0.14292 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 eef0caad 15 c5b21a93 14] 0.13521 [135s, 6079 scored]
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 eef0caad 15 26521a93 14] 0.13404 [135s, 9118 scored]
+scored 2047 configs  [91.0s]
+scored 991 configs  [44.1s]
+  round 1 m0: [16 eef0caad 15 26521a93 14] 0.13404 [135s, 12156 scored]
+16/15/14 frontN1: descend [16 760f3553 15 3a4de56d 14]
+scored 1 configs  [0.2s]
+16_15_14/frontN1_3553_e56d: start [16 760f3553 15 3a4de56d 14] 0.14167
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 760f3553 15 3a4de56d 14] 0.14167 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 4a0f3553 15 3a4de56d 14] 0.12922 [135s, 6079 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 4a0f3553 15 aa4de56d 14] 0.12901 [135s, 9118 scored]
+scored 2047 configs  [90.9s]
+scored 991 configs  [44.1s]
+  round 1 m0: [16 4a0f3553 15 aa4de56d 14] 0.12901 [135s, 12156 scored]
+16/15/13 race: descend [16 6fbf2ab3 15 d9322d37 13]
+scored 1 configs  [0.2s]
+16_15_13/race_2ab3_2d37: start [16 6fbf2ab3 15 d9322d37 13] 0.13109
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 6fbf2ab3 15 d9322d37 13] 0.13109 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 dcff2ab3 15 d9322d37 13] 0.12641 [135s, 6079 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 dcff2ab3 15 d9322d37 13] 0.12641 [135s, 9118 scored]
+16/15/13 raceN0: descend [16 2300d54d 15 d9322d37 13]
+scored 1 configs  [0.2s]
+16_15_13/raceN0_d54d_2d37: start [16 2300d54d 15 d9322d37 13] 0.16270
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 2300d54d 15 d9322d37 13] 0.16270 [135s, 3040 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 e480d54d 15 d9322d37 13] 0.13763 [135s, 6079 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 e480d54d 15 79322d37 13] 0.13735 [135s, 9118 scored]
+scored 2047 configs  [91.2s]
+scored 991 configs  [44.1s]
+  round 1 m0: [16 e480d54d 15 79322d37 13] 0.13735 [135s, 12156 scored]
+16/15/13 raceN1: descend [16 dcff2ab3 15 26cdd2c9 13]
+scored 1 configs  [0.3s]
+16_15_13/raceN1_2ab3_d2c9: start [16 dcff2ab3 15 26cdd2c9 13] 0.13665
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 dcff2ab3 15 26cdd2c9 13] 0.13665 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m0: [16 0c3f2ab3 15 26cdd2c9 13] 0.12897 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 0c3f2ab3 15 26cdd2c9 13] 0.12897 [135s, 9118 scored]
+16/15/13 race: descend [16 21012ab3 15 f9c94725 13]
+scored 1 configs  [0.3s]
+16_15_13/race_2ab3_4725: start [16 21012ab3 15 f9c94725 13] 0.14512
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 21012ab3 15 f9c94725 13] 0.14512 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 a1ef2ab3 15 f9c94725 13] 0.14250 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 a1ef2ab3 15 b9c94725 13] 0.14190 [135s, 9118 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.3s]
+  round 1 m0: [16 a1ef2ab3 15 b9c94725 13] 0.14190 [135s, 12157 scored]
+16/15/13 raceN0: descend [16 5e10d54d 15 b9c94725 13]
+scored 1 configs  [0.2s]
+16_15_13/raceN0_d54d_4725: start [16 5e10d54d 15 b9c94725 13] 0.17357
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 5e10d54d 15 b9c94725 13] 0.17357 [135s, 3040 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 fc00d54d 15 b9c94725 13] 0.14820 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 1 m1: [16 fc00d54d 15 39c94725 13] 0.14756 [135s, 9118 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m0: [16 1bfcd54d 15 39c94725 13] 0.14429 [135s, 12157 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 2 m1: [16 1bfcd54d 15 e9c94725 13] 0.14421 [135s, 15196 scored]
+scored 2047 configs  [90.9s]
+scored 991 configs  [44.1s]
+  round 2 m0: [16 1bfcd54d 15 e9c94725 13] 0.14421 [135s, 18234 scored]
+16/15/13 raceN1: descend [16 a1ef2ab3 15 4636b8db 13]
+scored 1 configs  [0.2s]
+16_15_13/raceN1_2ab3_b8db: start [16 a1ef2ab3 15 4636b8db 13] 0.14949
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 a1ef2ab3 15 4636b8db 13] 0.14949 [135s, 3040 scored]
+scored 2047 configs  [91.3s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 a1ef2ab3 15 4636b8db 13] 0.14949 [136s, 6079 scored]
+16/15/13 race: descend [16 fafad533 15 1c6a4697 13]
+scored 1 configs  [0.3s]
+16_15_13/race_d533_4697: start [16 fafad533 15 1c6a4697 13] 0.15179
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 fafad533 15 716a4697 13] 0.14869 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 dafed533 15 716a4697 13] 0.14746 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 dafed533 15 716a4697 13] 0.14746 [135s, 9118 scored]
+16/15/13 raceN0: descend [16 25012acd 15 716a4697 13]
+scored 1 configs  [0.2s]
+16_15_13/raceN0_2acd_4697: start [16 25012acd 15 716a4697 13] 0.15200
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 25012acd 15 716a4697 13] 0.15200 [135s, 3040 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 e1012acd 15 716a4697 13] 0.14964 [135s, 6079 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.3s]
+  round 1 m1: [16 e1012acd 15 b1c94697 13] 0.14668 [136s, 9118 scored]
+scored 2047 configs  [90.9s]
+scored 991 configs  [44.2s]
+  round 1 m0: [16 e1012acd 15 b1c94697 13] 0.14668 [135s, 12156 scored]
+16/15/13 raceN1: descend [16 dafed533 15 8e95b969 13]
+scored 1 configs  [0.3s]
+16_15_13/raceN1_d533_b969: start [16 dafed533 15 8e95b969 13] 0.15930
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 dafed533 15 8e95b969 13] 0.15930 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 5702d533 15 8e95b969 13] 0.14746 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 5702d533 15 6d66b969 13] 0.14611 [135s, 9118 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.3s]
+  round 1 m0: [16 1702d533 15 6d66b969 13] 0.14554 [135s, 12157 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.3s]
+  round 2 m1: [16 1702d533 15 6d66b969 13] 0.14554 [135s, 15196 scored]
+16/15/13 race: descend [16 e43cd54b 15 8c5631a7 13]
+scored 1 configs  [0.2s]
+16_15_13/race_d54b_31a7: start [16 e43cd54b 15 8c5631a7 13] 0.15388
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 e43cd54b 15 cbb631a7 13] 0.15388 [135s, 3040 scored]
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.4s]
+  round 0 m0: [16 bc40d54b 15 cbb631a7 13] 0.14880 [136s, 6079 scored]
+scored 2047 configs  [91.3s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 bc40d54b 15 735631a7 13] 0.14157 [136s, 9118 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m0: [16 5c40d54b 15 735631a7 13] 0.14022 [135s, 12157 scored]
+scored 2047 configs  [90.9s]
+scored 991 configs  [44.1s]
+  round 2 m1: [16 5c40d54b 15 735631a7 13] 0.14022 [135s, 15195 scored]
+16/15/13 raceN0: descend [16 a3bf2ab5 15 735631a7 13]
+scored 1 configs  [0.3s]
+16_15_13/raceN0_2ab5_31a7: start [16 a3bf2ab5 15 735631a7 13] 0.15050
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 a3bf2ab5 15 735631a7 13] 0.15050 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 5c3f2ab5 15 735631a7 13] 0.14933 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 5c3f2ab5 15 735631a7 13] 0.14933 [135s, 9118 scored]
+16/15/13 raceN1: descend [16 5c40d54b 15 8ca9ce59 13]
+scored 1 configs  [0.3s]
+16_15_13/raceN1_d54b_ce59: start [16 5c40d54b 15 8ca9ce59 13] 0.14493
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 5c40d54b 15 8ca9ce59 13] 0.14493 [135s, 3040 scored]
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 e440d54b 15 8ca9ce59 13] 0.14330 [135s, 6079 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.3s]
+  round 1 m1: [16 e440d54b 15 8ca9ce59 13] 0.14330 [136s, 9118 scored]
+16/15/13 front: descend [16 efbf2ab3 15 69b22d37 13]
+scored 1 configs  [0.2s]
+16_15_13/front_2ab3_2d37: start [16 efbf2ab3 15 69b22d37 13] 0.13414
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 efbf2ab3 15 d9322d37 13] 0.13123 [136s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m0: [16 dcff2ab3 15 d9322d37 13] 0.12641 [135s, 6079 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.3s]
+  round 1 m1: [16 dcff2ab3 15 d9322d37 13] 0.12641 [135s, 9118 scored]
+16/15/13 frontN0: descend [16 2300d54d 15 d9322d37 13]
+scored 1 configs  [0.3s]
+16_15_13/frontN0_d54d_2d37: start [16 2300d54d 15 d9322d37 13] 0.16270
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 2300d54d 15 d9322d37 13] 0.16270 [135s, 3040 scored]
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 e480d54d 15 d9322d37 13] 0.13763 [135s, 6079 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 e480d54d 15 79322d37 13] 0.13735 [135s, 9118 scored]
+scored 2047 configs  [90.9s]
+scored 991 configs  [44.1s]
+  round 1 m0: [16 e480d54d 15 79322d37 13] 0.13735 [135s, 12156 scored]
+16/15/13 frontN1: descend [16 dcff2ab3 15 26cdd2c9 13]
+scored 1 configs  [0.2s]
+16_15_13/frontN1_2ab3_d2c9: start [16 dcff2ab3 15 26cdd2c9 13] 0.13665
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 dcff2ab3 15 26cdd2c9 13] 0.13665 [135s, 3040 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 0c3f2ab3 15 26cdd2c9 13] 0.12897 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 0c3f2ab3 15 26cdd2c9 13] 0.12897 [135s, 9118 scored]
+16/15/12 race: descend [16 7008cccb 15 c990b597 12]
+scored 1 configs  [0.3s]
+16_15_12/race_cccb_b597: start [16 7008cccb 15 c990b597 12] 0.15083
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 7008cccb 15 c990b597 12] 0.15083 [136s, 3040 scored]
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 7008cccb 15 c990b597 12] 0.15083 [135s, 6079 scored]
+16/15/12 raceN0: descend [16 8ff73335 15 c990b597 12]
+scored 1 configs  [0.3s]
+16_15_12/raceN0_3335_b597: start [16 8ff73335 15 c990b597 12] 0.15977
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 8ff73335 15 c990b597 12] 0.15977 [135s, 3040 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 2ff73335 15 c990b597 12] 0.14772 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 2ff73335 15 c990b597 12] 0.14772 [135s, 9118 scored]
+16/15/12 raceN1: descend [16 7008cccb 15 366f4a69 12]
+scored 1 configs  [0.2s]
+16_15_12/raceN1_cccb_4a69: start [16 7008cccb 15 366f4a69 12] 0.16996
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 7008cccb 15 366f4a69 12] 0.16996 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m0: [16 d008cccb 15 366f4a69 12] 0.16881 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 d008cccb 15 366f4a69 12] 0.16881 [135s, 9118 scored]
+16/15/12 race: descend [16 68305553 15 24e6bca7 12]
+scored 1 configs  [0.3s]
+16_15_12/race_5553_bca7: start [16 68305553 15 24e6bca7 12] 0.15624
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 68305553 15 24e6bca7 12] 0.15624 [136s, 3040 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.3s]
+  round 0 m0: [16 a23f5553 15 24e6bca7 12] 0.15175 [135s, 6079 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 a23f5553 15 2ee6bca7 12] 0.15087 [135s, 9118 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 1 m0: [16 a23f5553 15 2ee6bca7 12] 0.15087 [135s, 12157 scored]
+16/15/12 raceN0: descend [16 5dc0aaad 15 2ee6bca7 12]
+scored 1 configs  [0.2s]
+16_15_12/raceN0_aaad_bca7: start [16 5dc0aaad 15 2ee6bca7 12] 0.19185
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 5dc0aaad 15 2ee6bca7 12] 0.19185 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m0: [16 90c3aaad 15 2ee6bca7 12] 0.16753 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 90c3aaad 15 24e6bca7 12] 0.16693 [135s, 9118 scored]
+scored 2047 configs  [90.9s]
+scored 991 configs  [44.1s]
+  round 1 m0: [16 7ec0aaad 15 24e6bca7 12] 0.16601 [135s, 12156 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 2 m1: [16 7ec0aaad 15 e4e6bca7 12] 0.16561 [135s, 15195 scored]
+scored 2047 configs  [90.9s]
+scored 991 configs  [44.1s]
+  round 2 m0: [16 7ec0aaad 15 e4e6bca7 12] 0.16561 [135s, 18233 scored]
+16/15/12 raceN1: descend [16 a23f5553 15 d1194359 12]
+scored 1 configs  [0.2s]
+16_15_12/raceN1_5553_4359: start [16 a23f5553 15 d1194359 12] 0.17980
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 a23f5553 15 d1194359 12] 0.17980 [135s, 3040 scored]
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 6fbf5553 15 d1194359 12] 0.15528 [135s, 6079 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 6fbf5553 15 d1194359 12] 0.15528 [135s, 9118 scored]
+16/15/12 race: descend [16 f0094ccb 15 2e90b597 12]
+scored 1 configs  [0.3s]
+16_15_12/race_4ccb_b597: start [16 f0094ccb 15 2e90b597 12] 0.16254
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 f0094ccb 15 c990b597 12] 0.15680 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 f0094ccb 15 c990b597 12] 0.15680 [135s, 6079 scored]
+16/15/12 raceN0: descend [16 0ff6b335 15 c990b597 12]
+scored 1 configs  [0.3s]
+16_15_12/raceN0_b335_b597: start [16 0ff6b335 15 c990b597 12] 0.17310
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 0ff6b335 15 c990b597 12] 0.17310 [135s, 3040 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 a408b335 15 c990b597 12] 0.16379 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 a408b335 15 3270b597 12] 0.16358 [135s, 9118 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 1 m0: [16 6408b335 15 3270b597 12] 0.16344 [135s, 12157 scored]
+scored 2047 configs  [91.2s]
+scored 991 configs  [44.1s]
+  round 2 m1: [16 6408b335 15 3270b597 12] 0.16344 [135s, 15195 scored]
+16/15/12 raceN1: descend [16 f0094ccb 15 366f4a69 12]
+scored 1 configs  [0.2s]
+16_15_12/raceN1_4ccb_4a69: start [16 f0094ccb 15 366f4a69 12] 0.18298
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 f0094ccb 15 366f4a69 12] 0.18298 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m0: [16 f43e4ccb 15 366f4a69 12] 0.17879 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 1 m1: [16 f43e4ccb 15 366f4a69 12] 0.17879 [135s, 9118 scored]
+16/15/12 race: descend [16 e2432ab3 15 69b0b597 12]
+scored 1 configs  [0.2s]
+16_15_12/race_2ab3_b597: start [16 e2432ab3 15 69b0b597 12] 0.17511
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 e2432ab3 15 c9b0b597 12] 0.17480 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 02432ab3 15 c9b0b597 12] 0.17423 [135s, 6079 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 02432ab3 15 c9b0b597 12] 0.17423 [135s, 9118 scored]
+16/15/12 raceN0: descend [16 fdbcd54d 15 c9b0b597 12]
+scored 1 configs  [0.2s]
+16_15_12/raceN0_d54d_b597: start [16 fdbcd54d 15 c9b0b597 12] 0.26899
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 fdbcd54d 15 c9b0b597 12] 0.26899 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 883cd54d 15 c9b0b597 12] 0.17774 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 883cd54d 15 c9b0b597 12] 0.17774 [135s, 9118 scored]
+16/15/12 raceN1: descend [16 02432ab3 15 364f4a69 12]
+scored 1 configs  [0.2s]
+16_15_12/raceN1_2ab3_4a69: start [16 02432ab3 15 364f4a69 12] 0.20962
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 02432ab3 15 364f4a69 12] 0.20962 [135s, 3040 scored]
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 00432ab3 15 364f4a69 12] 0.19658 [135s, 6079 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 00432ab3 15 364f4a69 12] 0.19658 [135s, 9118 scored]
+16/15/12 front: descend [16 7008cccb 15 c990b597 12]
+scored 1 configs  [0.2s]
+16_15_12/front_cccb_b597: start [16 7008cccb 15 c990b597 12] 0.15083
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 7008cccb 15 c990b597 12] 0.15083 [135s, 3040 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 7008cccb 15 c990b597 12] 0.15083 [135s, 6079 scored]
+16/15/12 frontN0: descend [16 8ff73335 15 c990b597 12]
+scored 1 configs  [0.3s]
+16_15_12/frontN0_3335_b597: start [16 8ff73335 15 c990b597 12] 0.15977
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 8ff73335 15 c990b597 12] 0.15977 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 2ff73335 15 c990b597 12] 0.14772 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 2ff73335 15 c990b597 12] 0.14772 [135s, 9118 scored]
+16/15/12 frontN1: descend [16 7008cccb 15 366f4a69 12]
+scored 1 configs  [0.3s]
+16_15_12/frontN1_cccb_4a69: start [16 7008cccb 15 366f4a69 12] 0.16996
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 7008cccb 15 366f4a69 12] 0.16996 [135s, 3040 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 d008cccb 15 366f4a69 12] 0.16881 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 d008cccb 15 366f4a69 12] 0.16881 [135s, 9118 scored]
+16/15/12 front: descend [16 f0094ccb 15 2e90b597 12]
+scored 1 configs  [0.2s]
+16_15_12/front_4ccb_b597: start [16 f0094ccb 15 2e90b597 12] 0.16254
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 f0094ccb 15 c990b597 12] 0.15680 [135s, 3040 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.3s]
+  round 0 m0: [16 f0094ccb 15 c990b597 12] 0.15680 [136s, 6079 scored]
+16/15/12 frontN0: descend [16 0ff6b335 15 c990b597 12]
+scored 1 configs  [0.2s]
+16_15_12/frontN0_b335_b597: start [16 0ff6b335 15 c990b597 12] 0.17310
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 0ff6b335 15 c990b597 12] 0.17310 [135s, 3040 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.3s]
+  round 0 m0: [16 a408b335 15 c990b597 12] 0.16379 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 a408b335 15 3270b597 12] 0.16358 [135s, 9118 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m0: [16 6408b335 15 3270b597 12] 0.16344 [135s, 12157 scored]
+scored 2047 configs  [90.9s]
+scored 991 configs  [44.1s]
+  round 2 m1: [16 6408b335 15 3270b597 12] 0.16344 [135s, 15195 scored]
+16/15/12 frontN1: descend [16 f0094ccb 15 366f4a69 12]
+scored 1 configs  [0.2s]
+16_15_12/frontN1_4ccb_4a69: start [16 f0094ccb 15 366f4a69 12] 0.18298
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 f0094ccb 15 366f4a69 12] 0.18298 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 f43e4ccb 15 366f4a69 12] 0.17879 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 f43e4ccb 15 366f4a69 12] 0.17879 [135s, 9118 scored]
+16/15/12 front: descend [16 7470aaad 15 3e521593 12]
+scored 1 configs  [0.2s]
+16_15_12/front_aaad_1593: start [16 7470aaad 15 3e521593 12] 0.20469
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 7470aaad 15 c6521593 12] 0.20145 [135s, 3040 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 e080aaad 15 c6521593 12] 0.18922 [135s, 6079 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 e080aaad 15 8d921593 12] 0.18503 [135s, 9118 scored]
+scored 2046 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m0: [16 e080aaad 15 8d921593 12] 0.18503 [135s, 12156 scored]
+16/15/12 frontN0: descend [16 1f7f5553 15 8d921593 12]
+scored 1 configs  [0.2s]
+16_15_12/frontN0_5553_1593: start [16 1f7f5553 15 8d921593 12] 0.19896
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 1f7f5553 15 464e1593 12] 0.19787 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 6dff5553 15 464e1593 12] 0.18690 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 6dff5553 15 c5921593 12] 0.18294 [135s, 9118 scored]
+scored 2047 configs  [91.0s]
+scored 991 configs  [44.2s]
+  round 1 m0: [16 adff5553 15 c5921593 12] 0.18286 [135s, 12156 scored]
+scored 2047 configs  [91.2s]
+scored 991 configs  [44.2s]
+  round 2 m1: [16 adff5553 15 c5921593 12] 0.18286 [135s, 15194 scored]
+16/15/12 frontN1: descend [16 e080aaad 15 726dea6d 12]
+scored 1 configs  [0.2s]
+16_15_12/frontN1_aaad_ea6d: start [16 e080aaad 15 726dea6d 12] 0.21999
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 e080aaad 15 726dea6d 12] 0.21999 [135s, 3040 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 63f0aaad 15 726dea6d 12] 0.18513 [135s, 6079 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.3s]
+  round 1 m1: [16 63f0aaad 15 39adea6d 12] 0.18310 [136s, 9118 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m0: [16 63f0aaad 15 39adea6d 12] 0.18310 [135s, 12157 scored]
+16/15/12 front: descend [16 f83cd553 15 9acb1ad9 12]
+scored 1 configs  [0.3s]
+16_15_12/front_d553_1ad9: start [16 f83cd553 15 9acb1ad9 12] 0.21218
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 f83cd553 15 9adb1ad9 12] 0.20816 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 47f0d553 15 9adb1ad9 12] 0.20079 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 47f0d553 15 1adb1ad9 12] 0.20066 [135s, 9118 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m0: [16 47f0d553 15 1adb1ad9 12] 0.20066 [135s, 12157 scored]
+16/15/12 frontN0: descend [16 b80f2aad 15 1adb1ad9 12]
+scored 1 configs  [0.3s]
+16_15_12/frontN0_2aad_1ad9: start [16 b80f2aad 15 1adb1ad9 12] 0.22423
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 b80f2aad 15 1adb1ad9 12] 0.22423 [135s, 3040 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 660f2aad 15 1adb1ad9 12] 0.20024 [135s, 6079 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 660f2aad 15 1adb1ad9 12] 0.20024 [135s, 9118 scored]
+16/15/12 frontN1: descend [16 47f0d553 15 e524e527 12]
+scored 1 configs  [0.2s]
+16_15_12/frontN1_d553_e527: start [16 47f0d553 15 e524e527 12] 0.21689
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 47f0d553 15 e524e527 12] 0.21689 [135s, 3040 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 410dd553 15 e524e527 12] 0.20207 [135s, 6079 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 1 m1: [16 410dd553 15 a524e527 12] 0.20179 [135s, 9118 scored]
+scored 2047 configs  [91.0s]
+scored 991 configs  [44.1s]
+  round 1 m0: [16 410dd553 15 a524e527 12] 0.20179 [135s, 12156 scored]
+3656 specs need exact BIC (0 done)
+scored 200 configs (exact BIC)  [152.8s]
+  200/3656
+scored 200 configs (exact BIC)  [153.3s]
+  400/3656
+scored 200 configs (exact BIC)  [153.3s]
+  600/3656
+scored 200 configs (exact BIC)  [153.3s]
+  800/3656
+scored 200 configs (exact BIC)  [153.4s]
+  1000/3656
+scored 200 configs (exact BIC)  [153.3s]
+  1200/3656
+scored 200 configs (exact BIC)  [153.3s]
+  1400/3656
+scored 200 configs (exact BIC)  [153.4s]
+  1600/3656
+scored 200 configs (exact BIC)  [153.4s]
+  1800/3656
+scored 200 configs (exact BIC)  [153.4s]
+  2000/3656
+scored 200 configs (exact BIC)  [153.3s]
+  2200/3656
+scored 200 configs (exact BIC)  [153.3s]
+  2400/3656
+scored 200 configs (exact BIC)  [153.3s]
+  2600/3656
+scored 200 configs (exact BIC)  [152.3s]
+  2800/3656
+scored 200 configs (exact BIC)  [153.3s]
+  3000/3656
+scored 200 configs (exact BIC)  [153.3s]
+  3200/3656
+scored 200 configs (exact BIC)  [153.0s]
+  3400/3656
+scored 200 configs (exact BIC)  [153.3s]
+  3600/3656
+scored 56 configs (exact BIC)  [43.1s]
+  3656/3656
+== 16/15/14: 42 races, best 0.12931, median 0.14758
+   [16 300f532d 15 6d91e573 14]  bias 0.13407  max|corr| 0.0795
+   [16 eef0caad 15 26521a93 14]  bias 0.13404  max|corr| 0.0816
+   [16 4a0f3553 15 c5b21a93 14]  bias 0.13068  max|corr| 0.0816
+   [16 760f3553 15 c5b21a93 14]  bias 0.12939  max|corr| 0.0816
+   [16 e5c0d54d 15 138524d7 14]  bias 0.12690  max|corr| 0.1236
+   [16 91c0d54d 15 138524d7 14]  bias 0.12629  max|corr| 0.1236
+   [16 1e812ab3 15 138524d7 14]  bias 0.12463  max|corr| 0.1236
+   [16 8d812ab3 15 138524d7 14]  bias 0.12046  max|corr| 0.1236
+== 16/15/13: 41 races, best 0.13109, median 0.16302
+   [16 9eff2ab3 15 6dd5c537 13]  bias 0.16195  max|corr| 0.0252
+   [16 dcff2ab3 15 ad722d37 13]  bias 0.13249  max|corr| 0.0252
+   [16 dcff2ab3 15 69b22d37 13]  bias 0.13136  max|corr| 0.0347
+   [16 0c3f2ab3 15 8e4dd2c9 13]  bias 0.12949  max|corr| 0.0464
+   [16 dcff2ab3 15 71b22d37 13]  bias 0.12881  max|corr| 0.0484
+   [16 dcff2ab3 15 d9322d37 13]  bias 0.12641  max|corr| 0.0487
+== 16/15/12: 44 races, best 0.15083, median 0.20479
+   [16 f83cd553 15 9acb1ad9 12]  bias 0.21218  max|corr| 0.0084
+   [16 a408b335 15 c990b597 12]  bias 0.16379  max|corr| 0.0101
+   [16 f0094ccb 15 c990b597 12]  bias 0.15680  max|corr| 0.0115
+   [16 fbf73335 15 c990b597 12]  bias 0.14805  max|corr| 0.0127
+   [16 2ff73335 15 c990b597 12]  bias 0.14772  max|corr| 0.0127
