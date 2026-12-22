@@ -1,0 +1,11 @@
+{
+ "id": "L070_r32",
+ "campaign": "lowcorr",
+ "args": "--fix-shifts --max-core-corr 0.3345",
+ "start": "[16 f7ff2aad 15 f3a4ce93 15]",
+ "best": "[16 b7ff2aad 15 f3a4ce93 15]",
+ "bias": 0.102846888,
+ "parts": [],
+ "start_bias": 0.1044259206,
+ "seconds": 5
+}

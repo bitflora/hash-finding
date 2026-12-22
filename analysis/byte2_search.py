@@ -41,6 +41,7 @@ K, T, STEP = 8, 4, 0x25
 
 
 SHIFTS = (16, 15, 15)  # F92: other templates set this (byte2_search.SHIFTS = ...) before descending
+M0_PIN = None  # F94: if set (0-3), m0 high-half searches keep m0 bits 16-17 equal to it
 
 
 def spec(m0, m1):
@@ -83,8 +84,10 @@ def search_high(score, m0, m1, role):
     word = lambda h: h << 16 | low
     mk = (lambda h: spec(word(h), m1)) if role == "m0" else (lambda h: spec(m0, word(h)))
     tops = [(t0 + STEP * i) & 255 for i in range(K)]
-    s1 = score([mk(t << 8 | b) for b in range(256) for t in tops])
-    best_b = sorted(range(256), key=lambda b: min(s1[mk(t << 8 | b)] for t in tops))[:T]
+    # F94: M0_PIN keeps m0 bits 16-17 (the top of the 16/15/15 correlation core, m0 mod 2^18)
+    bs = [b for b in range(256) if M0_PIN is None or role != "m0" or (b & 3) == M0_PIN]
+    s1 = score([mk(t << 8 | b) for b in bs for t in tops])
+    best_b = sorted(bs, key=lambda b: min(s1[mk(t << 8 | b)] for t in tops))[:T]
     s2 = score([mk(t << 8 | b) for b in best_b for t in range(256)] + [mk(cur >> 16)])
     h = min(s2, key=s2.get)
     w = int(h.strip("[]").split()[1 if role == "m0" else 3], 16)

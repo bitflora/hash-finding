@@ -3814,6 +3814,7 @@ spec,s0,m0,s1,m1,s2,bias,n_sources,sources
 [16 903354d3 15 80ca46a7 15],16,903354d3,15,80ca46a7,15,0.1822897943275764,1,distant_cores_2026_12_04/c2/followup_pin16/54d3_46a7_9033/tb1_m1/exact.csv
 [16 418fd2b3 15 3fca34d7 15],16,418fd2b3,15,3fca34d7,15,0.18229015079777275,1,rule_cores_2026_12_02a/followup/d2b3_34d7_418f/tb1_m1/exact.csv
 [16 c7032ab3 15 89b534d7 15],16,c7032ab3,15,89b534d7,15,0.18229141301559762,1,30fc_followup/hi16_m1/c4.csv
+[16 cb0daaad 15 2c494e5b 15],16,cb0daaad,15,2c494e5b,15,0.1822920444,1,lowcorr_races/campaign/L150_r90.csv
 [16 c7012ab1 15 d1ca34d7 15],16,c7012ab1,15,d1ca34d7,15,0.18229467340722605,2,30fc_followup/nb_r2all_k3_exact.csv;30fc_followup/nb_r2bits_k1_exact.csv
 [16 701cd363 15 e6d3bb35 15],16,701cd363,15,e6d3bb35,15,0.1822950328,1,sweep_16_15_15/campaign/N16_15_15_c671_s1.csv
 [16 b6f6daab 15 e7286563 15],16,b6f6daab,15,e7286563,15,0.1822951279,1,distant_cores_2026_12_04/c6/races/pin16_r080.csv

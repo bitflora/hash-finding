@@ -1,0 +1,11 @@
+{
+ "id": "L086_r38",
+ "campaign": "lowcorr",
+ "args": "--fix-shifts --max-core-corr 0.3345",
+ "start": "[16 7d062acb 15 1c51b537 15]",
+ "best": "[16 fd062acb 15 1c51b537 15]",
+ "bias": 0.1151028119,
+ "parts": [],
+ "start_bias": 0.1298982076,
+ "seconds": 5
+}

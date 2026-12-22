@@ -1,0 +1,11 @@
+{
+ "id": "L125_r80",
+ "campaign": "lowcorr",
+ "args": "--fix-shifts --max-core-corr 0.3345",
+ "start": "[16 d7be2aad 15 be51b537 15]",
+ "best": "[16 b7ef2aad 15 be51b537 15]",
+ "bias": 0.107479632,
+ "parts": [],
+ "start_bias": 0.1568052599,
+ "seconds": 10
+}

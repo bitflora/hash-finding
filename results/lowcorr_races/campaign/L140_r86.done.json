@@ -1,0 +1,11 @@
+{
+ "id": "L140_r86",
+ "campaign": "lowcorr",
+ "args": "--fix-shifts --max-core-corr 0.3345",
+ "start": "[16 38ffd54b 15 c14a34d7 15]",
+ "best": "[16 3cfd554b 15 c34a34d7 15]",
+ "bias": 0.1149960735,
+ "parts": [],
+ "start_bias": 0.136296485,
+ "seconds": 10
+}

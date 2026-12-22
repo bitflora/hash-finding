@@ -1,0 +1,11 @@
+{
+ "id": "L040_r24",
+ "campaign": "lowcorr",
+ "args": "--fix-shifts --max-core-corr 0.3345",
+ "start": "[16 24fdd535 15 d1ca34d7 15]",
+ "best": "[16 24fcd535 15 d1ca34d7 15]",
+ "bias": 0.1053732375,
+ "parts": [],
+ "start_bias": 0.1206051938,
+ "seconds": 5
+}

@@ -1,0 +1,11 @@
+{
+ "id": "L061_r31",
+ "campaign": "lowcorr",
+ "args": "--fix-shifts --max-core-corr 0.3345",
+ "start": "[16 e63c2ab3 15 748a3657 15]",
+ "best": "[16 043c2ab3 15 b28a3657 15]",
+ "bias": 0.1089270465,
+ "parts": [],
+ "start_bias": 0.1178953805,
+ "seconds": 15
+}

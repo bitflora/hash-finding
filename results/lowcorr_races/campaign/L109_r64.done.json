@@ -1,0 +1,11 @@
+{
+ "id": "L109_r64",
+ "campaign": "lowcorr",
+ "args": "--fix-shifts --max-core-corr 0.3345",
+ "start": "[16 db02d54d 15 51b22d37 15]",
+ "best": "[16 9b40d54d 15 51b22d37 15]",
+ "bias": 0.1068498753,
+ "parts": [],
+ "start_bias": 0.1526338751,
+ "seconds": 5
+}

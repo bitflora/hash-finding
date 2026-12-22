@@ -1,0 +1,11 @@
+{
+ "id": "L170_r95",
+ "campaign": "lowcorr",
+ "args": "--fix-shifts --max-core-corr 0.3345",
+ "start": "[16 4cfe2acb 15 5129cb27 15]",
+ "best": "[16 3efeaacb 15 9129cb27 15]",
+ "bias": 0.1184240277,
+ "parts": [],
+ "start_bias": 0.1349627421,
+ "seconds": 10
+}

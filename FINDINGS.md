@@ -5487,6 +5487,78 @@ No spec has a shift-forced exact pair (`bic_exact_pairs` = 0 throughout).
   the harness) from these endpoints, and re-descending the new endpoints' sign
   twins until no twin improves.
 
+### F94. Races and pinned descents inside the near-floor correlation classes at 16/15/15: F70's `[16 30fcd54d 15 d1ca34d7 15]` = 0.09600 at 0.3336 holds, but `[16 1f032acd 15 ce6a4697 15]` = 0.09924 at 0.3344 is a new second point and `[16 b7ff2aad 15 f3a4ce93 15]` = 0.10285 beats TheIronBorn's 0.10704 at the same max |corr|; 938 new sub-0.10704 mixers (exact bias and BIC over 2^32; races are one run per seed)
+
+2026-12-21. `analysis/lowcorr_races.py` (jobs, then `campaign.py run`, then
+`descend`, `good`, `bic`, `summary`), plus `byte2_search.M0_PIN`. Results in
+`results/lowcorr_races/` (`campaign/` race logs, `descents/<m0 mod 2^18>_<m1 low16>/`
+steps.csv and scores.csv.zst, `descents/good.csv` = every descent spec below
+0.10704, `bic.csv` = exact BIC of 162 specs, `summary.txt`). Races took 24 min,
+descents 1.7 h.
+
+**Why.** At 16/15/15 the worst output-bit pair is set by the core class
+(m0 mod 2^18, m1 mod 8; F52/F53), and no class is below 0.33328. The best
+mixer near that floor, F70's `30fcd54d/d1ca34d7`, came from a sign scan; no
+search had been run that stays inside the near-floor classes, and none of
+F80-F91's descents could, because they move m0 bits 16-17 freely.
+
+**Method.**
+- Starts: the 100 best folded 16/15/15 cores (best bias in explored32), in all
+  four sign orientations; for every core-scan class (F53's
+  `16_15_15_j2_below040.csv`) with max |corr| <= 0.3345 that matches the
+  oriented m0 low 16 bits and m1 low 3 bits, the core's best spec with signs
+  applied and m0 bits 16-17 set to the class. 180 starts plus F70's point.
+- Races: `--fix-shifts --max-core-corr 0.3345` (campaign.py defaults, seed 1).
+  The filter is the harness's core-cell |corr| (`corescan::core_key`).
+- Descents: F80's exact byte-2 descent with m0 bits 16-17 pinned
+  (`byte2_search.M0_PIN`, so m0 mod 2^18 and m1 mod 8 never change), from the
+  24 best race winners on distinct (m0 mod 2^18, m1 low 16) keys.
+- Exact BIC of every race winner, descent step and descent spec below 0.0995.
+
+**Results.** 168 of 181 races moved; the best is F70's point (4 starts from
+the record's core, including its -m0 twin `38fcd54d`, all race to it). New
+points on the low-|corr| frontier (exact over 2^32):
+
+| Mixer | Exact bias | max \|corr\| | How found | Core's best known before (any \|corr\|) |
+|---|---:|---:|---|---:|
+| `[16 30fcd54d 15 d1ca34d7 15]` (F70) | 0.09600 | 0.33362 | unchanged | |
+| **`[16 1f032acd 15 ce6a4697 15]`** | **0.09924** | 0.33435 | race from `8f0?2acd/4e6a4697` (all four bit-16-17 classes) | 0.10072 (`70fcd533/4e6a4697`) |
+| `[16 0e3c2ab3 15 b4a1b597 15]` | 0.10022 | 0.33359 | pinned descent of a race winner (0.10342) | 0.10148 (`c0432ab3/b4a1b597`) |
+| `[16 340c5553 15 38a735a3 15]` | 0.10262 | 0.33340 | race (known before) | |
+| **`[16 b7ff2aad 15 f3a4ce93 15]`** | **0.10285** | 0.333374 | race | 0.10197 (`f7ff2aad/0c5b316d`) |
+| `[16 e0fa2aab 15 71b22d37 15]` | 0.11322 | 0.33334 | descent step | |
+
+Exact biases: 0.0992415307303246, 0.10021740507804708, 0.1026221169114693,
+0.10284688803582326, 0.11321696943826923.
+
+- **F70's point is the class optimum the search can find.** Four race starts
+  in its class converge to it, and its pinned descent returns it unchanged.
+- **`1f032acd/ce6a4697` replaces F65's `1300d52d/3cadcb47`** (0.10243 at
+  0.33459) as the second low-|corr| point: lower bias and lower |corr|. It is
+  also the best mixer known on core 2acd/4697 at *any* correlation (prior best
+  0.10072), so the class filter steered a race to a point unconstrained races
+  had missed.
+- **TheIronBorn's `[16 21f0aaad 15 735a2d97 15]` (0.10704, max |corr|
+  0.3333741) is now beaten at its own correlation**: `b7ff2aad/f3a4ce93` has
+  0.3333740 and bias 0.10285, 0.0042 lower.
+- Pinned descents improved 8 of 24 race winners (by up to 0.0033,
+  `0300d54d/9129cb27` 0.10653 to 0.10323); the other 16 were already fixed points.
+- The core-cell filter is a lower bound: 5 of the 162 BIC-scored specs have a
+  worst pair above the cap (up to 0.448) from another cell, so every table
+  entry above is checked by exact BIC, not by the filter.
+- **Sub-0.10704 mixers: 938 new.** 73 race winners and 1,471 descent specs
+  are below 0.10704. `collect_explored32.py`: 679,504 exact specs (28,152
+  below 0.10704), up from 677,947 (27,214).
+
+**Takeaways.**
+- At the floor the record's core still wins; no other near-floor class comes
+  within 0.003 of 0.09600.
+- Searching inside a correlation class finds good mixers that free searches
+  miss (2acd/4697, 2ab3/b597): the constraint changes which basins a race
+  falls into, not only which ones it may keep.
+- Limits: one race seed per start; descents only from the 24 best winners;
+  cores below rank 100 not tried; class cap 0.3345.
+
 ## 3. Threats to validity (please check)
 1. **Single runs.** The racing-versus-old comparison (F8) and the family runs
    (F9) are one seed each. The search improvements are exact values, but the

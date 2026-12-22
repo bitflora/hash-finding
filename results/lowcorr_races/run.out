@@ -1,0 +1,666 @@
+[2026-12-21 19:13:49] runner start (pid 8700, hours=None, jobs=None)
+[2026-12-21 19:13:49] start L000_r0 (lowcorr, [16 c7002ab3 15 d1ca34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:13:59] done L000_r0: [16 23c42ab3 15 51ca34d7 15] 0.1107644809 (10 s)
+[2026-12-21 19:13:59] start L001_r0 (lowcorr, [16 c7022ab3 15 d1ca34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:14:09] done L001_r0: [16 53022ab3 15 c34a34d7 15] 0.1164160424 (10 s)
+[2026-12-21 19:14:09] start L002_r0 (lowcorr, [16 30fcd54d 15 d1ca34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:14:14] done L002_r0: [16 30fcd54d 15 d1ca34d7 15] 0.0960039594 (5 s)
+[2026-12-21 19:14:14] start L003_r0 (lowcorr, [16 38fcd54d 15 d1ca34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:14:19] done L003_r0: [16 30fcd54d 15 d1ca34d7 15] 0.0960039594 (5 s)
+[2026-12-21 19:14:19] start L004_r0 (lowcorr, [16 38fdd54d 15 d1ca34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:14:29] done L004_r0: [16 30fcd54d 15 d1ca34d7 15] 0.0960039594 (10 s)
+[2026-12-21 19:14:29] start L005_r0 (lowcorr, [16 38fed54d 15 d1ca34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:14:34] done L005_r0: [16 30fcd54d 15 d1ca34d7 15] 0.0960039594 (5 s)
+[2026-12-21 19:14:34] start L006_r0 (lowcorr, [16 38ffd54d 15 d1ca34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:14:44] done L006_r0: [16 a0fbd54d 15 d1ca34d7 15] 0.1178142012 (10 s)
+[2026-12-21 19:14:44] start L007_r9 (lowcorr, [16 c4002ab3 15 9129cb27 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:14:54] done L007_r9: [16 4c042ab3 15 c929cb27 15] 0.1194157006 (10 s)
+[2026-12-21 19:14:54] start L008_r9 (lowcorr, [16 c4022ab3 15 9129cb27 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:15:04] done L008_r9: [16 cc8e2ab3 15 e149cb27 15] 0.1163284177 (10 s)
+[2026-12-21 19:15:04] start L009_r9 (lowcorr, [16 3bfcd54d 15 9129cb27 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:15:14] done L009_r9: [16 0cfcd54d 15 9129cb27 15] 0.1076551324 (10 s)
+[2026-12-21 19:15:14] start L010_r9 (lowcorr, [16 3bfdd54d 15 9129cb27 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:15:24] done L010_r9: [16 0cfcd54d 15 9129cb27 15] 0.1076551324 (10 s)
+[2026-12-21 19:15:24] start L011_r9 (lowcorr, [16 3bfed54d 15 9129cb27 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:15:34] done L011_r9: [16 f1fcd54d 15 9129cb27 15] 0.1087885603 (10 s)
+[2026-12-21 19:15:34] start L012_r9 (lowcorr, [16 3bffd54d 15 9129cb27 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:15:44] done L012_r9: [16 30fcd54d 15 9129cb27 15] 0.1065287755 (10 s)
+[2026-12-21 19:15:44] start L013_r13 (lowcorr, [16 ee3c2acb 15 549635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:15:54] done L013_r13: [16 c83c2acb 15 549635a7 15] 0.1077279817 (10 s)
+[2026-12-21 19:15:54] start L014_r13 (lowcorr, [16 ee3e2acb 15 549635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:15:59] done L014_r13: [16 ee3eaacb 15 549635a7 15] 0.1112488051 (5 s)
+[2026-12-21 19:15:59] start L015_r13 (lowcorr, [16 11c0d535 15 549635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:16:04] done L015_r13: [16 92c0d535 15 549635a7 15] 0.1033258981 (5 s)
+[2026-12-21 19:16:04] start L016_r13 (lowcorr, [16 11c1d535 15 549635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:16:09] done L016_r13: [16 92c0d535 15 549635a7 15] 0.1033258981 (5 s)
+[2026-12-21 19:16:09] start L017_r13 (lowcorr, [16 11c2d535 15 549635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:16:19] done L017_r13: [16 f100d535 15 549635a7 15] 0.1017528029 (10 s)
+[2026-12-21 19:16:19] start L018_r13 (lowcorr, [16 11c3d535 15 549635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:16:29] done L018_r13: [16 36c3d535 15 549635a7 15] 0.1126419416 (10 s)
+[2026-12-21 19:16:29] start L019_r18 (lowcorr, [16 e83c2ab5 15 66d94697 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:16:34] done L019_r18: [16 6c3f2ab5 15 66d94697 15] 0.1069294443 (5 s)
+[2026-12-21 19:16:34] start L020_r18 (lowcorr, [16 e83d2ab5 15 66d94697 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:16:39] done L020_r18: [16 6c3f2ab5 15 66d94697 15] 0.1069294443 (5 s)
+[2026-12-21 19:16:39] start L021_r18 (lowcorr, [16 e83e2ab5 15 66d94697 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:16:44] done L021_r18: [16 6c3f2ab5 15 66d94697 15] 0.1069294443 (5 s)
+[2026-12-21 19:16:44] start L022_r18 (lowcorr, [16 e83f2ab5 15 66d94697 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:16:49] done L022_r18: [16 6c3f2ab5 15 66d94697 15] 0.1069294443 (5 s)
+[2026-12-21 19:16:49] start L023_r18 (lowcorr, [16 17c1d54b 15 66d94697 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:16:59] done L023_r18: [16 8fc1554b 15 06d94697 15] 0.1212049695 (10 s)
+[2026-12-21 19:16:59] start L024_r18 (lowcorr, [16 17c3d54b 15 66d94697 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:17:09] done L024_r18: [16 80c1d54b 15 72d94697 15] 0.1224733890 (10 s)
+[2026-12-21 19:17:09] start L025_r20 (lowcorr, [16 f3002ab3 15 d636b4db 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:17:19] done L025_r20: [16 b740aab3 15 1636b4db 15] 0.1156148359 (10 s)
+[2026-12-21 19:17:19] start L026_r20 (lowcorr, [16 f3022ab3 15 d636b4db 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:17:29] done L026_r20: [16 f3122ab3 15 de36b4db 15] 0.1290845341 (10 s)
+[2026-12-21 19:17:29] start L027_r20 (lowcorr, [16 0cfcd54d 15 d636b4db 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:17:34] done L027_r20: [16 2cfed54d 15 f636b4db 15] 0.1112334053 (5 s)
+[2026-12-21 19:17:34] start L028_r20 (lowcorr, [16 0cfdd54d 15 d636b4db 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:17:44] done L028_r20: [16 2cfed54d 15 f636b4db 15] 0.1112334053 (10 s)
+[2026-12-21 19:17:44] start L029_r20 (lowcorr, [16 0cfed54d 15 d636b4db 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:17:49] done L029_r20: [16 2cfed54d 15 f636b4db 15] 0.1112334053 (5 s)
+[2026-12-21 19:17:49] start L030_r20 (lowcorr, [16 0cffd54d 15 d636b4db 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:17:54] done L030_r20: [16 2cfed54d 15 f636b4db 15] 0.1112334053 (5 s)
+[2026-12-21 19:17:54] start L031_r21 (lowcorr, [16 8f002acd 15 4e6a4697 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:18:04] done L031_r21: [16 1f032acd 15 ce6a4697 15] 0.0992415307 (10 s)
+[2026-12-21 19:18:04] start L032_r21 (lowcorr, [16 8f012acd 15 4e6a4697 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:18:09] done L032_r21: [16 1f032acd 15 ce6a4697 15] 0.0992415307 (5 s)
+[2026-12-21 19:18:09] start L033_r21 (lowcorr, [16 8f022acd 15 4e6a4697 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:18:14] done L033_r21: [16 1f032acd 15 ce6a4697 15] 0.0992415307 (5 s)
+[2026-12-21 19:18:14] start L034_r21 (lowcorr, [16 8f032acd 15 4e6a4697 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:18:19] done L034_r21: [16 1f032acd 15 ce6a4697 15] 0.0992415307 (5 s)
+[2026-12-21 19:18:19] start L035_r21 (lowcorr, [16 70fdd533 15 4e6a4697 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:18:34] done L035_r21: [16 b8fb5533 15 8e6a4697 15] 0.1118168143 (15 s)
+[2026-12-21 19:18:34] start L036_r21 (lowcorr, [16 70ffd533 15 4e6a4697 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:18:44] done L036_r21: [16 5efb5533 15 6e6a4697 15] 0.1096415561 (10 s)
+[2026-12-21 19:18:44] start L037_r24 (lowcorr, [16 db002acb 15 d1ca34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:18:54] done L037_r24: [16 6900aacb 15 d5ca34d7 15] 0.1138873207 (10 s)
+[2026-12-21 19:18:54] start L038_r24 (lowcorr, [16 db022acb 15 d1ca34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:19:04] done L038_r24: [16 6900aacb 15 d5ca34d7 15] 0.1138873207 (10 s)
+[2026-12-21 19:19:04] start L039_r24 (lowcorr, [16 24fcd535 15 d1ca34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:19:09] done L039_r24: [16 24fcd535 15 d1ca34d7 15] 0.1053732375 (5 s)
+[2026-12-21 19:19:09] start L040_r24 (lowcorr, [16 24fdd535 15 d1ca34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:19:14] done L040_r24: [16 24fcd535 15 d1ca34d7 15] 0.1053732375 (5 s)
+[2026-12-21 19:19:14] start L041_r24 (lowcorr, [16 24fed535 15 d1ca34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:19:19] done L041_r24: [16 24fcd535 15 d1ca34d7 15] 0.1053732375 (5 s)
+[2026-12-21 19:19:19] start L042_r24 (lowcorr, [16 24ffd535 15 d1ca34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:19:29] done L042_r24: [16 50fed535 15 b1ca34d7 15] 0.1035792645 (10 s)
+[2026-12-21 19:19:29] start L043_r25 (lowcorr, [16 07002ab5 15 c89635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:19:39] done L043_r25: [16 47032ab5 15 c89635a7 15] 0.1037600636 (10 s)
+[2026-12-21 19:19:39] start L044_r25 (lowcorr, [16 07012ab5 15 c89635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:19:49] done L044_r25: [16 47032ab5 15 c89635a7 15] 0.1037600636 (10 s)
+[2026-12-21 19:19:49] start L045_r25 (lowcorr, [16 07022ab5 15 c89635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:19:54] done L045_r25: [16 47032ab5 15 c89635a7 15] 0.1037600636 (5 s)
+[2026-12-21 19:19:54] start L046_r25 (lowcorr, [16 07032ab5 15 c89635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:19:59] done L046_r25: [16 47032ab5 15 c89635a7 15] 0.1037600636 (5 s)
+[2026-12-21 19:19:59] start L047_r25 (lowcorr, [16 f8fdd54b 15 c89635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:20:09] done L047_r25: [16 80fd554b 15 289635a7 15] 0.1175411368 (10 s)
+[2026-12-21 19:20:09] start L048_r25 (lowcorr, [16 f8ffd54b 15 c89635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:20:19] done L048_r25: [16 703f554b 15 c89635a7 15] 0.1135591167 (10 s)
+[2026-12-21 19:20:19] start L049_r28 (lowcorr, [16 c0402ab3 15 b4a1b597 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:20:24] done L049_r28: [16 00c22ab3 15 b4a1b597 15] 0.1151461684 (5 s)
+[2026-12-21 19:20:24] start L050_r28 (lowcorr, [16 c0422ab3 15 b4a1b597 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:20:34] done L050_r28: [16 48442ab3 15 34a1b597 15] 0.1034236363 (10 s)
+[2026-12-21 19:20:34] start L051_r28 (lowcorr, [16 3fbcd54d 15 b4a1b597 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:20:39] done L051_r28: [16 47bcd54d 15 b4a1b597 15] 0.1010799840 (5 s)
+[2026-12-21 19:20:39] start L052_r28 (lowcorr, [16 3fbdd54d 15 b4a1b597 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:20:44] done L052_r28: [16 47bcd54d 15 b4a1b597 15] 0.1010799840 (5 s)
+[2026-12-21 19:20:44] start L053_r28 (lowcorr, [16 3fbed54d 15 b4a1b597 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:20:55] done L053_r28: [16 47bcd54d 15 b4a1b597 15] 0.1010799840 (10 s)
+[2026-12-21 19:20:55] start L054_r28 (lowcorr, [16 3fbfd54d 15 b4a1b597 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:21:05] done L054_r28: [16 f7bbd54d 15 34a1b597 15] 0.1048620005 (10 s)
+[2026-12-21 19:21:05] start L055_r29 (lowcorr, [16 e6fc2ab3 15 cc51b537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:21:15] done L055_r29: [16 8afcaab3 15 4c51b537 15] 0.1078530656 (10 s)
+[2026-12-21 19:21:15] start L056_r29 (lowcorr, [16 e6fe2ab3 15 cc51b537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:21:25] done L056_r29: [16 3efc2ab3 15 4c51b537 15] 0.1122785946 (10 s)
+[2026-12-21 19:21:25] start L057_r29 (lowcorr, [16 1900d54d 15 cc51b537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:21:35] done L057_r29: [16 0002d54d 15 cc51b537 15] 0.1112646171 (10 s)
+[2026-12-21 19:21:35] start L058_r29 (lowcorr, [16 1901d54d 15 cc51b537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:21:45] done L058_r29: [16 a903554d 15 4c51b537 15] 0.1111204506 (10 s)
+[2026-12-21 19:21:45] start L059_r29 (lowcorr, [16 1902d54d 15 cc51b537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:21:55] done L059_r29: [16 0002d54d 15 cc51b537 15] 0.1112646171 (10 s)
+[2026-12-21 19:21:55] start L060_r29 (lowcorr, [16 1903d54d 15 cc51b537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:22:05] done L060_r29: [16 0002d54d 15 cc51b537 15] 0.1112646171 (10 s)
+[2026-12-21 19:22:05] start L061_r31 (lowcorr, [16 e63c2ab3 15 748a3657 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:22:20] done L061_r31: [16 043c2ab3 15 b28a3657 15] 0.1089270465 (15 s)
+[2026-12-21 19:22:20] start L062_r31 (lowcorr, [16 e63e2ab3 15 748a3657 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:22:30] done L062_r31: [16 023c2ab3 15 348a3657 15] 0.1076560015 (10 s)
+[2026-12-21 19:22:30] start L063_r31 (lowcorr, [16 19c0d54d 15 748a3657 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:22:35] done L063_r31: [16 59c0d54d 15 748a3657 15] 0.1072046995 (5 s)
+[2026-12-21 19:22:35] start L064_r31 (lowcorr, [16 19c1d54d 15 748a3657 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:22:45] done L064_r31: [16 80c0d54d 15 368a3657 15] 0.1037138641 (10 s)
+[2026-12-21 19:22:45] start L065_r31 (lowcorr, [16 19c2d54d 15 748a3657 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:22:50] done L065_r31: [16 1dc0d54d 15 728a3657 15] 0.1070728435 (5 s)
+[2026-12-21 19:22:50] start L066_r31 (lowcorr, [16 19c3d54d 15 748a3657 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:23:00] done L066_r31: [16 49c3d54d 15 348a3657 15] 0.1140470686 (10 s)
+[2026-12-21 19:23:00] start L067_r32 (lowcorr, [16 f7fc2aad 15 f3a4ce93 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:23:10] done L067_r32: [16 85fcaaad 15 d3a4ce93 15] 0.1065993705 (10 s)
+[2026-12-21 19:23:10] start L068_r32 (lowcorr, [16 f7fd2aad 15 f3a4ce93 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:23:15] done L068_r32: [16 b7ff2aad 15 f3a4ce93 15] 0.1028468880 (5 s)
+[2026-12-21 19:23:15] start L069_r32 (lowcorr, [16 f7fe2aad 15 f3a4ce93 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:23:20] done L069_r32: [16 b7ff2aad 15 f3a4ce93 15] 0.1028468880 (5 s)
+[2026-12-21 19:23:20] start L070_r32 (lowcorr, [16 f7ff2aad 15 f3a4ce93 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:23:25] done L070_r32: [16 b7ff2aad 15 f3a4ce93 15] 0.1028468880 (5 s)
+[2026-12-21 19:23:25] start L071_r32 (lowcorr, [16 0801d553 15 f3a4ce93 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:23:35] done L071_r32: [16 0c015553 15 33a4c693 15] 0.1163256459 (10 s)
+[2026-12-21 19:23:35] start L072_r32 (lowcorr, [16 0803d553 15 f3a4ce93 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:23:45] done L072_r32: [16 ba035553 15 d3a4ce93 15] 0.1056863397 (10 s)
+[2026-12-21 19:23:45] start L073_r34 (lowcorr, [16 d9002ab3 15 de35b4d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:23:55] done L073_r34: [16 0843aab3 15 6ef5b4d7 15] 0.1096505949 (10 s)
+[2026-12-21 19:23:55] start L074_r34 (lowcorr, [16 d9022ab3 15 de35b4d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:24:05] done L074_r34: [16 58122ab3 15 7635b4d7 15] 0.1221248648 (10 s)
+[2026-12-21 19:24:05] start L075_r34 (lowcorr, [16 26fcd54d 15 de35b4d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:24:10] done L075_r34: [16 26fcd54d 15 de35b4d7 15] 0.1023014948 (5 s)
+[2026-12-21 19:24:10] start L076_r34 (lowcorr, [16 26fdd54d 15 de35b4d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:24:15] done L076_r34: [16 26fcd54d 15 de35b4d7 15] 0.1023014948 (5 s)
+[2026-12-21 19:24:15] start L077_r34 (lowcorr, [16 26fed54d 15 de35b4d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:24:20] done L077_r34: [16 26fcd54d 15 de35b4d7 15] 0.1023014948 (5 s)
+[2026-12-21 19:24:20] start L078_r34 (lowcorr, [16 26ffd54d 15 de35b4d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:24:30] done L078_r34: [16 d83bd54d 15 1e35b4d7 15] 0.1122263858 (10 s)
+[2026-12-21 19:24:30] start L079_r37 (lowcorr, [16 67bc2ab3 15 339149cb 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:24:40] done L079_r37: [16 4fbe2ab3 15 339149cb 15] 0.1141200962 (10 s)
+[2026-12-21 19:24:40] start L080_r37 (lowcorr, [16 67be2ab3 15 339149cb 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:24:50] done L080_r37: [16 cfae2ab3 15 339149cb 15] 0.1135448140 (10 s)
+[2026-12-21 19:24:50] start L081_r37 (lowcorr, [16 9840d54d 15 339149cb 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:24:55] done L081_r37: [16 8840d54d 15 339149cb 15] 0.1104419561 (5 s)
+[2026-12-21 19:24:55] start L082_r37 (lowcorr, [16 9841d54d 15 339149cb 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:25:00] done L082_r37: [16 8840d54d 15 339149cb 15] 0.1104419561 (5 s)
+[2026-12-21 19:25:00] start L083_r37 (lowcorr, [16 9842d54d 15 339149cb 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:25:15] done L083_r37: [16 8d00d54d 15 339149cb 15] 0.1096836669 (15 s)
+[2026-12-21 19:25:15] start L084_r37 (lowcorr, [16 9843d54d 15 339149cb 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:25:20] done L084_r37: [16 8840d54d 15 339149cb 15] 0.1104419561 (5 s)
+[2026-12-21 19:25:20] start L085_r38 (lowcorr, [16 7d042acb 15 1c51b537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:25:35] done L085_r38: [16 1903aacd 15 6c51b537 15] 0.1169503089 (15 s)
+[2026-12-21 19:25:35] start L086_r38 (lowcorr, [16 7d062acb 15 1c51b537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:25:40] done L086_r38: [16 fd062acb 15 1c51b537 15] 0.1151028119 (5 s)
+[2026-12-21 19:25:40] start L087_r38 (lowcorr, [16 82f8d535 15 1c51b537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:25:45] done L087_r38: [16 a2f8d535 15 1c51b537 15] 0.1115253932 (5 s)
+[2026-12-21 19:25:45] start L088_r38 (lowcorr, [16 82f9d535 15 1c51b537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:25:50] done L088_r38: [16 a2f8d535 15 1c51b537 15] 0.1115253932 (5 s)
+[2026-12-21 19:25:50] start L089_r38 (lowcorr, [16 82fad535 15 1c51b537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:25:55] done L089_r38: [16 a2f8d535 15 1c51b537 15] 0.1115253932 (5 s)
+[2026-12-21 19:25:55] start L090_r38 (lowcorr, [16 82fbd535 15 1c51b537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:26:05] done L090_r38: [16 2cfbd535 15 1c51b537 15] 0.1140298913 (10 s)
+[2026-12-21 19:26:05] start L091_r51 (lowcorr, [16 cbf0aaad 15 38a735a3 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:26:15] done L091_r51: [16 83f4aaad 15 d48735a3 15] 0.1118321343 (10 s)
+[2026-12-21 19:26:15] start L092_r51 (lowcorr, [16 cbf1aaad 15 38a735a3 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:26:20] done L092_r51: [16 bbf3aaad 15 38a735a3 15] 0.1084170429 (5 s)
+[2026-12-21 19:26:20] start L093_r51 (lowcorr, [16 cbf2aaad 15 38a735a3 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:26:25] done L093_r51: [16 bbf3aaad 15 38a735a3 15] 0.1084170429 (5 s)
+[2026-12-21 19:26:25] start L094_r51 (lowcorr, [16 cbf3aaad 15 38a735a3 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:26:30] done L094_r51: [16 c3f3aaad 15 38a735a3 15] 0.1089826054 (5 s)
+[2026-12-21 19:26:30] start L095_r51 (lowcorr, [16 340c5553 15 38a735a3 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:26:35] done L095_r51: [16 340c5553 15 38a735a3 15] 0.1026221169 (5 s)
+[2026-12-21 19:26:35] start L096_r51 (lowcorr, [16 340e5553 15 38a735a3 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:26:40] done L096_r51: [16 340c5553 15 38a735a3 15] 0.1026221169 (5 s)
+[2026-12-21 19:26:40] start L097_r51 (lowcorr, [16 340d5553 15 38a735a3 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:26:45] done L097_r51: [16 340c5553 15 38a735a3 15] 0.1026221169 (5 s)
+[2026-12-21 19:26:45] start L098_r51 (lowcorr, [16 340f5553 15 38a735a3 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:26:55] done L098_r51: [16 f80b5553 15 38a735a3 15] 0.1127384103 (10 s)
+[2026-12-21 19:26:55] start L099_r57 (lowcorr, [16 783c2ab3 15 6949cae7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:27:05] done L099_r57: [16 a83c2ab3 15 6949cae7 15] 0.1189697652 (10 s)
+[2026-12-21 19:27:05] start L100_r57 (lowcorr, [16 783e2ab3 15 6949cae7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:27:15] done L100_r57: [16 a83c2ab3 15 6949cae7 15] 0.1189697652 (10 s)
+[2026-12-21 19:27:15] start L101_r57 (lowcorr, [16 87c0d54d 15 6949cae7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:27:20] done L101_r57: [16 87c0d54d 15 6949cae7 15] 0.1032974209 (5 s)
+[2026-12-21 19:27:20] start L102_r57 (lowcorr, [16 87c1d54d 15 6949cae7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:27:25] done L102_r57: [16 87c0d54d 15 6949cae7 15] 0.1032974209 (5 s)
+[2026-12-21 19:27:25] start L103_r57 (lowcorr, [16 87c2d54d 15 6949cae7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:27:30] done L103_r57: [16 87c0d54d 15 6949cae7 15] 0.1032974209 (5 s)
+[2026-12-21 19:27:30] start L104_r57 (lowcorr, [16 87c3d54d 15 6949cae7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:27:40] done L104_r57: [16 93c3554d 15 e949cae7 15] 0.1184494841 (10 s)
+[2026-12-21 19:27:40] start L105_r64 (lowcorr, [16 24fc2ab3 15 51b22d37 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:27:50] done L105_r64: [16 303c2ab3 15 51b22d37 15] 0.1118956059 (10 s)
+[2026-12-21 19:27:50] start L106_r64 (lowcorr, [16 24fe2ab3 15 51b22d37 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:28:00] done L106_r64: [16 e0fa2aab 15 71b22d37 15] 0.1132169694 (10 s)
+[2026-12-21 19:28:00] start L107_r64 (lowcorr, [16 db00d54d 15 51b22d37 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:28:05] done L107_r64: [16 9b40d54d 15 51b22d37 15] 0.1068498753 (5 s)
+[2026-12-21 19:28:05] start L108_r64 (lowcorr, [16 db01d54d 15 51b22d37 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:28:15] done L108_r64: [16 1100d54d 15 51b22d37 15] 0.1064613354 (10 s)
+[2026-12-21 19:28:15] start L109_r64 (lowcorr, [16 db02d54d 15 51b22d37 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:28:20] done L109_r64: [16 9b40d54d 15 51b22d37 15] 0.1068498753 (5 s)
+[2026-12-21 19:28:20] start L110_r64 (lowcorr, [16 db03d54d 15 51b22d37 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:28:30] done L110_r64: [16 0f81554d 15 ddb22d37 15] 0.1174462329 (10 s)
+[2026-12-21 19:28:30] start L111_r75 (lowcorr, [16 96fc2acb 15 6d464ae7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:28:40] done L111_r75: [16 503c2acb 15 6d464ae7 15] 0.1184786103 (10 s)
+[2026-12-21 19:28:40] start L112_r75 (lowcorr, [16 96fe2acb 15 6d464ae7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:28:50] done L112_r75: [16 503c2acb 15 6d464ae7 15] 0.1184786103 (10 s)
+[2026-12-21 19:28:50] start L113_r75 (lowcorr, [16 6900d535 15 6d464ae7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:28:55] done L113_r75: [16 6900d535 15 6d464ae7 15] 0.1041182691 (5 s)
+[2026-12-21 19:28:55] start L114_r75 (lowcorr, [16 6901d535 15 6d464ae7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:29:00] done L114_r75: [16 6900d535 15 6d464ae7 15] 0.1041182691 (5 s)
+[2026-12-21 19:29:00] start L115_r75 (lowcorr, [16 6902d535 15 6d464ae7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:29:05] done L115_r75: [16 6900d535 15 6d464ae7 15] 0.1041182691 (5 s)
+[2026-12-21 19:29:05] start L116_r75 (lowcorr, [16 6903d535 15 6d464ae7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:29:15] done L116_r75: [16 6900d535 15 6d464ae7 15] 0.1041182691 (10 s)
+[2026-12-21 19:29:15] start L117_r78 (lowcorr, [16 683c2ab5 15 6d764b47 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:29:25] done L117_r78: [16 683f2ab5 15 ad764b47 15] 0.1055980095 (10 s)
+[2026-12-21 19:29:25] start L118_r78 (lowcorr, [16 683d2ab5 15 6d764b47 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:29:30] done L118_r78: [16 683f2ab5 15 6d764b47 15] 0.1045838710 (5 s)
+[2026-12-21 19:29:30] start L119_r78 (lowcorr, [16 683e2ab5 15 6d764b47 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:29:35] done L119_r78: [16 683f2ab5 15 6d764b47 15] 0.1045838710 (5 s)
+[2026-12-21 19:29:35] start L120_r78 (lowcorr, [16 683f2ab5 15 6d764b47 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:29:40] done L120_r78: [16 683f2ab5 15 6d764b47 15] 0.1045838710 (5 s)
+[2026-12-21 19:29:40] start L121_r78 (lowcorr, [16 97c1d54b 15 6d764b47 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:29:50] done L121_r78: [16 57c1554b 15 6d764b47 15] 0.1265799602 (10 s)
+[2026-12-21 19:29:50] start L122_r78 (lowcorr, [16 97c3d54b 15 6d764b47 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:30:00] done L122_r78: [16 a7c7d54b 15 6d764b47 15] 0.1234299088 (10 s)
+[2026-12-21 19:30:00] start L123_r80 (lowcorr, [16 d7bc2aad 15 be51b537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:30:10] done L123_r80: [16 5774aaad 15 be51b537 15] 0.1199377679 (10 s)
+[2026-12-21 19:30:10] start L124_r80 (lowcorr, [16 d7bd2aad 15 be51b537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:30:20] done L124_r80: [16 5fbf2aad 15 be51b537 15] 0.1082515728 (10 s)
+[2026-12-21 19:30:20] start L125_r80 (lowcorr, [16 d7be2aad 15 be51b537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:30:30] done L125_r80: [16 b7ef2aad 15 be51b537 15] 0.1074796320 (10 s)
+[2026-12-21 19:30:30] start L126_r80 (lowcorr, [16 d7bf2aad 15 be51b537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:30:35] done L126_r80: [16 5fbf2aad 15 be51b537 15] 0.1082515728 (5 s)
+[2026-12-21 19:30:35] start L127_r80 (lowcorr, [16 2841d553 15 be51b537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:30:45] done L127_r80: [16 ac0f5553 15 be51b537 15] 0.1059860021 (10 s)
+[2026-12-21 19:30:45] start L128_r80 (lowcorr, [16 2843d553 15 be51b537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:31:00] done L128_r80: [16 ac0f5553 15 be51b537 15] 0.1059860021 (15 s)
+[2026-12-21 19:31:00] start L129_r82 (lowcorr, [16 74402ab3 15 ac9635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:31:10] done L129_r82: [16 81c0aab3 15 2c9635a7 15] 0.1096498000 (10 s)
+[2026-12-21 19:31:10] start L130_r82 (lowcorr, [16 74422ab3 15 ac9635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:31:25] done L130_r82: [16 7702aab3 15 2c9635a7 15] 0.1104833061 (15 s)
+[2026-12-21 19:31:25] start L131_r82 (lowcorr, [16 8bbcd54d 15 ac9635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:31:35] done L131_r82: [16 0f3ed54d 15 289635a7 15] 0.1102277336 (10 s)
+[2026-12-21 19:31:35] start L132_r82 (lowcorr, [16 8bbdd54d 15 ac9635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:31:46] done L132_r82: [16 0f3ed54d 15 289635a7 15] 0.1102277336 (10 s)
+[2026-12-21 19:31:46] start L133_r82 (lowcorr, [16 8bbed54d 15 ac9635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:31:56] done L133_r82: [16 d7bed54d 15 ac9635a7 15] 0.1091298107 (10 s)
+[2026-12-21 19:31:56] start L134_r82 (lowcorr, [16 8bbfd54d 15 ac9635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:32:06] done L134_r82: [16 0f3ed54d 15 289635a7 15] 0.1102277336 (10 s)
+[2026-12-21 19:32:06] start L135_r86 (lowcorr, [16 c7002ab5 15 c14a34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:32:11] done L135_r86: [16 c7012ab5 15 c14a34d7 15] 0.1052540548 (5 s)
+[2026-12-21 19:32:11] start L136_r86 (lowcorr, [16 c7012ab5 15 c14a34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:32:16] done L136_r86: [16 c7012ab5 15 c14a34d7 15] 0.1052540548 (5 s)
+[2026-12-21 19:32:16] start L137_r86 (lowcorr, [16 c7022ab5 15 c14a34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:32:26] done L137_r86: [16 c7012ab5 15 c14a34d7 15] 0.1052540548 (10 s)
+[2026-12-21 19:32:26] start L138_r86 (lowcorr, [16 c7032ab5 15 c14a34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:32:31] done L138_r86: [16 c7012ab5 15 c14a34d7 15] 0.1052540548 (5 s)
+[2026-12-21 19:32:31] start L139_r86 (lowcorr, [16 38fdd54b 15 c14a34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:32:36] done L139_r86: [16 3cfd554b 15 c34a34d7 15] 0.1149960735 (5 s)
+[2026-12-21 19:32:36] start L140_r86 (lowcorr, [16 38ffd54b 15 c14a34d7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:32:46] done L140_r86: [16 3cfd554b 15 c34a34d7 15] 0.1149960735 (10 s)
+[2026-12-21 19:32:46] start L141_r89 (lowcorr, [16 d0fcaacb 15 c89635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:32:51] done L141_r89: [16 d0feaacb 15 c89635a7 15] 0.1053882766 (5 s)
+[2026-12-21 19:32:51] start L142_r89 (lowcorr, [16 d0fdaacb 15 c89635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:33:06] done L142_r89: [16 d0feaacb 15 8c9635a7 15] 0.1056101899 (15 s)
+[2026-12-21 19:33:06] start L143_r89 (lowcorr, [16 d0feaacb 15 c89635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:33:11] done L143_r89: [16 d0feaacb 15 c89635a7 15] 0.1053882766 (5 s)
+[2026-12-21 19:33:11] start L144_r89 (lowcorr, [16 d0ffaacb 15 c89635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:33:16] done L144_r89: [16 d0feaacb 15 c89635a7 15] 0.1053882766 (5 s)
+[2026-12-21 19:33:16] start L145_r89 (lowcorr, [16 2f005535 15 c89635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:33:26] done L145_r89: [16 8b00d535 15 2c9635a7 15] 0.1043146261 (10 s)
+[2026-12-21 19:33:26] start L146_r89 (lowcorr, [16 2f015535 15 c89635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:33:36] done L146_r89: [16 eb015535 15 c89635a7 15] 0.1104343191 (10 s)
+[2026-12-21 19:33:36] start L147_r89 (lowcorr, [16 2f025535 15 c89635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:33:46] done L147_r89: [16 5f035535 15 c89635a7 15] 0.1087040022 (10 s)
+[2026-12-21 19:33:46] start L148_r89 (lowcorr, [16 2f035535 15 c89635a7 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:33:56] done L148_r89: [16 5f035535 15 c89635a7 15] 0.1087040022 (10 s)
+[2026-12-21 19:33:56] start L149_r90 (lowcorr, [16 cb0caaad 15 2c494e5b 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:34:06] done L149_r90: [16 680faaad 15 2c494e5b 15] 0.1189195909 (10 s)
+[2026-12-21 19:34:06] start L150_r90 (lowcorr, [16 cb0daaad 15 2c494e5b 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:34:16] done L150_r90: [16 870f2aad 15 2c494e5b 15] 0.1105415510 (10 s)
+[2026-12-21 19:34:16] start L151_r90 (lowcorr, [16 cb0eaaad 15 2c494e5b 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:34:26] done L151_r90: [16 870f2aad 15 2c494e5b 15] 0.1105415510 (10 s)
+[2026-12-21 19:34:26] start L152_r90 (lowcorr, [16 cb0faaad 15 2c494e5b 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:34:36] done L152_r90: [16 c30f2aad 15 2c494e5b 15] 0.1142586949 (10 s)
+[2026-12-21 19:34:36] start L153_r90 (lowcorr, [16 34f05553 15 2c494e5b 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:34:41] done L153_r90: [16 34f05553 15 2c494e5b 15] 0.1077320857 (5 s)
+[2026-12-21 19:34:41] start L154_r90 (lowcorr, [16 34f25553 15 2c494e5b 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:34:46] done L154_r90: [16 34f05553 15 2c494e5b 15] 0.1077320857 (5 s)
+[2026-12-21 19:34:46] start L155_r90 (lowcorr, [16 34f15553 15 2c494e5b 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:34:51] done L155_r90: [16 34f05553 15 2c494e5b 15] 0.1077320857 (5 s)
+[2026-12-21 19:34:51] start L156_r90 (lowcorr, [16 34f35553 15 2c494e5b 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:35:01] done L156_r90: [16 34f05553 15 2c494e5b 15] 0.1077320857 (10 s)
+[2026-12-21 19:35:01] start L157_r92 (lowcorr, [16 8cbc2ab5 15 51b22d37 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:35:11] done L157_r92: [16 403f2ab5 15 71b22d37 15] 0.1105184380 (10 s)
+[2026-12-21 19:35:11] start L158_r92 (lowcorr, [16 8cbd2ab5 15 51b22d37 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:35:16] done L158_r92: [16 8cbf2ab5 15 51b22d37 15] 0.1054959678 (5 s)
+[2026-12-21 19:35:16] start L159_r92 (lowcorr, [16 8cbe2ab5 15 51b22d37 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:35:21] done L159_r92: [16 8cbf2ab5 15 51b22d37 15] 0.1054959678 (5 s)
+[2026-12-21 19:35:21] start L160_r92 (lowcorr, [16 8cbf2ab5 15 51b22d37 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:35:26] done L160_r92: [16 8cbf2ab5 15 51b22d37 15] 0.1054959678 (5 s)
+[2026-12-21 19:35:26] start L161_r92 (lowcorr, [16 7341d54b 15 51b22d37 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:35:36] done L161_r92: [16 9303d54b 15 b1b22d37 15] 0.1202249494 (10 s)
+[2026-12-21 19:35:36] start L162_r92 (lowcorr, [16 7343d54b 15 51b22d37 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:35:41] done L162_r92: [16 35c3d54b 15 11b22d37 15] 0.1179621418 (5 s)
+[2026-12-21 19:35:41] start L163_r94 (lowcorr, [16 52fc2ab3 15 8dae3537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:35:51] done L163_r94: [16 5afc2ab3 15 cdae3537 15] 0.1164394522 (10 s)
+[2026-12-21 19:35:51] start L164_r94 (lowcorr, [16 52fe2ab3 15 8dae3537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:36:01] done L164_r94: [16 5afc2ab3 15 cdae3537 15] 0.1164394522 (10 s)
+[2026-12-21 19:36:01] start L165_r94 (lowcorr, [16 ad00d54d 15 8dae3537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:36:06] done L165_r94: [16 ad02d54d 15 8dae3537 15] 0.1135054887 (5 s)
+[2026-12-21 19:36:06] start L166_r94 (lowcorr, [16 ad01d54d 15 8dae3537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:36:16] done L166_r94: [16 ad02d54d 15 8dae3537 15] 0.1135054887 (10 s)
+[2026-12-21 19:36:16] start L167_r94 (lowcorr, [16 ad02d54d 15 8dae3537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:36:21] done L167_r94: [16 ad02d54d 15 8dae3537 15] 0.1135054887 (5 s)
+[2026-12-21 19:36:21] start L168_r94 (lowcorr, [16 ad03d54d 15 8dae3537 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:36:31] done L168_r94: [16 ad02d54d 15 8dae3537 15] 0.1135054887 (10 s)
+[2026-12-21 19:36:31] start L169_r95 (lowcorr, [16 4cfc2acb 15 5129cb27 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:36:41] done L169_r95: [16 f4fc2acb 15 9129cb27 15] 0.1176899514 (10 s)
+[2026-12-21 19:36:41] start L170_r95 (lowcorr, [16 4cfe2acb 15 5129cb27 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:36:51] done L170_r95: [16 3efeaacb 15 9129cb27 15] 0.1184240277 (10 s)
+[2026-12-21 19:36:51] start L171_r95 (lowcorr, [16 b300d535 15 5129cb27 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:36:56] done L171_r95: [16 b302d535 15 5129cb27 15] 0.1056272055 (5 s)
+[2026-12-21 19:36:56] start L172_r95 (lowcorr, [16 b301d535 15 5129cb27 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:37:01] done L172_r95: [16 b302d535 15 5129cb27 15] 0.1056272055 (5 s)
+[2026-12-21 19:37:01] start L173_r95 (lowcorr, [16 b302d535 15 5129cb27 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:37:06] done L173_r95: [16 b302d535 15 5129cb27 15] 0.1056272055 (5 s)
+[2026-12-21 19:37:06] start L174_r95 (lowcorr, [16 b303d535 15 5129cb27 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:37:11] done L174_r95: [16 b302d535 15 5129cb27 15] 0.1056272055 (5 s)
+[2026-12-21 19:37:11] start L175_r98 (lowcorr, [16 f23c2ab3 15 6993b5cb 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:37:21] done L175_r98: [16 383c2ab3 15 e993b5cb 15] 0.1102010890 (10 s)
+[2026-12-21 19:37:21] start L176_r98 (lowcorr, [16 f23e2ab3 15 6993b5cb 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:37:26] done L176_r98: [16 b63c2ab3 15 e993b5cb 15] 0.1131828209 (5 s)
+[2026-12-21 19:37:26] start L177_r98 (lowcorr, [16 0dc0d54d 15 6993b5cb 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:37:31] done L177_r98: [16 8dc0d54d 15 6993b5cb 15] 0.1091114209 (5 s)
+[2026-12-21 19:37:31] start L178_r98 (lowcorr, [16 0dc1d54d 15 6993b5cb 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:37:41] done L178_r98: [16 efc0d54d 15 6993b5cb 15] 0.1091219043 (10 s)
+[2026-12-21 19:37:41] start L179_r98 (lowcorr, [16 0dc2d54d 15 6993b5cb 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:37:51] done L179_r98: [16 efc0d54d 15 6993b5cb 15] 0.1091219043 (10 s)
+[2026-12-21 19:37:51] start L180_r98 (lowcorr, [16 0dc3d54d 15 6993b5cb 15] --fix-shifts --max-core-corr 0.3345)
+[2026-12-21 19:38:06] done L180_r98: [16 efc0d54d 15 6993b5cb 15] 0.1091219043 (15 s)
+[2026-12-21 19:38:06] all jobs done
+descend [16 30fcd54d 15 d1ca34d7 15] (race 0.09600, L002_r0)
+scored 1 configs  [0.3s]
+0d54d_34d7: start [16 30fcd54d 15 d1ca34d7 15] 0.09600
+scored 2047 configs  [91.7s]
+scored 992 configs  [44.5s]
+  round 0 m1: [16 30fcd54d 15 d1ca34d7 15] 0.09600 [136s, 3040 scored]
+scored 511 configs  [23.0s]
+scored 992 configs  [44.5s]
+  round 0 m0: [16 30fcd54d 15 d1ca34d7 15] 0.09600 [68s, 4543 scored]
+descend [16 1f032acd 15 ce6a4697 15] (race 0.09924, L031_r21)
+scored 1 configs  [0.2s]
+32acd_4697: start [16 1f032acd 15 ce6a4697 15] 0.09924
+scored 2047 configs  [91.8s]
+scored 992 configs  [44.6s]
+  round 0 m1: [16 1f032acd 15 ce6a4697 15] 0.09924 [136s, 3040 scored]
+scored 511 configs  [23.0s]
+scored 992 configs  [44.5s]
+  round 0 m0: [16 1f032acd 15 ce6a4697 15] 0.09924 [68s, 4543 scored]
+descend [16 47bcd54d 15 b4a1b597 15] (race 0.10108, L051_r28)
+scored 1 configs  [0.2s]
+0d54d_b597: start [16 47bcd54d 15 b4a1b597 15] 0.10108
+scored 2047 configs  [91.5s]
+scored 992 configs  [44.5s]
+  round 0 m1: [16 47bcd54d 15 b4a1b597 15] 0.10108 [136s, 3040 scored]
+scored 511 configs  [23.0s]
+scored 992 configs  [44.5s]
+  round 0 m0: [16 47bcd54d 15 b4a1b597 15] 0.10108 [68s, 4543 scored]
+descend [16 f100d535 15 549635a7 15] (race 0.10175, L017_r13)
+scored 1 configs  [0.3s]
+0d535_35a7: start [16 f100d535 15 549635a7 15] 0.10175
+scored 2047 configs  [91.5s]
+scored 992 configs  [44.5s]
+  round 0 m1: [16 f100d535 15 549635a7 15] 0.10175 [136s, 3040 scored]
+scored 511 configs  [23.2s]
+scored 992 configs  [44.5s]
+  round 0 m0: [16 f100d535 15 549635a7 15] 0.10175 [68s, 4543 scored]
+descend [16 26fcd54d 15 de35b4d7 15] (race 0.10230, L075_r34)
+scored 1 configs  [0.2s]
+0d54d_b4d7: start [16 26fcd54d 15 de35b4d7 15] 0.10230
+scored 2047 configs  [91.4s]
+scored 992 configs  [44.1s]
+  round 0 m1: [16 26fcd54d 15 de35b4d7 15] 0.10230 [136s, 3040 scored]
+scored 511 configs  [23.1s]
+scored 992 configs  [44.4s]
+  round 0 m0: [16 26fcd54d 15 de35b4d7 15] 0.10230 [68s, 4543 scored]
+descend [16 340c5553 15 38a735a3 15] (race 0.10262, L095_r51)
+scored 1 configs  [0.2s]
+05553_35a3: start [16 340c5553 15 38a735a3 15] 0.10262
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.1s]
+  round 0 m1: [16 340c5553 15 38a735a3 15] 0.10262 [135s, 3040 scored]
+scored 511 configs  [22.8s]
+scored 992 configs  [44.1s]
+  round 0 m0: [16 340c5553 15 38a735a3 15] 0.10262 [67s, 4543 scored]
+descend [16 b7ff2aad 15 f3a4ce93 15] (race 0.10285, L068_r32)
+scored 1 configs  [0.2s]
+32aad_ce93: start [16 b7ff2aad 15 f3a4ce93 15] 0.10285
+scored 2047 configs  [90.8s]
+scored 992 configs  [44.1s]
+  round 0 m1: [16 b7ff2aad 15 f3a4ce93 15] 0.10285 [135s, 3040 scored]
+scored 511 configs  [22.9s]
+scored 992 configs  [44.1s]
+  round 0 m0: [16 b7ff2aad 15 f3a4ce93 15] 0.10285 [67s, 4543 scored]
+descend [16 87c0d54d 15 6949cae7 15] (race 0.10330, L101_r57)
+scored 1 configs  [0.2s]
+0d54d_cae7: start [16 87c0d54d 15 6949cae7 15] 0.10330
+scored 2047 configs  [91.5s]
+scored 992 configs  [44.5s]
+  round 0 m1: [16 87c0d54d 15 6949cae7 15] 0.10330 [136s, 3040 scored]
+scored 511 configs  [23.1s]
+scored 992 configs  [44.6s]
+  round 0 m0: [16 87c0d54d 15 6949cae7 15] 0.10330 [68s, 4543 scored]
+descend [16 48442ab3 15 34a1b597 15] (race 0.10342, L050_r28)
+scored 1 configs  [0.2s]
+02ab3_b597: start [16 48442ab3 15 34a1b597 15] 0.10342
+scored 2047 configs  [91.5s]
+scored 992 configs  [44.7s]
+  round 0 m1: [16 48442ab3 15 34a1b597 15] 0.10342 [136s, 3040 scored]
+scored 511 configs  [23.1s]
+scored 992 configs  [44.5s]
+  round 0 m0: [16 0e3c2ab3 15 34a1b597 15] 0.10037 [68s, 4543 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.4s]
+  round 1 m1: [16 0e3c2ab3 15 b4a1b597 15] 0.10022 [135s, 7582 scored]
+scored 511 configs  [23.0s]
+scored 991 configs  [44.5s]
+  round 1 m0: [16 0e3c2ab3 15 b4a1b597 15] 0.10022 [68s, 9084 scored]
+descend [16 50fed535 15 b1ca34d7 15] (race 0.10358, L042_r24)
+scored 1 configs  [0.2s]
+2d535_34d7: start [16 50fed535 15 b1ca34d7 15] 0.10358
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 50fed535 15 b1ca34d7 15] 0.10358 [135s, 3040 scored]
+scored 511 configs  [22.9s]
+scored 992 configs  [44.3s]
+  round 0 m0: [16 8302d535 15 b1ca34d7 15] 0.10302 [67s, 4543 scored]
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 8302d535 15 614a34d7 15] 0.10229 [135s, 7582 scored]
+scored 511 configs  [22.8s]
+scored 991 configs  [44.1s]
+  round 1 m0: [16 8302d535 15 614a34d7 15] 0.10229 [67s, 9084 scored]
+descend [16 80c0d54d 15 368a3657 15] (race 0.10371, L064_r31)
+scored 1 configs  [0.2s]
+0d54d_3657: start [16 80c0d54d 15 368a3657 15] 0.10371
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 80c0d54d 15 368a3657 15] 0.10371 [135s, 3040 scored]
+scored 511 configs  [22.9s]
+scored 992 configs  [44.4s]
+  round 0 m0: [16 60c0d54d 15 368a3657 15] 0.10199 [67s, 4543 scored]
+scored 2047 configs  [91.5s]
+scored 992 configs  [44.6s]
+  round 1 m1: [16 60c0d54d 15 928a3657 15] 0.10165 [136s, 7582 scored]
+scored 511 configs  [23.0s]
+scored 991 configs  [44.3s]
+  round 1 m0: [16 60c0d54d 15 928a3657 15] 0.10165 [67s, 9084 scored]
+descend [16 47032ab5 15 c89635a7 15] (race 0.10376, L043_r25)
+scored 1 configs  [0.2s]
+32ab5_35a7: start [16 47032ab5 15 c89635a7 15] 0.10376
+scored 2047 configs  [91.6s]
+scored 992 configs  [44.1s]
+  round 0 m1: [16 47032ab5 15 549635a7 15] 0.10349 [136s, 3040 scored]
+scored 511 configs  [22.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 20bf2ab5 15 549635a7 15] 0.10141 [67s, 4543 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 20bf2ab5 15 549635a7 15] 0.10141 [135s, 7582 scored]
+descend [16 6900d535 15 6d464ae7 15] (race 0.10412, L113_r75)
+scored 1 configs  [0.2s]
+0d535_4ae7: start [16 6900d535 15 6d464ae7 15] 0.10412
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 6900d535 15 6d464ae7 15] 0.10412 [135s, 3040 scored]
+scored 511 configs  [22.8s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 6900d535 15 6d464ae7 15] 0.10412 [67s, 4543 scored]
+descend [16 683f2ab5 15 6d764b47 15] (race 0.10458, L118_r78)
+scored 1 configs  [0.2s]
+32ab5_4b47: start [16 683f2ab5 15 6d764b47 15] 0.10458
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 683f2ab5 15 6d764b47 15] 0.10458 [135s, 3040 scored]
+scored 511 configs  [22.8s]
+scored 992 configs  [44.3s]
+  round 0 m0: [16 683f2ab5 15 6d764b47 15] 0.10458 [67s, 4543 scored]
+descend [16 f7bbd54d 15 34a1b597 15] (race 0.10486, L054_r28)
+scored 1 configs  [0.2s]
+3d54d_b597: start [16 f7bbd54d 15 34a1b597 15] 0.10486
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.3s]
+  round 0 m1: [16 f7bbd54d 15 34a1b597 15] 0.10486 [136s, 3040 scored]
+scored 511 configs  [22.9s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 f1c3d54d 15 34a1b597 15] 0.10348 [67s, 4543 scored]
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.4s]
+  round 1 m1: [16 f1c3d54d 15 b4a1b597 15] 0.10322 [135s, 7582 scored]
+scored 511 configs  [22.9s]
+scored 992 configs  [44.3s]
+  round 1 m0: [16 f1c3d54d 15 b4a1b597 15] 0.10322 [67s, 9085 scored]
+descend [16 c7012ab5 15 c14a34d7 15] (race 0.10525, L135_r86)
+scored 1 configs  [0.2s]
+12ab5_34d7: start [16 c7012ab5 15 c14a34d7 15] 0.10525
+scored 2047 configs  [90.9s]
+scored 992 configs  [44.1s]
+  round 0 m1: [16 c7012ab5 15 c14a34d7 15] 0.10525 [135s, 3040 scored]
+scored 511 configs  [22.8s]
+scored 992 configs  [44.1s]
+  round 0 m0: [16 c7012ab5 15 c14a34d7 15] 0.10525 [67s, 4543 scored]
+descend [16 24fcd535 15 d1ca34d7 15] (race 0.10537, L039_r24)
+scored 1 configs  [0.2s]
+0d535_34d7: start [16 24fcd535 15 d1ca34d7 15] 0.10537
+scored 2047 configs  [91.3s]
+scored 992 configs  [44.5s]
+  round 0 m1: [16 24fcd535 15 d1ca34d7 15] 0.10537 [136s, 3040 scored]
+scored 511 configs  [23.0s]
+scored 992 configs  [44.7s]
+  round 0 m0: [16 c3fcd535 15 d1ca34d7 15] 0.10228 [68s, 4543 scored]
+scored 2047 configs  [91.2s]
+scored 992 configs  [44.2s]
+  round 1 m1: [16 c3fcd535 15 d1ca34d7 15] 0.10228 [136s, 7582 scored]
+descend [16 d0feaacb 15 c89635a7 15] (race 0.10539, L141_r89)
+scored 1 configs  [0.2s]
+2aacb_35a7: start [16 d0feaacb 15 c89635a7 15] 0.10539
+scored 2047 configs  [90.8s]
+scored 992 configs  [44.1s]
+  round 0 m1: [16 d0feaacb 15 c89635a7 15] 0.10539 [135s, 3040 scored]
+scored 511 configs  [23.1s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 d0feaacb 15 c89635a7 15] 0.10539 [67s, 4543 scored]
+descend [16 8cbf2ab5 15 51b22d37 15] (race 0.10550, L158_r92)
+scored 1 configs  [0.2s]
+32ab5_2d37: start [16 8cbf2ab5 15 51b22d37 15] 0.10550
+scored 2047 configs  [91.8s]
+scored 992 configs  [44.5s]
+  round 0 m1: [16 8cbf2ab5 15 51b22d37 15] 0.10550 [136s, 3040 scored]
+scored 511 configs  [23.0s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 8cbf2ab5 15 51b22d37 15] 0.10550 [67s, 4543 scored]
+descend [16 b302d535 15 5129cb27 15] (race 0.10563, L171_r95)
+scored 1 configs  [0.2s]
+2d535_cb27: start [16 b302d535 15 5129cb27 15] 0.10563
+scored 2047 configs  [90.8s]
+scored 992 configs  [44.5s]
+  round 0 m1: [16 b302d535 15 5129cb27 15] 0.10563 [135s, 3040 scored]
+scored 511 configs  [23.0s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 b302d535 15 5129cb27 15] 0.10563 [67s, 4543 scored]
+descend [16 ba035553 15 d3a4ce93 15] (race 0.10569, L072_r32)
+scored 1 configs  [0.2s]
+35553_ce93: start [16 ba035553 15 d3a4ce93 15] 0.10569
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 ba035553 15 d3a4ce93 15] 0.10569 [135s, 3040 scored]
+scored 511 configs  [22.8s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 ba035553 15 d3a4ce93 15] 0.10569 [67s, 4543 scored]
+descend [16 ac0f5553 15 be51b537 15] (race 0.10599, L127_r80)
+scored 1 configs  [0.2s]
+35553_b537: start [16 ac0f5553 15 be51b537 15] 0.10599
+scored 2047 configs  [91.1s]
+scored 992 configs  [44.2s]
+  round 0 m1: [16 ac0f5553 15 be51b537 15] 0.10599 [135s, 3040 scored]
+scored 511 configs  [22.8s]
+scored 992 configs  [44.2s]
+  round 0 m0: [16 ac0f5553 15 be51b537 15] 0.10599 [67s, 4543 scored]
+descend [16 1100d54d 15 51b22d37 15] (race 0.10646, L108_r64)
+scored 1 configs  [0.2s]
+0d54d_2d37: start [16 1100d54d 15 51b22d37 15] 0.10646
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.1s]
+  round 0 m1: [16 1100d54d 15 51b22d37 15] 0.10646 [135s, 3040 scored]
+scored 511 configs  [22.8s]
+scored 992 configs  [44.1s]
+  round 0 m0: [16 1100d54d 15 51b22d37 15] 0.10646 [67s, 4543 scored]
+descend [16 30fcd54d 15 9129cb27 15] (race 0.10653, L012_r9)
+scored 1 configs  [0.2s]
+0d54d_cb27: start [16 30fcd54d 15 9129cb27 15] 0.10653
+scored 2047 configs  [90.8s]
+scored 992 configs  [44.1s]
+  round 0 m1: [16 30fcd54d 15 9129cb27 15] 0.10653 [135s, 3040 scored]
+scored 511 configs  [22.8s]
+scored 992 configs  [44.1s]
+  round 0 m0: [16 0300d54d 15 9129cb27 15] 0.10323 [67s, 4543 scored]
+scored 2047 configs  [91.0s]
+scored 992 configs  [44.1s]
+  round 1 m1: [16 0300d54d 15 9129cb27 15] 0.10323 [135s, 7582 scored]
+1471 descent specs below 0.10704
+162 specs need exact BIC (0 done)
+scored 162 configs (exact BIC)  [123.0s]
+  162/162
+181 races: best 0.09600 [16 30fcd54d 15 d1ca34d7 15], median 0.10870, 73 below 0.10704
+race top 15 (bias, spec, start bias, job):
+  0.09600 [16 30fcd54d 15 d1ca34d7 15] 0.09600 L002_r0
+  0.09600 [16 30fcd54d 15 d1ca34d7 15] 0.10353 L003_r0
+  0.09600 [16 30fcd54d 15 d1ca34d7 15] 0.13677 L004_r0
+  0.09600 [16 30fcd54d 15 d1ca34d7 15] 0.12809 L005_r0
+  0.09924 [16 1f032acd 15 ce6a4697 15] 0.15466 L031_r21
+  0.09924 [16 1f032acd 15 ce6a4697 15] 0.11955 L032_r21
+  0.09924 [16 1f032acd 15 ce6a4697 15] 0.13894 L033_r21
+  0.09924 [16 1f032acd 15 ce6a4697 15] 0.10763 L034_r21
+  0.10108 [16 47bcd54d 15 b4a1b597 15] 0.11232 L051_r28
+  0.10108 [16 47bcd54d 15 b4a1b597 15] 0.12677 L052_r28
+  0.10108 [16 47bcd54d 15 b4a1b597 15] 0.12344 L053_r28
+  0.10175 [16 f100d535 15 549635a7 15] 0.13534 L017_r13
+  0.10230 [16 26fcd54d 15 de35b4d7 15] 0.10230 L075_r34
+  0.10230 [16 26fcd54d 15 de35b4d7 15] 0.13511 L076_r34
+  0.10230 [16 26fcd54d 15 de35b4d7 15] 0.12340 L077_r34
+descent endpoints:
+  0.09600 [16 30fcd54d 15 d1ca34d7 15] (from 0.09600)
+  0.09924 [16 1f032acd 15 ce6a4697 15] (from 0.09924)
+  0.10022 [16 0e3c2ab3 15 b4a1b597 15] (from 0.10342)
+  0.10108 [16 47bcd54d 15 b4a1b597 15] (from 0.10108)
+  0.10141 [16 20bf2ab5 15 549635a7 15] (from 0.10376)
+  0.10165 [16 60c0d54d 15 928a3657 15] (from 0.10371)
+  0.10175 [16 f100d535 15 549635a7 15] (from 0.10175)
+  0.10228 [16 c3fcd535 15 d1ca34d7 15] (from 0.10537)
+  0.10229 [16 8302d535 15 614a34d7 15] (from 0.10358)
+  0.10230 [16 26fcd54d 15 de35b4d7 15] (from 0.10230)
+  0.10262 [16 340c5553 15 38a735a3 15] (from 0.10262)
+  0.10285 [16 b7ff2aad 15 f3a4ce93 15] (from 0.10285)
+  0.10322 [16 f1c3d54d 15 b4a1b597 15] (from 0.10486)
+  0.10323 [16 0300d54d 15 9129cb27 15] (from 0.10653)
+  0.10330 [16 87c0d54d 15 6949cae7 15] (from 0.10330)
+  0.10412 [16 6900d535 15 6d464ae7 15] (from 0.10412)
+  0.10458 [16 683f2ab5 15 6d764b47 15] (from 0.10458)
+  0.10525 [16 c7012ab5 15 c14a34d7 15] (from 0.10525)
+  0.10539 [16 d0feaacb 15 c89635a7 15] (from 0.10539)
+  0.10550 [16 8cbf2ab5 15 51b22d37 15] (from 0.10550)
+  0.10563 [16 b302d535 15 5129cb27 15] (from 0.10563)
+  0.10569 [16 ba035553 15 d3a4ce93 15] (from 0.10569)
+  0.10599 [16 ac0f5553 15 be51b537 15] (from 0.10599)
+  0.10646 [16 1100d54d 15 51b22d37 15] (from 0.10646)
+Pareto (bias vs exact max |corr|) over 162 BIC-scored specs, |corr| < 0.40:
+  [16 e0fa2aab 15 71b22d37 15] bias 0.11321696943826923 max|corr| 0.33334
+  [16 b7ff2aad 15 f3a4ce93 15] bias 0.10284688803582326 max|corr| 0.33337
+  [16 340c5553 15 38a735a3 15] bias 0.1026221169114693 max|corr| 0.33340
+  [16 0e3c2ab3 15 b4a1b597 15] bias 0.10021740507804708 max|corr| 0.33359
+  [16 08fcd54d 15 d1ca34d7 15] bias 0.09799456554921077 max|corr| 0.33362
+  [16 30fcd54d 15 d1ca34d7 15] bias 0.09600395938603984 max|corr| 0.33362

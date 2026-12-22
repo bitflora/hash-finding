@@ -1,0 +1,13 @@
+[     0s] 0,start,[16 19c2d54d 15 748a3657 15],0.1308934549,sd=0.000e0
+[     0s] 0,start_core,[16 19c2d54d 15 748a3657 15],0.333618,core final-shift cell |corr|
+[     1s] 1,improved,[16 1dc0d54d 15 748a3657 15],0.1072705442,k=96 worse=49 rejected=0 unraced=46 median_n_drop=2^24.0 inputs=2^31.9 exact=1 cum_inputs=2^31.9 cum_exact=1 bic_skipped=0 core_skipped=75
+[     2s] 2,iter,[16 1dc0d54d 15 748a3657 15],0.1072705442,k=96 worse=80 rejected=16 unraced=0 median_n_drop=2^24.0 inputs=2^32.8 exact=16 cum_inputs=2^33.4 cum_exact=17 bic_skipped=0 core_skipped=139
+[     2s] 3,improved,[16 1dc0d54d 15 728a3657 15],0.1070728435,k=96 worse=91 rejected=0 unraced=4 median_n_drop=2^24.0 inputs=2^32.0 exact=1 cum_inputs=2^33.9 cum_exact=18 bic_skipped=0 core_skipped=274
+[     3s] 4,iter,[16 1dc0d54d 15 728a3657 15],0.1070728435,k=96 worse=85 rejected=11 unraced=0 median_n_drop=2^24.0 inputs=2^32.7 exact=11 cum_inputs=2^34.4 cum_exact=29 bic_skipped=0 core_skipped=367
+[     3s] 5,iter,[16 1dc0d54d 15 728a3657 15],0.1070728435,k=96 worse=94 rejected=2 unraced=0 median_n_drop=2^24.0 inputs=2^31.8 exact=2 cum_inputs=2^34.6 cum_exact=31 bic_skipped=0 core_skipped=501
+[     4s] 6,iter,[16 1dc0d54d 15 728a3657 15],0.1070728435,k=96 worse=89 rejected=7 unraced=0 median_n_drop=2^24.0 inputs=2^32.3 exact=7 cum_inputs=2^34.9 cum_exact=38 bic_skipped=0 core_skipped=701
+[     4s] 7,iter,[16 1dc0d54d 15 728a3657 15],0.1070728435,k=96 worse=91 rejected=5 unraced=0 median_n_drop=2^24.0 inputs=2^32.2 exact=5 cum_inputs=2^35.1 cum_exact=43 bic_skipped=0 core_skipped=845
+[     4s] 8,iter,[16 1dc0d54d 15 728a3657 15],0.1070728435,k=96 worse=92 rejected=4 unraced=0 median_n_drop=2^24.0 inputs=2^32.3 exact=4 cum_inputs=2^35.3 cum_exact=47 bic_skipped=0 core_skipped=1069
+[     5s] 9,iter,[16 1dc0d54d 15 728a3657 15],0.1070728435,k=96 worse=93 rejected=3 unraced=0 median_n_drop=2^24.0 inputs=2^31.9 exact=3 cum_inputs=2^35.4 cum_exact=50 bic_skipped=0 core_skipped=1345
+[     5s] 10,patience,[16 1dc0d54d 15 728a3657 15],0.1070728435,no improvement in 6 iterations
+best [16 1dc0d54d 15 728a3657 15]  score 0.1070728435

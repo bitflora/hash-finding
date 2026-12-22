@@ -36,8 +36,10 @@ a steep cost; the new point removes most of it:
 | `[16 bf0332d3 15 b159b597 15]` (F65) | 0.09851 | 0.6029 |
 | `[16 4b0332d3 15 549a3597 15]` (F30) | 0.09873 | 0.6029 |
 | `[16 9c013335 15 335a2d97 15]` | 0.10207 | 0.4000 |
-| `[16 1300d52d 15 3cadcb47 15]` (F65) | 0.10243 | 0.3346 |
-| `[16 21f0aaad 15 735a2d97 15]` (TheIronBorn) | 0.10704 | 0.3334 |
+| `[16 1f032acd 15 ce6a4697 15]` (F94) | 0.09924 | 0.3344 |
+| `[16 0e3c2ab3 15 b4a1b597 15]` (F94) | 0.10022 | 0.33359 |
+| `[16 b7ff2aad 15 f3a4ce93 15]` (F94) | 0.10285 | 0.33337 |
+| `[16 21f0aaad 15 735a2d97 15]` (TheIronBorn) | 0.10704 | 0.33337 |
 | `[16 8d812ab3 15 138524d7 14]` (F93) | 0.12046 | 0.1236 |
 | `[16 dcff2ab3 15 d9322d37 13]` (F93) | 0.12641 | 0.0487 |
 | `[16 dcff2ab3 15 69b22d37 13]` (F93) | 0.13136 | 0.0347 |
@@ -47,7 +49,10 @@ a steep cost; the new point removes most of it:
 | `[16 a408b335 15 c990b597 12]` (F93) | 0.16379 | 0.0101 |
 | `[16 f83cd553 15 9acb1ad9 12]` | 0.21218 | 0.0084 |
 
-(F93 moved every s2 = 12-14 point but the last by exact descents of race
+(F94 searched inside the near-floor correlation classes: the low-corr record
+holds, 1f03/ce6a replaces F65's 1300d52d (0.10243 / 0.3346), and b7ff/f3a4
+beats TheIronBorn's mixer by 0.0042 at the same max |corr|.
+F93 moved every s2 = 12-14 point but the last by exact descents of race
 winners and, at s2 = 12, of a sign twin; the s2 = 14 point at 0.0816 is now
 dominated by s2 = 13. F60 had moved them by racing the race ends again.
 F65's bf03 ties F30's worst pair to 7 digits, 0.60294 for both;

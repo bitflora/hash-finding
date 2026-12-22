@@ -1,0 +1,11 @@
+{
+ "id": "L054_r28",
+ "campaign": "lowcorr",
+ "args": "--fix-shifts --max-core-corr 0.3345",
+ "start": "[16 3fbfd54d 15 b4a1b597 15]",
+ "best": "[16 f7bbd54d 15 34a1b597 15]",
+ "bias": 0.1048620005,
+ "parts": [],
+ "start_bias": 0.1357224499,
+ "seconds": 10
+}

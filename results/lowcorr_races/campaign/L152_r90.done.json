@@ -1,0 +1,11 @@
+{
+ "id": "L152_r90",
+ "campaign": "lowcorr",
+ "args": "--fix-shifts --max-core-corr 0.3345",
+ "start": "[16 cb0faaad 15 2c494e5b 15]",
+ "best": "[16 c30f2aad 15 2c494e5b 15]",
+ "bias": 0.1142586949,
+ "parts": [],
+ "start_bias": 0.115498975,
+ "seconds": 10
+}

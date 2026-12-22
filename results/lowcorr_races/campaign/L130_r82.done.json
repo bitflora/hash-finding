@@ -1,0 +1,11 @@
+{
+ "id": "L130_r82",
+ "campaign": "lowcorr",
+ "args": "--fix-shifts --max-core-corr 0.3345",
+ "start": "[16 74422ab3 15 ac9635a7 15]",
+ "best": "[16 7702aab3 15 2c9635a7 15]",
+ "bias": 0.1104833061,
+ "parts": [],
+ "start_bias": 0.1422346236,
+ "seconds": 15
+}

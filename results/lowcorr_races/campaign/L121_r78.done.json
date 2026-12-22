@@ -1,0 +1,11 @@
+{
+ "id": "L121_r78",
+ "campaign": "lowcorr",
+ "args": "--fix-shifts --max-core-corr 0.3345",
+ "start": "[16 97c1d54b 15 6d764b47 15]",
+ "best": "[16 57c1554b 15 6d764b47 15]",
+ "bias": 0.1265799602,
+ "parts": [],
+ "start_bias": 0.1434931841,
+ "seconds": 10
+}

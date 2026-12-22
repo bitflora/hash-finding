@@ -1,0 +1,11 @@
+{
+ "id": "L178_r98",
+ "campaign": "lowcorr",
+ "args": "--fix-shifts --max-core-corr 0.3345",
+ "start": "[16 0dc1d54d 15 6993b5cb 15]",
+ "best": "[16 efc0d54d 15 6993b5cb 15]",
+ "bias": 0.1091219043,
+ "parts": [],
+ "start_bias": 0.1307961297,
+ "seconds": 10
+}

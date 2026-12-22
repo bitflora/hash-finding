@@ -1,0 +1,11 @@
+{
+ "id": "L143_r89",
+ "campaign": "lowcorr",
+ "args": "--fix-shifts --max-core-corr 0.3345",
+ "start": "[16 d0feaacb 15 c89635a7 15]",
+ "best": "[16 d0feaacb 15 c89635a7 15]",
+ "bias": 0.1053882766,
+ "parts": [],
+ "start_bias": 0.1053882766,
+ "seconds": 5
+}
